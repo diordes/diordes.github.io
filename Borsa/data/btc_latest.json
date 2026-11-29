@@ -1,6 +1,6 @@
 {
-  "data": "2026-11-27T08:03:38.252374",
-  "eurUsd": 1.0977,
+  "data": "2026-11-29T16:15:22.076613",
+  "eurUsd": 1.0972,
   "ticker": "BTC-EUR",
   "config": {
     "cash": 5000,
@@ -9,14 +9,14 @@
     "es_dia_dca": false
   },
   "btc": {
-    "preu": 56279.02,
-    "sma150": 64175.95,
-    "pct_sma": -12.3,
-    "support": 52622.25,
-    "resist": 73346.62,
-    "rsi": 32.9,
+    "preu": 54752.72,
+    "sma150": 64181.29,
+    "pct_sma": -14.7,
+    "support": 50270.76,
+    "resist": 72164.42,
+    "rsi": 31.4,
     "mfi": 0.0,
-    "vol_30d": 48.1,
+    "vol_30d": 45.6,
     "barat": true,
     "doble_terra": false
   },
@@ -24,34 +24,30 @@
     "cash": 5000
   },
   "senyals": {
-    "tier": "MOLT_BONA",
-    "extra_recomanat": 3000,
+    "tier": null,
+    "extra_recomanat": 0,
     "dca_base": 500,
     "compra": null,
-    "vigilar": {
-      "accio": "COMPRA",
-      "motiu": "\ud83d\udfe1 MOLT BONA \u2014 Prop del suport \u20ac52,622 (+6.9%), zona barata",
-      "extra": 3000
-    }
+    "vigilar": null
   },
   "bench": {
     "BTC-EUR": {
       "nom": "Bitcoin (\u20ac)",
-      "preu": 56279.02,
-      "sma200": 62938.41,
-      "ret_1m": -17.2,
-      "ret_3m": -24.1,
-      "ret_ytd": -25.5,
-      "ret_1y": -5.1
+      "preu": 54752.72,
+      "sma200": 62794.01,
+      "ret_1m": -18.2,
+      "ret_3m": -25.8,
+      "ret_ytd": -27.5,
+      "ret_1y": -10.4
     },
     "SPY": {
       "nom": "SPY (S&P 500)",
-      "preu": 716.7,
-      "sma200": 730.77,
-      "ret_1m": -6.9,
-      "ret_3m": -6.2,
-      "ret_ytd": 5.7,
-      "ret_1y": 7.3
+      "preu": 728.32,
+      "sma200": 730.98,
+      "ret_1m": -5.7,
+      "ret_3m": -4.7,
+      "ret_ytd": 7.4,
+      "ret_1y": 8.3
     }
   }
 }
