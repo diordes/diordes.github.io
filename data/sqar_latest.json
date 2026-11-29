@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-11-29T16:18:40",
+  "entryDate": "2027-03-15",
+  "entryYear": 2027,
+  "vintageYear": 2026,
+  "params": {
+    "delta": 4,
+    "movPct": 0.4,
+    "m3Excl": 0.5
+  },
+  "benchmark": "RSP",
+  "yearlyReturns": [
+    {
+      "vy": 2026,
+      "entry": "2027-03-15",
+      "exit": "2028-03-15",
+      "sqar": null,
+      "rsp": null,
+      "status": "pendent"
+    }
+  ],
+  "note": "Preus a 2026-11-29 â executar de nou a principis de marÃ§ 2027 per picks definitius",
+  "picks": [
+    {
+      "ticker": "USB",
+      "rank": 124,
+      "delta": 3,
+      "mktcap": 92.0,
+      "mom12": 28.6,
+      "vol": 22.4,
+      "mov": 1.28,
+      "mom3m": -2.8
+    },
+    {
+      "ticker": "CSCO",
+      "rank": 25,
+      "delta": 3,
+      "mktcap": 383.0,
+      "mom12": 45.4,
+      "vol": 38.1,
+      "mov": 1.19,
+      "mom3m": -11.8
+    },
+    {
+      "ticker": "PNC",
+      "rank": 133,
+      "delta": -2,
+      "mktcap": 88.0,
+      "mom12": 24.8,
+      "vol": 21.5,
+      "mov": 1.15,
+      "mom3m": -6.2
+    },
+    {
+      "ticker": "ROST",
+      "rank": 173,
+      "delta": -2,
+      "mktcap": 72.0,
+      "mom12": 31.8,
+      "vol": 27.7,
+      "mov": 1.15,
+      "mom3m": -1.7
+    },
+    {
+      "ticker": "FRT",
+      "rank": 467,
+      "delta": 2,
+      "mktcap": 10.0,
+      "mom12": 17.9,
+      "vol": 16.5,
+      "mov": 1.08,
+      "mom3m": -0.3
+    },
+    {
+      "ticker": "WMB",
+      "rank": 144,
+      "delta": 3,
+      "mktcap": 84.0,
+      "mom12": 28.1,
+      "vol": 26.6,
+      "mov": 1.06,
+      "mom3m": -9.9
+    },
+    {
+      "ticker": "KMX",
+      "rank": 481,
+      "delta": 3,
+      "mktcap": 7.0,
+      "mom12": 47.0,
+      "vol": 46.3,
+      "mov": 1.02,
+      "mom3m": -14.5
+    },
+    {
+      "ticker": "CFG",
+      "rank": 326,
+      "delta": 0,
+      "mktcap": 26.0,
+      "mom12": 24.4,
+      "vol": 25.8,
+      "mov": 0.95,
+      "mom3m": -8.5
+    },
+    {
+      "ticker": "GL",
+      "rank": 448,
+      "delta": 0,
+      "mktcap": 12.0,
+      "mom12": 19.9,
+      "vol": 21.5,
+      "mov": 0.93,
+      "mom3m": -8.8
+    },
+    {
+      "ticker": "GEV",
+      "rank": 57,
+      "delta": 0,
+      "mktcap": 195.0,
+      "mom12": 50.9,
+      "vol": 55.9,
+      "mov": 0.91,
+      "mom3m": -18.1
+    },
+    {
+      "ticker": "LRCX",
+      "rank": 45,
+      "delta": -1,
+      "mktcap": 241.0,
+      "mom12": 64.7,
+      "vol": 71.5,
+      "mov": 0.91,
+      "mom3m": -36.0
+    },
+    {
+      "ticker": "NSC",
+      "rank": 163,
+      "delta": -4,
+      "mktcap": 74.0,
+      "mom12": 19.5,
+      "vol": 22.1,
+      "mov": 0.88,
+      "mom3m": -4.1
+    },
+    {
+      "ticker": "UNH",
+      "rank": 31,
+      "delta": 0,
+      "mktcap": 315.0,
+      "mom12": 27.9,
+      "vol": 36.6,
+      "mov": 0.76,
+      "mom3m": -9.2
+    },
+    {
+      "ticker": "ODFL",
+      "rank": 268,
+      "delta": 3,
+      "mktcap": 36.0,
+      "mom12": 28.5,
+      "vol": 38.3,
+      "mov": 0.74,
+      "mom3m": -11.8
+    },
+    {
+      "ticker": "CZR",
+      "rank": 489,
+      "delta": -3,
+      "mktcap": 6.0,
+      "mom12": 27.0,
+      "vol": 38.8,
+      "mov": 0.7,
+      "mom3m": -1.0
+    },
+    {
+      "ticker": "DLR",
+      "rank": 187,
+      "delta": 2,
+      "mktcap": 63.0,
+      "mom12": 18.4,
+      "vol": 29.0,
+      "mov": 0.64,
+      "mom3m": -9.3
+    },
+    {
+      "ticker": "JPM",
+      "rank": 12,
+      "delta": 0,
+      "mktcap": 858.0,
+      "mom12": 13.8,
+      "vol": 23.1,
+      "mov": 0.6,
+      "mom3m": -8.8
+    },
+    {
+      "ticker": "HSIC",
+      "rank": 466,
+      "delta": -3,
+      "mktcap": 10.0,
+      "mom12": 14.9,
+      "vol": 25.2,
+      "mov": 0.59,
+      "mom3m": -0.6
+    }
+  ],
+  "prevPicks": [
+    {
+      "ticker": "GOOG",
+      "reason": "MoV massa baix + mom3m al top 50%"
+    },
+    {
+      "ticker": "TJX",
+      "reason": "dRank=-12 (fora de +/-4)"
+    },
+    {
+      "ticker": "PNC",
+      "reason": "MANTENIR"
+    },
+    {
+      "ticker": "AVGO",
+      "reason": "MoV massa baix + mom3m al top 50%"
+    },
+    {
+      "ticker": "NVDA",
+      "reason": "MoV massa baix + mom3m al top 50%"
+    },
+    {
+      "ticker": "JPM",
+      "reason": "MANTENIR"
+    },
+    {
+      "ticker": "ANET",
+      "reason": "dRank=+15 (fora de +/-4)"
+    },
+    {
+      "ticker": "BAC",
+      "reason": "dRank=-9 (fora de +/-4)"
+    },
+    {
+      "ticker": "TSLA",
+      "reason": "MoV massa baix + mom3m al top 50%"
+    },
+    {
+      "ticker": "DOV",
+      "reason": "dRank=-19 (fora de +/-4)"
+    },
+    {
+      "ticker": "PLD",
+      "reason": "MoV massa baix + mom3m al top 50%"
+    },
+    {
+      "ticker": "CSCO",
+      "reason": "MANTENIR"
+    },
+    {
+      "ticker": "UAL",
+      "reason": "dRank=-17 (fora de +/-4)"
+    },
+    {
+      "ticker": "WFC",
+      "reason": "dRank=-11 (fora de +/-4)"
+    },
+    {
+      "ticker": "AOS",
+      "reason": "dRank=-8 (fora de +/-4)"
+    }
+  ],
+  "transitions": {
+    "keep": [
+      "CSCO",
+      "JPM",
+      "PNC"
+    ],
+    "buy": [
+      "CFG",
+      "CZR",
+      "DLR",
+      "FRT",
+      "GEV",
+      "GL",
+      "HSIC",
+      "KMX",
+      "LRCX",
+      "NSC",
+      "ODFL",
+      "ROST",
+      "UNH",
+      "USB",
+      "WMB"
+    ],
+    "sell": [
+      "ANET",
+      "AOS",
+      "AVGO",
+      "BAC",
+      "DOV",
+      "GOOG",
+      "NVDA",
+      "PLD",
+      "TJX",
+      "TSLA",
+      "UAL",
+      "WFC"
+    ]
+  },
+  "summary": {
+    "totalPositions": 18,
+    "weightPer": 5.6,
+    "buys": 15,
+    "sells": 12,
+    "keeps": 3,
+    "totalTrades": 27,
+    "turnover": 75.0
+  }
+}
