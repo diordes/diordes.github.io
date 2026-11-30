@@ -57,30 +57,37 @@ OUTPUT_FILE = OUTPUT_DIR / "etf_latest.json"
 # FRED DATA
 # ═══════════════════════════════════════════════════════
 
-def fetch_fred_csv(series_id):
+def fetch_fred_csv(series_id, retries=3):
     """Fetch last value from FRED CSV endpoint (no API key needed)."""
     import urllib.request
+    import time
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd=2024-01-01"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            text = resp.read().decode("utf-8")
-        lines = text.strip().split("\n")
-        if len(lines) < 2:
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "Mozilla/5.0 (compatible; ETFScreener/1.0)",
+                "Accept": "text/csv,text/plain,*/*",
+            })
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                text = resp.read().decode("utf-8")
+            lines = text.strip().split("\n")
+            if len(lines) < 2:
+                return None
+            # Walk backwards to find last non-empty numeric value
+            for line in reversed(lines[1:]):
+                parts = line.split(",")
+                if len(parts) >= 2:
+                    try:
+                        val = float(parts[1])
+                        return {"value": round(val, 2), "date": parts[0]}
+                    except ValueError:
+                        continue
             return None
-        # Walk backwards to find last non-empty numeric value
-        for line in reversed(lines[1:]):
-            parts = line.split(",")
-            if len(parts) >= 2:
-                try:
-                    val = float(parts[1])
-                    return {"value": round(val, 2), "date": parts[0]}
-                except ValueError:
-                    continue
-        return None
-    except Exception as e:
-        print(f"  ⚠️ FRED {series_id} error: {e}")
-        return None
+        except Exception as e:
+            print(f"  ⚠️ FRED {series_id} attempt {attempt+1}/{retries}: {e}")
+            if attempt < retries - 1:
+                time.sleep(2)
+    return None
 
 
 # ═══════════════════════════════════════════════════════
@@ -176,9 +183,24 @@ def main():
     print(f"  T10Y3M: {t10}")
     print(f"  OAS:    {oas}")
 
+    # Fallback: if FRED fetch failed, use previous JSON values
+    if (t10 is None or oas is None) and OUTPUT_FILE.exists():
+        try:
+            with open(OUTPUT_FILE) as f:
+                old_data = json.load(f)
+            old_fred = old_data.get("fred", {})
+            if t10 is None and old_fred.get("t10y3m"):
+                t10 = old_fred["t10y3m"]
+                print(f"  ⚠️ T10Y3M fallback from previous: {t10}")
+            if oas is None and old_fred.get("oas"):
+                oas = old_fred["oas"]
+                print(f"  ⚠️ OAS fallback from previous: {oas}")
+        except Exception:
+            pass
+
     # ── 4. Determine phase and mode ──
-    fase = "safe"
-    mode = "expansio"
+    fase = "unknown"
+    mode = "hibrid_a8"  # Default safest: all 8 ETFs
     if t10 and oas:
         if t10["value"] > T10Y3M_TH:
             fase = "danger"
@@ -193,6 +215,11 @@ def main():
         if t10["value"] > T10Y3M_TH:
             fase = "danger"
             mode = "hibrid_a8"
+        else:
+            fase = "safe"
+            mode = "expansio"
+    else:
+        print("  ⚠️ No FRED data available — defaulting to hibrid_a8 (safest)")
     print(f"\n🔮 Fase: {fase} | Mode: {mode}")
 
     # ── 5. Select top 3 based on mode ──
