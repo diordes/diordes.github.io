@@ -9,19 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#0f1117;--bg2:#1a1d27;--bg3:#232733;--card:#1e2230;
---tx:#e8eaf0;--tx2:#9ba0b0;--tx3:#6b7085;
---acc:#6c8cff;--acc2:#4a6aef;--green:#34d399;--red:#f87171;
---yellow:#fbbf24;--orange:#fb923c;
---brd:#2a2e3d;--brd2:#353a4d;
---radius:10px;--radius2:14px;
---font:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  --bg:#0f1117;--bg2:#1a1d27;--bg3:#232733;--card:#1e2230;
+  --tx:#e8eaf0;--tx2:#9ba0b0;--tx3:#6b7085;
+  --acc:#6c8cff;--acc2:#4a6aef;--green:#34d399;--red:#f87171;
+  --yellow:#fbbf24;--orange:#fb923c;
+  --brd:#2a2e3d;--brd2:#353a4d;
+  --radius:10px;--radius2:14px;
+  --font:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
 }
 [data-theme="light"]{
---bg:#f5f6fa;--bg2:#ffffff;--bg3:#ebedf3;--card:#ffffff;
---tx:#1a1d2b;--tx2:#5a5f73;--tx3:#8a8fa3;
---acc:#4a6aef;--acc2:#3a5adf;
---brd:#dde0ea;--brd2:#c8ccd8;
+  --bg:#f5f6fa;--bg2:#ffffff;--bg3:#ebedf3;--card:#ffffff;
+  --tx:#1a1d2b;--tx2:#5a5f73;--tx3:#8a8fa3;
+  --acc:#4a6aef;--acc2:#3a5adf;
+  --brd:#dde0ea;--brd2:#c8ccd8;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:var(--font);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh;}
@@ -400,15 +400,15 @@ a{color:var(--acc);text-decoration:none;}
 
 /* responsive */
 @media(max-width:600px){
-.app-hdr{padding:10px 12px 0;}
-.main-pane{padding:12px;}
-.forces-row{flex-direction:column;}
-.order-card{flex-direction:column;align-items:flex-start;}
-.order-right{text-align:left;margin-top:4px;}
-.pf-summary{grid-template-columns:1fr 1fr;}
-input,select,textarea{font-size:16px !important;}
-.user-btn{font-size:.95rem;padding:14px 16px;}
-.login-box{padding:24px 20px;}
+  .app-hdr{padding:10px 12px 0;}
+  .main-pane{padding:12px;}
+  .forces-row{flex-direction:column;}
+  .order-card{flex-direction:column;align-items:flex-start;}
+  .order-right{text-align:left;margin-top:4px;}
+  .pf-summary{grid-template-columns:1fr 1fr;}
+  input,select,textarea{font-size:16px !important;}
+  .user-btn{font-size:.95rem;padding:14px 16px;}
+  .login-box{padding:24px 20px;}
 }
 /* Modal compra/venda */
 .ce-modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center}
@@ -433,24 +433,24 @@ input,select,textarea{font-size:16px !important;}
 <!-- APP HEADER -->
 <!-- ═══════════════════════════════════════════════════ -->
 <div class="app-hdr">
-<div class="app-hdr-top">
-<div class="app-title">Screener <span>Híbrid</span></div>
-<div class="app-controls">
-<div class="hdr-user" id="hdrUser" style="display:none;">
-<div class="mini-av" id="hdrAvatar">D</div>
-<span id="hdrName">—</span>
-</div>
-<button onclick="toggleTheme()" id="themeBtn">☀️</button>
-</div>
-</div>
-<div class="top-tabs">
-<button class="top-tab active" onclick="switchMain('etf')" id="mainTabEtf">📊 ETF</button>
-<button class="top-tab" onclick="switchMain('confige')" id="mainTabConfige">🏆 Config E</button>
-<button class="top-tab" onclick="switchMain('sqar')" id="mainTabSqar">🎯 SQAR</button>
-<button class="top-tab" onclick="switchMain('btc')" id="mainTabBtc">₿ BTC</button>
-<a class="top-tab" href="ldc.html" style="text-decoration:none;">📐 LdC</a>
-<button class="top-tab" onclick="switchMain('guanys')" id="mainTabGuanys">💰 Guanys</button>
-</div>
+  <div class="app-hdr-top">
+    <div class="app-title">Screener <span>Híbrid</span></div>
+    <div class="app-controls">
+      <div class="hdr-user" id="hdrUser" style="display:none;">
+        <div class="mini-av" id="hdrAvatar">D</div>
+        <span id="hdrName">—</span>
+      </div>
+      <button onclick="toggleTheme()" id="themeBtn">☀️</button>
+    </div>
+  </div>
+  <div class="top-tabs">
+    <button class="top-tab active" onclick="switchMain('etf')" id="mainTabEtf">📊 ETF</button>
+    <button class="top-tab" onclick="switchMain('confige')" id="mainTabConfige">🏆 Config E</button>
+    <button class="top-tab" onclick="switchMain('sqar')" id="mainTabSqar">🎯 SQAR</button>
+    <button class="top-tab" onclick="switchMain('btc')" id="mainTabBtc">₿ BTC</button>
+    <a class="top-tab" href="ldc.html" style="text-decoration:none;">📐 LdC</a>
+    <button class="top-tab" onclick="switchMain('guanys')" id="mainTabGuanys">💰 Guanys</button>
+  </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════ -->
@@ -458,78 +458,78 @@ input,select,textarea{font-size:16px !important;}
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="paneEtf" class="main-pane active">
 
-<!-- Phase Banner -->
-<div id="etfPhase" class="phase-banner safe">
-<div class="phase-icon">⏳</div>
-<div class="phase-info">
-<h2>Carregant indicadors...</h2>
-<p>Connectant amb FRED i dades pre-generades</p>
-</div>
-</div>
+  <!-- Phase Banner -->
+  <div id="etfPhase" class="phase-banner safe">
+    <div class="phase-icon">⏳</div>
+    <div class="phase-info">
+      <h2>Carregant indicadors...</h2>
+      <p>Connectant amb FRED i dades pre-generades</p>
+    </div>
+  </div>
 
-<!-- FRED Indicators -->
-<div class="ind-grid">
-<div class="ind-card">
-<div class="ind-label">T10Y3M (Treasury Spread)</div>
-<div class="ind-val" id="indT10">—</div>
-<div class="ind-meta" id="indT10m">Carregant...</div>
-<div class="ind-bar"><div class="ind-bar-fill" id="indT10bar" style="width:0;background:var(--green);"></div></div>
-</div>
-<div class="ind-card">
-<div class="ind-label">OAS (High Yield Spread)</div>
-<div class="ind-val" id="indOAS">—</div>
-<div class="ind-meta" id="indOASm">Carregant...</div>
-<div class="ind-bar"><div class="ind-bar-fill" id="indOASbar" style="width:0;background:var(--green);"></div></div>
-</div>
-</div>
+  <!-- FRED Indicators -->
+  <div class="ind-grid">
+    <div class="ind-card">
+      <div class="ind-label">T10Y3M (Treasury Spread)</div>
+      <div class="ind-val" id="indT10">—</div>
+      <div class="ind-meta" id="indT10m">Carregant...</div>
+      <div class="ind-bar"><div class="ind-bar-fill" id="indT10bar" style="width:0;background:var(--green);"></div></div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-label">OAS (High Yield Spread)</div>
+      <div class="ind-val" id="indOAS">—</div>
+      <div class="ind-meta" id="indOASm">Carregant...</div>
+      <div class="ind-bar"><div class="ind-bar-fill" id="indOASbar" style="width:0;background:var(--green);"></div></div>
+    </div>
+  </div>
 
-<!-- Mode -->
-<div class="mode-card">
-<span class="mode-badge exp" id="modeBadge">—</span>
-<span class="mode-text" id="modeText">Determinant estratègia...</span>
-</div>
+  <!-- Mode -->
+  <div class="mode-card">
+    <span class="mode-badge exp" id="modeBadge">—</span>
+    <span class="mode-text" id="modeText">Determinant estratègia...</span>
+  </div>
 
-<!-- Controls -->
-<div class="etf-controls">
-<button class="etf-btn primary" id="runEtfBtn" onclick="runEtfScreener()">▶ Executar Screener</button>
-<button class="etf-btn secondary" onclick="openEtfSettings()">💶 DCA: <span id="dcaDisplay">10.000</span>€</button>
-</div>
+  <!-- Controls -->
+  <div class="etf-controls">
+    <button class="etf-btn primary" id="runEtfBtn" onclick="runEtfScreener()">▶ Executar Screener</button>
+    <button class="etf-btn secondary" onclick="openEtfSettings()">💶 DCA: <span id="dcaDisplay">10.000</span>€</button>
+  </div>
 
-<!-- Ranking -->
-<div class="section-title"><span class="icon">📊</span> Ranking Momentum (8 ETFs)</div>
-<div id="etfRanking" class="rank-wrap">
-<div class="no-data" id="etfNoData">
-<h3>Sense dades de momentum</h3>
-<p>Executa l'screener per generar les dades de momentum dels 8 ETFs.</p>
-</div>
-</div>
+  <!-- Ranking -->
+  <div class="section-title"><span class="icon">📊</span> Ranking Momentum (8 ETFs)</div>
+  <div id="etfRanking" class="rank-wrap">
+    <div class="no-data" id="etfNoData">
+      <h3>Sense dades de momentum</h3>
+      <p>Executa l'screener per generar les dades de momentum dels 8 ETFs.</p>
+    </div>
+  </div>
 
-<!-- Orders -->
-<div class="section-title"><span class="icon">🛒</span> Ordres aquest mes</div>
-<div id="etfOrders" class="orders-grid"></div>
+  <!-- Orders -->
+  <div class="section-title"><span class="icon">🛒</span> Ordres aquest mes</div>
+  <div id="etfOrders" class="orders-grid"></div>
 
-<!-- Portfolio -->
-<div id="etfPortfolio" class="pf-wrap" style="display:none;">
-<div class="section-title"><span class="icon">💼</span> El meu portafoli ETF
-<button class="pf-update-btn" onclick="openPriceUpdateModal()">📊 Actualitzar preus</button>
-</div>
-<div id="etfPfSummary" class="pf-summary"></div>
-<div id="etfPfPositions"></div>
-<div id="etfPfHistory" style="margin-top:10px;"></div>
-</div>
+  <!-- Portfolio -->
+  <div id="etfPortfolio" class="pf-wrap" style="display:none;">
+    <div class="section-title"><span class="icon">💼</span> El meu portafoli ETF
+      <button class="pf-update-btn" onclick="openPriceUpdateModal()">📊 Actualitzar preus</button>
+    </div>
+    <div id="etfPfSummary" class="pf-summary"></div>
+    <div id="etfPfPositions"></div>
+    <div id="etfPfHistory" style="margin-top:10px;"></div>
+  </div>
 
-<!-- Evolution -->
-<div class="section-title"><span class="icon">📈</span> Evolució Rankings (últims 4 mesos)</div>
-<div id="etfEvolution" class="evo-grid"></div>
+  <!-- Evolution -->
+  <div class="section-title"><span class="icon">📈</span> Evolució Rankings (últims 4 mesos)</div>
+  <div id="etfEvolution" class="evo-grid"></div>
 
-<!-- Forces -->
-<div class="section-title"><span class="icon">⚖️</span> Forces Relatives</div>
-<div id="etfForces" class="forces-row"></div>
+  <!-- Forces -->
+  <div class="section-title"><span class="icon">⚖️</span> Forces Relatives</div>
+  <div id="etfForces" class="forces-row"></div>
 
-<!-- Footer -->
-<div class="etf-footer" id="etfFooter">
-V3 Composite Momentum · HÍBRID-A8 · Top 3 per score
-</div>
+  <!-- Footer -->
+  <div class="etf-footer" id="etfFooter">
+    V3 Composite Momentum · HÍBRID-A8 · Top 3 per score
+  </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════ -->
@@ -537,166 +537,166 @@ V3 Composite Momentum · HÍBRID-A8 · Top 3 per score
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="paneConfige" class="main-pane">
 
-<!-- Hero -->
-<div class="ce-hero">
-<h1>🏆 Config <span>E</span></h1>
-<div class="sub">Sistema de senyals — Acumulació S&P 500 individual</div>
-<div class="ce-params" id="ceParams">
-<span class="ce-param">SMA200 rising 20d</span>
-<span class="ce-param">Price &gt; SMA200</span>
-<span class="ce-param">Pullback ≥1%</span>
-<span class="ce-param">ATR20 &lt; 1.5× MA50</span>
-<span class="ce-param">LdC 1.4× trailing stop</span>
-<span class="ce-param">8 posicions</span>
-</div>
-<div class="ce-regime" id="ceRegime"></div>
-<div class="ce-config" id="ceConfig">
-<label>Capital ($)</label>
-<input type="number" id="ceCapital" placeholder="100000" onchange="ceUpdateConfig()">
-<label>Mensual ($)</label>
-<input type="number" id="ceMonthly" placeholder="1000" onchange="ceUpdateConfig()">
-<span class="ce-config-info" id="ceConfigInfo"></span>
-</div>
-<div class="sub" id="ceUpd">Actualitzat: —</div>
-</div>
+  <!-- Hero -->
+  <div class="ce-hero">
+    <h1>🏆 Config <span>E</span></h1>
+    <div class="sub">Sistema de senyals — Acumulació S&P 500 individual</div>
+    <div class="ce-params" id="ceParams">
+      <span class="ce-param">SMA200 rising 20d</span>
+      <span class="ce-param">Price &gt; SMA200</span>
+      <span class="ce-param">Pullback ≥1%</span>
+      <span class="ce-param">ATR20 &lt; 1.5× MA50</span>
+      <span class="ce-param">LdC 1.4× trailing stop</span>
+      <span class="ce-param">8 posicions</span>
+    </div>
+    <div class="ce-regime" id="ceRegime"></div>
+    <div class="ce-config" id="ceConfig">
+      <label>Capital ($)</label>
+      <input type="number" id="ceCapital" placeholder="100000" onchange="ceUpdateConfig()">
+      <label>Mensual ($)</label>
+      <input type="number" id="ceMonthly" placeholder="1000" onchange="ceUpdateConfig()">
+      <span class="ce-config-info" id="ceConfigInfo"></span>
+    </div>
+    <div class="sub" id="ceUpd">Actualitzat: —</div>
+  </div>
 
-<!-- Controls -->
-<div class="ce-controls">
-<button class="etf-btn primary" id="runConfigeBtn" onclick="runConfigeScreener()">▶ Executar</button>
-</div>
+  <!-- Controls -->
+  <div class="ce-controls">
+    <button class="etf-btn primary" id="runConfigeBtn" onclick="runConfigeScreener()">▶ Executar</button>
+  </div>
 
-<!-- Metric cards -->
-<div class="ce-metrics" id="ceMetrics">
-<div class="ce-mc"><div class="lbl">Posicions</div><div class="val acc" id="ceNPos">—</div></div>
-<div class="ce-mc"><div class="lbl">Cash</div><div class="val" id="ceCash">—</div></div>
-<div class="ce-mc"><div class="lbl">Win Rate</div><div class="val green" id="ceWR">—</div></div>
-<div class="ce-mc"><div class="lbl">YTD Real.</div><div class="val" id="ceYTD">—</div></div>
-<div class="ce-mc"><div class="lbl">No Real.</div><div class="val" id="ceUnreal">—</div></div>
-<div class="ce-mc"><div class="lbl">Trades</div><div class="val" id="ceTrades">—</div></div>
-</div>
+  <!-- Metric cards -->
+  <div class="ce-metrics" id="ceMetrics">
+    <div class="ce-mc"><div class="lbl">Posicions</div><div class="val acc" id="ceNPos">—</div></div>
+    <div class="ce-mc"><div class="lbl">Cash</div><div class="val" id="ceCash">—</div></div>
+    <div class="ce-mc"><div class="lbl">Win Rate</div><div class="val green" id="ceWR">—</div></div>
+    <div class="ce-mc"><div class="lbl">YTD Real.</div><div class="val" id="ceYTD">—</div></div>
+    <div class="ce-mc"><div class="lbl">No Real.</div><div class="val" id="ceUnreal">—</div></div>
+    <div class="ce-mc"><div class="lbl">Trades</div><div class="val" id="ceTrades">—</div></div>
+  </div>
 
-<!-- Sub-tabs -->
-<div class="ce-tabs">
-<button class="ce-tab active" onclick="ceGoTab('sig')">📡 Senyals</button>
-<button class="ce-tab" onclick="ceGoTab('pos')">💼 Posicions</button>
-<button class="ce-tab" onclick="ceGoTab('hist')">📜 Historial</button>
-<button class="ce-tab" onclick="ceGoTab('ret')">📊 Rendiment</button>
-</div>
+  <!-- Sub-tabs -->
+  <div class="ce-tabs">
+    <button class="ce-tab active" onclick="ceGoTab('sig')">📡 Senyals</button>
+    <button class="ce-tab" onclick="ceGoTab('pos')">💼 Posicions</button>
+    <button class="ce-tab" onclick="ceGoTab('hist')">📜 Historial</button>
+    <button class="ce-tab" onclick="ceGoTab('ret')">📊 Rendiment</button>
+  </div>
 
-<!-- Tab: Senyals -->
-<div id="ceSig" class="ce-pane active">
-<div class="ce-section" id="cePortfolioSection" style="display:none;border-left:3px solid var(--acc);">
-<h3>💼 La Meva Cartera (<span id="cePortCount">0</span>)</h3>
-<div id="ceMyPortfolio"><div class="ce-empty" style="padding:12px">Cap posició manual — clica COMPRAR per afegir</div></div>
-</div>
-<div class="ce-section" style="display:none;border-left:3px solid var(--warn,#ff9800);">
-<h3>📊 Historial de Trades (<span id="ceHistCount">0</span>)</h3>
-<div id="ceTradeHistory"><div class="ce-empty" style="padding:12px">Cap trade registrat</div></div>
-</div>
-<div class="ce-section" id="ceModelPortfolio" style="display:none;border-left:3px solid var(--green);">
-<h3>🛒 Compres noves a executar (<span id="ceModelCount">0</span>)</h3>
-<div id="ceModelGrid" class="ce-sig-grid">
-<div class="ce-empty">Cap posició activa</div>
-</div>
-</div>
-<div class="ce-section" style="display:none;">
-<h3>🟢 Entrades avui</h3>
-<div id="ceEntriesToday" class="ce-sig-grid">
-<div class="ce-empty">Cap entrada avui</div>
-</div>
-</div>
-<div class="ce-section">
-<h3>🔴 Sortides avui</h3>
-<div id="ceExitsToday" class="ce-sig-grid">
-<div class="ce-empty">Cap sortida avui</div>
-</div>
-</div>
-<div class="ce-section">
-<h3>📡 Senyals d'entrada disponibles (<span id="ceSigCount">0</span>)</h3>
-<div id="ceSignals" class="ce-sig-grid">
-<div class="ce-empty">No hi ha senyals</div>
-</div>
-</div>
-<div class="ce-section">
-<h3>⏳ Cooldowns actius</h3>
-<div id="ceCooldowns">
-<div class="ce-empty">Cap cooldown</div>
-</div>
-</div>
-</div>
+  <!-- Tab: Senyals -->
+  <div id="ceSig" class="ce-pane active">
+    <div class="ce-section" id="cePortfolioSection" style="display:none;border-left:3px solid var(--acc);">
+      <h3>💼 La Meva Cartera (<span id="cePortCount">0</span>)</h3>
+      <div id="ceMyPortfolio"><div class="ce-empty" style="padding:12px">Cap posició manual — clica COMPRAR per afegir</div></div>
+    </div>
+        <div class="ce-section" style="display:none;border-left:3px solid var(--warn,#ff9800);">
+      <h3>📊 Historial de Trades (<span id="ceHistCount">0</span>)</h3>
+      <div id="ceTradeHistory"><div class="ce-empty" style="padding:12px">Cap trade registrat</div></div>
+    </div>
+    <div class="ce-section" id="ceModelPortfolio" style="display:none;border-left:3px solid var(--green);">
+      <h3>🛒 Compres noves a executar (<span id="ceModelCount">0</span>)</h3>
+      <div id="ceModelGrid" class="ce-sig-grid">
+        <div class="ce-empty">Cap posició activa</div>
+      </div>
+    </div>
+    <div class="ce-section" style="display:none;">
+      <h3>🟢 Entrades avui</h3>
+      <div id="ceEntriesToday" class="ce-sig-grid">
+        <div class="ce-empty">Cap entrada avui</div>
+      </div>
+    </div>
+    <div class="ce-section">
+      <h3>🔴 Sortides avui</h3>
+      <div id="ceExitsToday" class="ce-sig-grid">
+        <div class="ce-empty">Cap sortida avui</div>
+      </div>
+    </div>
+    <div class="ce-section">
+      <h3>📡 Senyals d'entrada disponibles (<span id="ceSigCount">0</span>)</h3>
+      <div id="ceSignals" class="ce-sig-grid">
+        <div class="ce-empty">No hi ha senyals</div>
+      </div>
+    </div>
+    <div class="ce-section">
+      <h3>⏳ Cooldowns actius</h3>
+      <div id="ceCooldowns">
+        <div class="ce-empty">Cap cooldown</div>
+      </div>
+    </div>
+  </div>
 
-<!-- Tab: Posicions -->
-<div id="cePos" class="ce-pane">
-<div class="ce-section">
-<h3>💼 Posicions obertes (<span id="cePosCount">0</span>/8)</h3>
-<div class="ce-tbl-wrap">
-<table class="ce-tbl" id="cePosTbl">
-<thead><tr><th>Ticker</th><th>Nom</th><th>Sector</th><th>Entrada</th><th>Stop</th><th>Acc</th><th>Dies</th><th></th></tr></thead>
-<tbody id="cePosBody">
-<tr><td colspan="8" class="ce-empty">Cap posicio oberta</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
+  <!-- Tab: Posicions -->
+  <div id="cePos" class="ce-pane">
+    <div class="ce-section">
+      <h3>💼 Posicions obertes (<span id="cePosCount">0</span>/8)</h3>
+      <div class="ce-tbl-wrap">
+        <table class="ce-tbl" id="cePosTbl">
+          <thead><tr><th>Ticker</th><th>Nom</th><th>Sector</th><th>Entrada</th><th>Stop</th><th>Acc</th><th>Dies</th><th></th></tr></thead>
+          <tbody id="cePosBody">
+            <tr><td colspan="8" class="ce-empty">Cap posicio oberta</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
-<!-- Tab: Historial -->
-<div id="ceHist" class="ce-pane">
-<div class="ce-section">
-<h3>📜 Ultims trades</h3>
-<div class="ce-tbl-wrap">
-<table class="ce-tbl" id="ceHistTbl">
-<thead>
-<tr>
-<th>Ticker</th>
-<th>Entrada</th>
-<th>Sortida</th>
-<th>Preu E.</th>
-<th>Preu S.</th>
-<th>P&L</th>
-<th>Dies</th>
-<th>Motiu</th>
-</tr>
-</thead>
-<tbody id="ceHistBody">
-<tr><td colspan="8" class="ce-empty">Cap trade registrat</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
+  <!-- Tab: Historial -->
+  <div id="ceHist" class="ce-pane">
+    <div class="ce-section">
+      <h3>📜 Ultims trades</h3>
+      <div class="ce-tbl-wrap">
+        <table class="ce-tbl" id="ceHistTbl">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Entrada</th>
+              <th>Sortida</th>
+              <th>Preu E.</th>
+              <th>Preu S.</th>
+              <th>P&L</th>
+              <th>Dies</th>
+              <th>Motiu</th>
+            </tr>
+          </thead>
+          <tbody id="ceHistBody">
+            <tr><td colspan="8" class="ce-empty">Cap trade registrat</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
-<!-- Tab: Rendiment -->
-<div id="ceRet" class="ce-pane">
-<div class="ce-section">
-<h3>📊 Metriques de rendiment</h3>
-<div class="ce-metrics" id="ceRetMetrics">
-<div class="ce-mc"><div class="lbl">Total trades</div><div class="val" id="ceRetTrades">—</div></div>
-<div class="ce-mc"><div class="lbl">Win Rate</div><div class="val green" id="ceRetWR">—</div></div>
-<div class="ce-mc"><div class="lbl">Avg Win</div><div class="val green" id="ceRetAvgW">—</div></div>
-<div class="ce-mc"><div class="lbl">Avg Loss</div><div class="val red" id="ceRetAvgL">—</div></div>
-<div class="ce-mc"><div class="lbl">Recent WR</div><div class="val" id="ceRetRecWR">—</div></div>
-<div class="ce-mc"><div class="lbl">YTD Real.</div><div class="val" id="ceRetYTD">—</div></div>
-</div>
-</div>
-<div class="ce-section">
-<h3>ℹ️ Backtest Config E (1996-2024)</h3>
-<div style="font-size:.75rem;color:var(--tx2);line-height:1.6;">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;">
-<span>CAGR: <b style="color:var(--green)">20.3%</b></span>
-<span>Final: <b style="color:var(--green)">2,261,200€</b></span>
-<span>Anys positius alpha: <b>12/17</b></span>
-<span>Alpha mitja: <b style="color:var(--green)">+6.8%</b></span>
-<span>Max Drawdown: <b style="color:var(--red)">-55.2%</b></span>
-<span>Sharpe estimat: <b>~0.8</b></span>
-</div>
-<div style="margin-top:8px;padding:8px;background:var(--bg3);border-radius:6px;font-size:.7rem;">
-📌 5 anys alpha negatiu estructurals (mega-cap concentration): 2011, 2017, 2021, 2023, 2024.
-Nomes 2011 perd en absolut; la resta guanya pero menys que SPY.
-</div>
-</div>
-</div>
-</div>
+  <!-- Tab: Rendiment -->
+  <div id="ceRet" class="ce-pane">
+    <div class="ce-section">
+      <h3>📊 Metriques de rendiment</h3>
+      <div class="ce-metrics" id="ceRetMetrics">
+        <div class="ce-mc"><div class="lbl">Total trades</div><div class="val" id="ceRetTrades">—</div></div>
+        <div class="ce-mc"><div class="lbl">Win Rate</div><div class="val green" id="ceRetWR">—</div></div>
+        <div class="ce-mc"><div class="lbl">Avg Win</div><div class="val green" id="ceRetAvgW">—</div></div>
+        <div class="ce-mc"><div class="lbl">Avg Loss</div><div class="val red" id="ceRetAvgL">—</div></div>
+        <div class="ce-mc"><div class="lbl">Recent WR</div><div class="val" id="ceRetRecWR">—</div></div>
+        <div class="ce-mc"><div class="lbl">YTD Real.</div><div class="val" id="ceRetYTD">—</div></div>
+      </div>
+    </div>
+    <div class="ce-section">
+      <h3>ℹ️ Backtest Config E (1996-2024)</h3>
+      <div style="font-size:.75rem;color:var(--tx2);line-height:1.6;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;">
+          <span>CAGR: <b style="color:var(--green)">20.3%</b></span>
+          <span>Final: <b style="color:var(--green)">2,261,200€</b></span>
+          <span>Anys positius alpha: <b>12/17</b></span>
+          <span>Alpha mitja: <b style="color:var(--green)">+6.8%</b></span>
+          <span>Max Drawdown: <b style="color:var(--red)">-55.2%</b></span>
+          <span>Sharpe estimat: <b>~0.8</b></span>
+        </div>
+        <div style="margin-top:8px;padding:8px;background:var(--bg3);border-radius:6px;font-size:.7rem;">
+          📌 5 anys alpha negatiu estructurals (mega-cap concentration): 2011, 2017, 2021, 2023, 2024.
+          Nomes 2011 perd en absolut; la resta guanya pero menys que SPY.
+        </div>
+      </div>
+    </div>
+  </div>
 
 </div>
 
@@ -705,74 +705,74 @@ Nomes 2011 perd en absolut; la resta guanya pero menys que SPY.
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="paneSqar" class="main-pane">
 
-<div class="sqar-hero">
-<h1>🎯 <span>SQAR</span> Picks</h1>
-<div class="sub">Stable Quality Anti-Reversal — Rebalanceig anual</div>
-<div class="sqar-params" id="sqarParams"></div>
-<div class="sub" id="sqarUpd" style="margin-top:6px;">—</div>
-<button class="etf-btn primary" id="runSqarBtn" onclick="runSqarScreener()" style="margin-top:10px;">▶ Executar</button>
-</div>
+  <div class="sqar-hero">
+    <h1>🎯 <span>SQAR</span> Picks</h1>
+    <div class="sub">Stable Quality Anti-Reversal — Rebalanceig anual</div>
+    <div class="sqar-params" id="sqarParams"></div>
+    <div class="sub" id="sqarUpd" style="margin-top:6px;">—</div>
+    <button class="etf-btn primary" id="runSqarBtn" onclick="runSqarScreener()" style="margin-top:10px;">▶ Executar</button>
+  </div>
 
-<!-- Rendiment any per any -->
-<div class="sqar-bt" id="sqarBt">
-<h3>📊 Rendiment any per any</h3>
-<table class="sqar-yr-table" id="sqarYrTable">
-<thead>
-<tr><th>VY</th><th>SQAR</th><th>RSP</th><th>Δ</th></tr>
-</thead>
-<tbody id="sqarYrBody">
-<tr><td colspan="4" class="sqar-yr-empty">El seguiment començarà al març 2027</td></tr>
-</tbody>
-</table>
-<div class="sqar-yr-cumul" id="sqarYrCumul" style="display:none;"></div>
-</div>
+  <!-- Rendiment any per any -->
+  <div class="sqar-bt" id="sqarBt">
+    <h3>📊 Rendiment any per any</h3>
+    <table class="sqar-yr-table" id="sqarYrTable">
+      <thead>
+        <tr><th>VY</th><th>SQAR</th><th>RSP</th><th>Δ</th></tr>
+      </thead>
+      <tbody id="sqarYrBody">
+        <tr><td colspan="4" class="sqar-yr-empty">El seguiment començarà al març 2027</td></tr>
+      </tbody>
+    </table>
+    <div class="sqar-yr-cumul" id="sqarYrCumul" style="display:none;"></div>
+  </div>
 
-<!-- Summary cards -->
-<div class="sqar-meta" id="sqarMeta">
-<div class="m-card"><div class="m-label">Posicions</div><div class="m-val acc" id="sqN">—</div></div>
-<div class="m-card"><div class="m-label">Comprar</div><div class="m-val green" id="sqBuy">—</div></div>
-<div class="m-card"><div class="m-label">Vendre</div><div class="m-val" style="color:var(--red)" id="sqSell">—</div></div>
-<div class="m-card"><div class="m-label">Turnover</div><div class="m-val" id="sqTurn">—</div></div>
-</div>
+  <!-- Summary cards -->
+  <div class="sqar-meta" id="sqarMeta">
+    <div class="m-card"><div class="m-label">Posicions</div><div class="m-val acc" id="sqN">—</div></div>
+    <div class="m-card"><div class="m-label">Comprar</div><div class="m-val green" id="sqBuy">—</div></div>
+    <div class="m-card"><div class="m-label">Vendre</div><div class="m-val" style="color:var(--red)" id="sqSell">—</div></div>
+    <div class="m-card"><div class="m-label">Turnover</div><div class="m-val" id="sqTurn">—</div></div>
+  </div>
 
-<!-- Portfolio bar -->
-<div class="sqar-portfolio-bar" id="sqarPfBar" style="display:none;">
-<div>
-<span class="pf-label">💼 La meva cartera</span>
-<span class="pf-count" id="sqarPfCount"></span>
-</div>
-<div class="pf-actions">
-<button class="pf-btn" onclick="sqarExportPf()">📋 Exportar</button>
-<button class="pf-btn" onclick="sqarClearPf()" style="color:var(--red)">🗑 Buidar</button>
-</div>
-</div>
+  <!-- Portfolio bar -->
+  <div class="sqar-portfolio-bar" id="sqarPfBar" style="display:none;">
+    <div>
+      <span class="pf-label">💼 La meva cartera</span>
+      <span class="pf-count" id="sqarPfCount"></span>
+    </div>
+    <div class="pf-actions">
+      <button class="pf-btn" onclick="sqarExportPf()">📋 Exportar</button>
+      <button class="pf-btn" onclick="sqarClearPf()" style="color:var(--red)">🗑 Buidar</button>
+    </div>
+  </div>
 
-<!-- KEEP -->
-<div class="sqar-section">✓ Mantenir <span class="badge badge-keep" id="sqKeepN">0</span></div>
-<div class="sqar-list" id="sqKeepList"></div>
+  <!-- KEEP -->
+  <div class="sqar-section">✓ Mantenir <span class="badge badge-keep" id="sqKeepN">0</span></div>
+  <div class="sqar-list" id="sqKeepList"></div>
 
-<!-- BUY -->
-<div class="sqar-section">+ Comprar <span class="badge badge-buy" id="sqBuyN">0</span></div>
-<div class="sqar-list" id="sqBuyList"></div>
+  <!-- BUY -->
+  <div class="sqar-section">+ Comprar <span class="badge badge-buy" id="sqBuyN">0</span></div>
+  <div class="sqar-list" id="sqBuyList"></div>
 
-<!-- SELL -->
-<div class="sqar-section">− Vendre <span class="badge badge-sell" id="sqSellN">0</span></div>
-<div class="sqar-list" id="sqSellList"></div>
+  <!-- SELL -->
+  <div class="sqar-section">− Vendre <span class="badge badge-sell" id="sqSellN">0</span></div>
+  <div class="sqar-list" id="sqSellList"></div>
 
-<!-- Summary box -->
-<div class="sqar-sum" id="sqarSumBox">
-<div class="sqar-sum-grid">
-<span class="lbl">Total posicions</span><span class="val" id="sqsTot">—</span>
-<span class="lbl">Pes per posició</span><span class="val" id="sqsWt">—</span>
-<span class="lbl">Compres noves</span><span class="val" id="sqsBuys">—</span>
-<span class="lbl">Vendes</span><span class="val" id="sqsSells">—</span>
-<span class="lbl">Mantenir</span><span class="val" id="sqsKeeps">—</span>
-<span class="lbl">Total trades</span><span class="val" id="sqsTrades">—</span>
-<span class="lbl">Turnover</span><span class="val" id="sqsTurnover">—</span>
-</div>
-</div>
+  <!-- Summary box -->
+  <div class="sqar-sum" id="sqarSumBox">
+    <div class="sqar-sum-grid">
+      <span class="lbl">Total posicions</span><span class="val" id="sqsTot">—</span>
+      <span class="lbl">Pes per posició</span><span class="val" id="sqsWt">—</span>
+      <span class="lbl">Compres noves</span><span class="val" id="sqsBuys">—</span>
+      <span class="lbl">Vendes</span><span class="val" id="sqsSells">—</span>
+      <span class="lbl">Mantenir</span><span class="val" id="sqsKeeps">—</span>
+      <span class="lbl">Total trades</span><span class="val" id="sqsTrades">—</span>
+      <span class="lbl">Turnover</span><span class="val" id="sqsTurnover">—</span>
+    </div>
+  </div>
 
-<div class="sqar-note" id="sqarNote"></div>
+  <div class="sqar-note" id="sqarNote"></div>
 
 </div>
 
@@ -781,101 +781,101 @@ Nomes 2011 perd en absolut; la resta guanya pero menys que SPY.
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="paneBtc" class="main-pane">
 
-<!-- Signal Banner -->
-<div id="btcSignalBanner" class="phase-banner safe">
-<div class="phase-icon">₿</div>
-<div class="phase-info">
-<h2 id="btcBannerTitle">Carregant...</h2>
-<p id="btcBannerSub">Connectant amb dades BTC</p>
-</div>
-</div>
+  <!-- Signal Banner -->
+  <div id="btcSignalBanner" class="phase-banner safe">
+    <div class="phase-icon">₿</div>
+    <div class="phase-info">
+      <h2 id="btcBannerTitle">Carregant...</h2>
+      <p id="btcBannerSub">Connectant amb dades BTC</p>
+    </div>
+  </div>
 
-<!-- Price + Indicators Grid -->
-<div class="ind-grid" style="grid-template-columns:1fr 1fr 1fr;">
-<div class="ind-card">
-<div class="ind-label">Preu BTC (€)</div>
-<div class="ind-val" id="btcPreu">—</div>
-<div class="ind-meta" id="btcPreuMeta">—</div>
-</div>
-<div class="ind-card">
-<div class="ind-label">SMA150</div>
-<div class="ind-val" id="btcSma150">—</div>
-<div class="ind-meta" id="btcSmaMeta">—</div>
-<div class="ind-bar"><div class="ind-bar-fill" id="btcSmaBar" style="width:0;background:var(--green);"></div></div>
-</div>
-<div class="ind-card">
-<div class="ind-label">Suport (4w)</div>
-<div class="ind-val" id="btcSuport">—</div>
-<div class="ind-meta" id="btcSupMeta">—</div>
-</div>
-</div>
-<div class="ind-grid">
-<div class="ind-card">
-<div class="ind-label">RSI (14)</div>
-<div class="ind-val" id="btcRsi">—</div>
-<div class="ind-bar"><div class="ind-bar-fill" id="btcRsiBar" style="width:0;background:var(--green);"></div></div>
-</div>
-<div class="ind-card">
-<div class="ind-label">MFI (5w)</div>
-<div class="ind-val" id="btcMfi">—</div>
-<div class="ind-bar"><div class="ind-bar-fill" id="btcMfiBar" style="width:0;background:var(--green);"></div></div>
-</div>
-</div>
+  <!-- Price + Indicators Grid -->
+  <div class="ind-grid" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="ind-card">
+      <div class="ind-label">Preu BTC (€)</div>
+      <div class="ind-val" id="btcPreu">—</div>
+      <div class="ind-meta" id="btcPreuMeta">—</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-label">SMA150</div>
+      <div class="ind-val" id="btcSma150">—</div>
+      <div class="ind-meta" id="btcSmaMeta">—</div>
+      <div class="ind-bar"><div class="ind-bar-fill" id="btcSmaBar" style="width:0;background:var(--green);"></div></div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-label">Suport (4w)</div>
+      <div class="ind-val" id="btcSuport">—</div>
+      <div class="ind-meta" id="btcSupMeta">—</div>
+    </div>
+  </div>
+  <div class="ind-grid">
+    <div class="ind-card">
+      <div class="ind-label">RSI (14)</div>
+      <div class="ind-val" id="btcRsi">—</div>
+      <div class="ind-bar"><div class="ind-bar-fill" id="btcRsiBar" style="width:0;background:var(--green);"></div></div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-label">MFI (5w)</div>
+      <div class="ind-val" id="btcMfi">—</div>
+      <div class="ind-bar"><div class="ind-bar-fill" id="btcMfiBar" style="width:0;background:var(--green);"></div></div>
+    </div>
+  </div>
 
-<!-- DCA Card -->
-<div class="mode-card" id="btcDcaCard">
-<span class="mode-badge def" id="btcDcaBadge">DCA</span>
-<span class="mode-text" id="btcDcaText">€500/mes dia 1 · Extra: EXCEL·LENT +€10K | M.BONA +€3K</span>
-</div>
+  <!-- DCA Card -->
+  <div class="mode-card" id="btcDcaCard">
+    <span class="mode-badge def" id="btcDcaBadge">DCA</span>
+    <span class="mode-text" id="btcDcaText">€500/mes dia 1 · Extra: EXCEL·LENT +€10K | M.BONA +€3K</span>
+  </div>
 
-<!-- Signal Action Card -->
-<div id="btcSignalCard" class="btc-signal-card" style="display:none;">
-<div class="btc-sig-icon" id="btcSigIcon">🟢</div>
-<div class="btc-sig-body">
-<div class="btc-sig-title" id="btcSigTitle">—</div>
-<div class="btc-sig-detail" id="btcSigDetail">—</div>
-<div class="btc-sig-extra" id="btcSigExtra">—</div>
-</div>
-</div>
+  <!-- Signal Action Card -->
+  <div id="btcSignalCard" class="btc-signal-card" style="display:none;">
+    <div class="btc-sig-icon" id="btcSigIcon">🟢</div>
+    <div class="btc-sig-body">
+      <div class="btc-sig-title" id="btcSigTitle">—</div>
+      <div class="btc-sig-detail" id="btcSigDetail">—</div>
+      <div class="btc-sig-extra" id="btcSigExtra">—</div>
+    </div>
+  </div>
 
-<!-- Controls -->
-<div class="etf-controls">
-<button class="etf-btn primary" id="runBtcBtn" onclick="runBtcScreener()">▶ Executar Screener</button>
-</div>
+  <!-- Controls -->
+  <div class="etf-controls">
+    <button class="etf-btn primary" id="runBtcBtn" onclick="runBtcScreener()">▶ Executar Screener</button>
+  </div>
 
-<!-- Position Card -->
-<div id="btcPosSection" style="display:none;">
-<div class="section-title"><span class="icon">📈</span> Posició Oberta</div>
-<div class="btc-pos-card" id="btcPosCard"></div>
-</div>
+  <!-- Position Card -->
+  <div id="btcPosSection" style="display:none;">
+    <div class="section-title"><span class="icon">📈</span> Posició Oberta</div>
+    <div class="btc-pos-card" id="btcPosCard"></div>
+  </div>
 
-<!-- Benchmark -->
-<div class="section-title"><span class="icon">📊</span> Benchmark</div>
-<div class="rank-wrap">
-<table class="rank-tbl" id="btcBenchTable">
-<thead><tr><th style="text-align:left">Actiu</th><th>Preu</th><th>1M</th><th>3M</th><th>YTD</th><th>1Y</th></tr></thead>
-<tbody id="btcBenchBody">
-<tr><td colspan="6" style="text-align:center;color:var(--tx3);padding:16px;">Executa l'screener per veure benchmark</td></tr>
-</tbody>
-</table>
-</div>
+  <!-- Benchmark -->
+  <div class="section-title"><span class="icon">📊</span> Benchmark</div>
+  <div class="rank-wrap">
+    <table class="rank-tbl" id="btcBenchTable">
+      <thead><tr><th style="text-align:left">Actiu</th><th>Preu</th><th>1M</th><th>3M</th><th>YTD</th><th>1Y</th></tr></thead>
+      <tbody id="btcBenchBody">
+        <tr><td colspan="6" style="text-align:center;color:var(--tx3);padding:16px;">Executa l'screener per veure benchmark</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<!-- Strategy Info -->
-<div class="btc-strat-info">
-<div class="section-title"><span class="icon">📋</span> Estratègia</div>
-<div class="btc-strat-grid">
-<div class="btc-strat-item"><span class="btc-s-label">Base</span><span class="btc-s-val">DCA €500/mes (dia 1)</span></div>
-<div class="btc-strat-item"><span class="btc-s-label">EXCEL·LENT</span><span class="btc-s-val green">+€10.000 (rebot al suport + zona barata)</span></div>
-<div class="btc-strat-item"><span class="btc-s-label">MOLT BONA</span><span class="btc-s-val yellow">+€3.000 (prop suport + zona barata)</span></div>
-<div class="btc-strat-item"><span class="btc-s-label">Zona barata</span><span class="btc-s-val">Preu < SMA150 × 0.90</span></div>
-<div class="btc-strat-item"><span class="btc-s-label">Filosofia</span><span class="btc-s-val green">DCA Pur — Mai Vendre</span></div>
+  <!-- Strategy Info -->
+  <div class="btc-strat-info">
+    <div class="section-title"><span class="icon">📋</span> Estratègia</div>
+    <div class="btc-strat-grid">
+      <div class="btc-strat-item"><span class="btc-s-label">Base</span><span class="btc-s-val">DCA €500/mes (dia 1)</span></div>
+      <div class="btc-strat-item"><span class="btc-s-label">EXCEL·LENT</span><span class="btc-s-val green">+€10.000 (rebot al suport + zona barata)</span></div>
+      <div class="btc-strat-item"><span class="btc-s-label">MOLT BONA</span><span class="btc-s-val yellow">+€3.000 (prop suport + zona barata)</span></div>
+      <div class="btc-strat-item"><span class="btc-s-label">Zona barata</span><span class="btc-s-val">Preu < SMA150 × 0.90</span></div>
+      <div class="btc-strat-item"><span class="btc-s-label">Filosofia</span><span class="btc-s-val green">DCA Pur — Mai Vendre</span></div>
+      
+    </div>
+  </div>
 
-</div>
-</div>
-
-<div class="etf-footer" id="btcFooter">
-Screener BTC · DCA + Senyals Escalonades · SMA150 + Suport 4w
-</div>
+  <div class="etf-footer" id="btcFooter">
+    Screener BTC · DCA + Senyals Escalonades · SMA150 + Suport 4w
+  </div>
 
 </div>
 
@@ -884,198 +884,198 @@ Screener BTC · DCA + Senyals Escalonades · SMA150 + Suport 4w
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="paneGuanys" class="main-pane">
 
-<div class="sqar-hero">
-<h1>💰 <span>Guanys</span></h1>
-<div class="sub">Comparativa de rendiment per estratègia</div>
-</div>
+  <div class="sqar-hero">
+    <h1>💰 <span>Guanys</span></h1>
+    <div class="sub">Comparativa de rendiment per estratègia</div>
+  </div>
 
-<!-- Summary CAGR cards -->
-<div class="sqar-meta" id="guanysMeta">
-<div class="m-card"><div class="m-label">ETF CAGR</div><div class="m-val green" id="gEtfCagr">—</div></div>
-<div class="m-card"><div class="m-label">SQAR CAGR</div><div class="m-val green" id="gSqarCagr">—</div></div>
-</div>
+  <!-- Summary CAGR cards -->
+  <div class="sqar-meta" id="guanysMeta">
+    <div class="m-card"><div class="m-label">ETF CAGR</div><div class="m-val green" id="gEtfCagr">—</div></div>
+    <div class="m-card"><div class="m-label">SQAR CAGR</div><div class="m-val green" id="gSqarCagr">—</div></div>
+  </div>
 
-<!-- Chart -->
-<div class="sqar-bt" style="border-color:var(--green);">
-<h3>📊 Rendiment acumulat per estratègia</h3>
-<div style="height:300px;position:relative;"><canvas id="guanysChart"></canvas></div>
-</div>
+  <!-- Chart -->
+  <div class="sqar-bt" style="border-color:var(--green);">
+    <h3>📊 Rendiment acumulat per estratègia</h3>
+    <div style="height:300px;position:relative;"><canvas id="guanysChart"></canvas></div>
+  </div>
 
-<!-- Year-by-year comparison table -->
-<div class="sqar-bt">
-<h3>📅 Comparativa any per any (%)</h3>
-<div style="overflow-x:auto;">
-<table class="sqar-yr-table" id="guanysTable">
-<thead><tr><th>Any</th><th>ETF</th><th>SQAR</th></tr></thead>
-<tbody id="guanysBody">
-<tr><td colspan="4" class="sqar-yr-empty">Carregant dades...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+  <!-- Year-by-year comparison table -->
+  <div class="sqar-bt">
+    <h3>📅 Comparativa any per any (%)</h3>
+    <div style="overflow-x:auto;">
+      <table class="sqar-yr-table" id="guanysTable">
+        <thead><tr><th>Any</th><th>ETF</th><th>SQAR</th></tr></thead>
+        <tbody id="guanysBody">
+          <tr><td colspan="4" class="sqar-yr-empty">Carregant dades...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-<!-- Backtest summary comparison -->
-<div class="sqar-sum">
-<div class="sqar-sum-grid" style="grid-template-columns:1fr 1fr 1fr;">
-<span class="lbl"></span><span class="lbl" style="text-align:center;font-weight:700;">ETF</span><span class="lbl" style="text-align:center;font-weight:700;">SQAR</span>
-<span class="lbl">CAGR</span><span class="val" id="gcEtfCagr">—</span><span class="val" id="gcSqarCagr">—</span>
-<span class="lbl">Max DD</span><span class="val" id="gcEtfDD">—</span><span class="val" id="gcSqarDD">—</span>
-<span class="lbl">Calmar</span><span class="val" id="gcEtfCalm">—</span><span class="val" id="gcSqarCalm">—</span>
-</div>
-</div>
+  <!-- Backtest summary comparison -->
+  <div class="sqar-sum">
+    <div class="sqar-sum-grid" style="grid-template-columns:1fr 1fr 1fr;">
+      <span class="lbl"></span><span class="lbl" style="text-align:center;font-weight:700;">ETF</span><span class="lbl" style="text-align:center;font-weight:700;">SQAR</span>
+      <span class="lbl">CAGR</span><span class="val" id="gcEtfCagr">—</span><span class="val" id="gcSqarCagr">—</span>
+      <span class="lbl">Max DD</span><span class="val" id="gcEtfDD">—</span><span class="val" id="gcSqarDD">—</span>
+      <span class="lbl">Calmar</span><span class="val" id="gcEtfCalm">—</span><span class="val" id="gcSqarCalm">—</span>
+    </div>
+  </div>
 
-<div class="sqar-note">
-La comparativa mostra el rendiment de backtest de cada estratègia.
-ETF = ETF Momentum (real si disponible), SQAR = rebalanceig anual.
-</div>
+  <div class="sqar-note">
+    La comparativa mostra el rendiment de backtest de cada estratègia.
+    ETF = ETF Momentum (real si disponible), SQAR = rebalanceig anual.
+  </div>
 
 </div>
 
 <!-- ═══ LOGIN OVERLAY ═══ -->
 <div id="loginOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;align-items:center;justify-content:center;padding:16px;">
-<div style="background:var(--bg2);border:1px solid var(--brd);border-radius:var(--radius2);padding:24px;width:100%;max-width:380px;max-height:85vh;overflow-y:auto;">
-<h3 style="margin-bottom:16px;">Selecciona usuari</h3>
-<div id="loginUserList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
-<div id="loginPassSection" style="display:none;">
-<label style="font-size:.78rem;font-weight:600;margin:10px 0 4px;display:block;color:var(--tx2);">Contrasenya</label>
-<input type="password" id="loginPassInput" style="width:100%;padding:8px 10px;border:1px solid var(--brd);border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-size:.85rem;" onkeydown="if(event.key==='Enter')doLogin()">
-<div id="loginError" style="display:none;color:var(--red);font-size:.75rem;margin-top:4px;">Contrasenya incorrecta</div>
-<div style="display:flex;gap:8px;margin-top:12px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doLogin()">Entrar</button>
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cancelLogin()">Cancel·lar</button>
-</div>
-</div>
-<div id="loginLogoutSection" style="display:none;margin-top:12px;border-top:1px solid var(--brd);padding-top:12px;">
-<button style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--red);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="logoutUser()">Tancar sessio</button>
-</div>
-<div id="loginAdminSection" style="display:none;margin-top:8px;">
-<button style="width:100%;padding:8px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx2);font-family:var(--font);font-size:.75rem;cursor:pointer;" onclick="cancelLogin();openUserMgmt()">Gestio usuaris</button>
-</div>
-</div>
+  <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:var(--radius2);padding:24px;width:100%;max-width:380px;max-height:85vh;overflow-y:auto;">
+    <h3 style="margin-bottom:16px;">Selecciona usuari</h3>
+    <div id="loginUserList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+    <div id="loginPassSection" style="display:none;">
+      <label style="font-size:.78rem;font-weight:600;margin:10px 0 4px;display:block;color:var(--tx2);">Contrasenya</label>
+      <input type="password" id="loginPassInput" style="width:100%;padding:8px 10px;border:1px solid var(--brd);border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-size:.85rem;" onkeydown="if(event.key==='Enter')doLogin()">
+      <div id="loginError" style="display:none;color:var(--red);font-size:.75rem;margin-top:4px;">Contrasenya incorrecta</div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doLogin()">Entrar</button>
+        <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cancelLogin()">Cancel·lar</button>
+      </div>
+    </div>
+    <div id="loginLogoutSection" style="display:none;margin-top:12px;border-top:1px solid var(--brd);padding-top:12px;">
+      <button style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--red);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="logoutUser()">Tancar sessio</button>
+    </div>
+    <div id="loginAdminSection" style="display:none;margin-top:8px;">
+      <button style="width:100%;padding:8px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx2);font-family:var(--font);font-size:.75rem;cursor:pointer;" onclick="cancelLogin();openUserMgmt()">Gestio usuaris</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ SETUP WIZARD MODAL ═══ -->
 <div id="mSetup" class="mo">
-<div class="mo-c">
-<h3>Configuracio inicial</h3>
-<label>Nom</label>
-<input type="text" id="setupName" placeholder="El teu nom">
-<label>Contrasenya</label>
-<input type="password" id="setupPass" placeholder="Contrasenya">
-<label>Contrasenya mestra (admin)</label>
-<input type="password" id="setupMaster" placeholder="Contrasenya mestra">
-<label>DCA mensual (EUR)</label>
-<input type="number" id="setupDca" value="10000">
-<div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doSetup()">Crear perfil</button>
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mSetup')">Cancel·lar</button>
-</div>
-</div>
+  <div class="mo-c">
+    <h3>Configuracio inicial</h3>
+    <label>Nom</label>
+    <input type="text" id="setupName" placeholder="El teu nom">
+    <label>Contrasenya</label>
+    <input type="password" id="setupPass" placeholder="Contrasenya">
+    <label>Contrasenya mestra (admin)</label>
+    <input type="password" id="setupMaster" placeholder="Contrasenya mestra">
+    <label>DCA mensual (EUR)</label>
+    <input type="number" id="setupDca" value="10000">
+    <div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doSetup()">Crear perfil</button>
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mSetup')">Cancel·lar</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ USER MANAGEMENT MODAL ═══ -->
 <div id="mUserMgmt" class="mo">
-<div class="mo-c" style="max-width:500px;">
-<h3>Gestio d'usuaris</h3>
-<div id="umUserList" style="margin-bottom:16px;"></div>
-<div style="border-top:1px solid var(--brd);padding-top:12px;margin-top:8px;">
-<div style="font-size:.78rem;font-weight:600;margin-bottom:8px;color:var(--tx2);">Afegir usuari</div>
-<input type="text" id="umNewName" placeholder="Nom">
-<input type="password" id="umNewPass" placeholder="Contrasenya">
-<input type="number" id="umNewDca" value="5000" placeholder="DCA mensual">
-<button class="btn" style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;margin-top:8px;" onclick="addUser()">Afegir</button>
-</div>
-<div style="border-top:1px solid var(--brd);padding-top:12px;margin-top:12px;">
-<div style="font-size:.78rem;font-weight:600;margin-bottom:8px;color:var(--tx2);">Canviar contrasenya mestra</div>
-<input type="password" id="umNewMaster" placeholder="Nova contrasenya mestra">
-<button class="btn" style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;margin-top:8px;" onclick="changeMaster()">Canviar</button>
-</div>
-<div style="display:flex;gap:8px;margin-top:16px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mUserMgmt')">Tancar</button>
-</div>
-</div>
+  <div class="mo-c" style="max-width:500px;">
+    <h3>Gestio d'usuaris</h3>
+    <div id="umUserList" style="margin-bottom:16px;"></div>
+    <div style="border-top:1px solid var(--brd);padding-top:12px;margin-top:8px;">
+      <div style="font-size:.78rem;font-weight:600;margin-bottom:8px;color:var(--tx2);">Afegir usuari</div>
+      <input type="text" id="umNewName" placeholder="Nom">
+      <input type="password" id="umNewPass" placeholder="Contrasenya">
+      <input type="number" id="umNewDca" value="5000" placeholder="DCA mensual">
+      <button class="btn" style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;margin-top:8px;" onclick="addUser()">Afegir</button>
+    </div>
+    <div style="border-top:1px solid var(--brd);padding-top:12px;margin-top:12px;">
+      <div style="font-size:.78rem;font-weight:600;margin-bottom:8px;color:var(--tx2);">Canviar contrasenya mestra</div>
+      <input type="password" id="umNewMaster" placeholder="Nova contrasenya mestra">
+      <button class="btn" style="width:100%;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;margin-top:8px;" onclick="changeMaster()">Canviar</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;">
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mUserMgmt')">Tancar</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ RESET PASSWORD MODAL ═══ -->
 <div id="mResetPass" class="mo">
-<div class="mo-c">
-<h3 id="resetPassTitle">Resetejar contrasenya</h3>
-<label>Contrasenya mestra</label>
-<input type="password" id="resetMasterInput" placeholder="Contrasenya mestra">
-<label>Nova contrasenya</label>
-<input type="password" id="resetNewPass" placeholder="Nova contrasenya">
-<div id="resetError" style="display:none;color:var(--red);font-size:.75rem;margin-top:4px;"></div>
-<div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doResetPass()">Resetejar</button>
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mResetPass')">Cancel·lar</button>
-</div>
-</div>
+  <div class="mo-c">
+    <h3 id="resetPassTitle">Resetejar contrasenya</h3>
+    <label>Contrasenya mestra</label>
+    <input type="password" id="resetMasterInput" placeholder="Contrasenya mestra">
+    <label>Nova contrasenya</label>
+    <input type="password" id="resetNewPass" placeholder="Nova contrasenya">
+    <div id="resetError" style="display:none;color:var(--red);font-size:.75rem;margin-top:4px;"></div>
+    <div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doResetPass()">Resetejar</button>
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mResetPass')">Cancel·lar</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ ETF BUY MODAL ═══ -->
 <div id="mEtfBuy" class="mo">
-<div class="mo-c">
-<h3>Registrar compra ETF</h3>
-<input type="hidden" id="buyEtf">
-<input type="hidden" id="buyTicker">
-<input type="hidden" id="buyUcits">
-<input type="hidden" id="buyIsin">
-<input type="hidden" id="buyEtfFullName">
-<div style="font-weight:600;margin-bottom:4px;" id="buyEtfName"></div>
-<div style="font-size:.72rem;color:var(--tx2);margin-bottom:12px;" id="buyEtfUcits"></div>
-<label>Data</label>
-<input type="date" id="buyDate">
-<label>Preu per participacio (EUR)</label>
-<input type="number" id="buyPrice" step="0.01">
-<label>Participacions</label>
-<input type="number" id="buyShares" step="0.001">
-<div style="font-size:.78rem;color:var(--tx2);margin-top:8px;" id="buyTotal"></div>
-<div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doRecordBuy()">Registrar compra</button>
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfBuy')">Cancel·lar</button>
-</div>
-</div>
+  <div class="mo-c">
+    <h3>Registrar compra ETF</h3>
+    <input type="hidden" id="buyEtf">
+    <input type="hidden" id="buyTicker">
+    <input type="hidden" id="buyUcits">
+    <input type="hidden" id="buyIsin">
+    <input type="hidden" id="buyEtfFullName">
+    <div style="font-weight:600;margin-bottom:4px;" id="buyEtfName"></div>
+    <div style="font-size:.72rem;color:var(--tx2);margin-bottom:12px;" id="buyEtfUcits"></div>
+    <label>Data</label>
+    <input type="date" id="buyDate">
+    <label>Preu per participacio (EUR)</label>
+    <input type="number" id="buyPrice" step="0.01">
+    <label>Participacions</label>
+    <input type="number" id="buyShares" step="0.001">
+    <div style="font-size:.78rem;color:var(--tx2);margin-top:8px;" id="buyTotal"></div>
+    <div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doRecordBuy()">Registrar compra</button>
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfBuy')">Cancel·lar</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ ETF SELL MODAL ═══ -->
 <div id="mEtfSell" class="mo">
-<div class="mo-c">
-<h3 id="sellEtfTitle">Tancar posicio ETF</h3>
-<input type="hidden" id="sellTradeId">
-<label>Data venda</label>
-<input type="date" id="sellDate">
-<label>Preu venda per participacio (EUR)</label>
-<input type="number" id="sellPrice" step="0.01">
-<div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doSellEtf()">Tancar posicio</button>
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfSell')">Cancel·lar</button>
-</div>
-</div>
+  <div class="mo-c">
+    <h3 id="sellEtfTitle">Tancar posicio ETF</h3>
+    <input type="hidden" id="sellTradeId">
+    <label>Data venda</label>
+    <input type="date" id="sellDate">
+    <label>Preu venda per participacio (EUR)</label>
+    <input type="number" id="sellPrice" step="0.01">
+    <div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doSellEtf()">Tancar posicio</button>
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfSell')">Cancel·lar</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ ETF PRICE UPDATE MODAL ═══ -->
 <div id="mEtfPrices" class="mo">
-<div class="mo-c">
-<h3>Actualitzar preus ETF</h3>
-<div id="priceUpdateList"></div>
-<div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doUpdatePrices()">Actualitzar</button>
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfPrices')">Cancel·lar</button>
-</div>
-</div>
+  <div class="mo-c">
+    <h3>Actualitzar preus ETF</h3>
+    <div id="priceUpdateList"></div>
+    <div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="doUpdatePrices()">Actualitzar</button>
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfPrices')">Cancel·lar</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ ETF SETTINGS MODAL ═══ -->
 <div id="mEtfSt" class="mo">
-<div class="mo-c">
-<h3>Configuracio ETF</h3>
-<label>DCA mensual (EUR)</label>
-<input type="number" id="etfDcaInput" step="100">
-<div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="saveEtfDca()">Desar</button>
-<button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfSt')">Cancel·lar</button>
-</div>
-</div>
+  <div class="mo-c">
+    <h3>Configuracio ETF</h3>
+    <label>DCA mensual (EUR)</label>
+    <input type="number" id="etfDcaInput" step="100">
+    <div class="btn-row" style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="saveEtfDca()">Desar</button>
+      <button class="btn" style="flex:1;padding:9px;border:none;border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-weight:600;font-size:.82rem;cursor:pointer;" onclick="cmo('mEtfSt')">Cancel·lar</button>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
@@ -1108,289 +1108,289 @@ function setCurUser(id){localStorage.setItem(CUR_USER_KEY,id);}
 let _selectedUserId=null;
 
 function initUserSystem(){
-const users=getUsers();
-const cur=getCurUser();
-if(cur){onUserLogin(cur);return;}
-// No blocking — just update header for optional access
-updateHeaderUserArea();
+  const users=getUsers();
+  const cur=getCurUser();
+  if(cur){onUserLogin(cur);return;}
+  // No blocking — just update header for optional access
+  updateHeaderUserArea();
 }
 
 function updateHeaderUserArea(){
-const hdr=document.getElementById('hdrUser');
-const users=getUsers();
-hdr.style.display='flex';
-const av=document.getElementById('hdrAvatar');
-if(users.length===0){
-hdr.onclick=function(){showSetupWizard()};
-document.getElementById('hdrName').textContent='Perfils';
-av.textContent='👤';av.style.background='transparent';av.style.fontSize='.85rem';
-}else{
-hdr.onclick=function(){showLoginScreen()};
-document.getElementById('hdrName').textContent='Entrar';
-av.textContent='👤';av.style.background='transparent';av.style.fontSize='.85rem';
-}
+  const hdr=document.getElementById('hdrUser');
+  const users=getUsers();
+  hdr.style.display='flex';
+  const av=document.getElementById('hdrAvatar');
+  if(users.length===0){
+    hdr.onclick=function(){showSetupWizard()};
+    document.getElementById('hdrName').textContent='Perfils';
+    av.textContent='👤';av.style.background='transparent';av.style.fontSize='.85rem';
+  }else{
+    hdr.onclick=function(){showLoginScreen()};
+    document.getElementById('hdrName').textContent='Entrar';
+    av.textContent='👤';av.style.background='transparent';av.style.fontSize='.85rem';
+  }
 }
 
 function showSetupWizard(){
-document.getElementById('loginOverlay').style.display='none';
-document.getElementById('mSetup').classList.add('show');
+  document.getElementById('loginOverlay').style.display='none';
+  document.getElementById('mSetup').classList.add('show');
 }
 
 function doSetup(){
-const name=document.getElementById('setupName').value.trim();
-const pass=document.getElementById('setupPass').value;
-const master=document.getElementById('setupMaster').value;
-const dca=parseFloat(document.getElementById('setupDca').value)||10000;
-if(!name){toast('Posa un nom','err');return;}
-if(!pass){toast('Posa una contrasenya','err');return;}
-if(!master){toast('Posa la contrasenya mestra','err');return;}
-const user={id:'u_'+Date.now(),name,hash:uHash(pass),dca,isAdmin:true};
-saveUsersLS([user]);
-localStorage.setItem(MASTER_KEY,uHash(master));
-cmo('mSetup');
-onUserLogin(user);
-toast('✅ Perfil creat!');
+  const name=document.getElementById('setupName').value.trim();
+  const pass=document.getElementById('setupPass').value;
+  const master=document.getElementById('setupMaster').value;
+  const dca=parseFloat(document.getElementById('setupDca').value)||10000;
+  if(!name){toast('Posa un nom','err');return;}
+  if(!pass){toast('Posa una contrasenya','err');return;}
+  if(!master){toast('Posa la contrasenya mestra','err');return;}
+  const user={id:'u_'+Date.now(),name,hash:uHash(pass),dca,isAdmin:true};
+  saveUsersLS([user]);
+  localStorage.setItem(MASTER_KEY,uHash(master));
+  cmo('mSetup');
+  onUserLogin(user);
+  toast('✅ Perfil creat!');
 }
 
 function showLoginScreen(){
-const overlay=document.getElementById('loginOverlay');
-overlay.style.display='flex';
-const users=getUsers();
-const list=document.getElementById('loginUserList');
-_selectedUserId=null;
-let html='';
-users.forEach(u=>{
-const col=avColor(u.name);
-html+=`<div class="user-btn" data-uid="${u.id}" onclick="selectLoginUser('${u.id}')">
-<div class="user-avatar" style="background:${col}">${avInitial(u.name)}</div>
-<div class="user-info">
-${u.name}${u.isAdmin?'<span class="user-admin-tag">ADMIN</span>':''}
-</div>
-</div>`;
-});
-list.innerHTML=html;
-document.getElementById('loginPassSection').style.display='none';
-document.getElementById('loginError').style.display='none';
-document.getElementById('loginPassInput').value='';
-// Show logout if currently logged in
-const curUser=getCurUser();
-document.getElementById('loginLogoutSection').style.display=curUser?'block':'none';
-// Show admin section if any admin exists
-const hasAdmin=users.some(u=>u.isAdmin);
-document.getElementById('loginAdminSection').style.display=hasAdmin?'block':'none';
+  const overlay=document.getElementById('loginOverlay');
+  overlay.style.display='flex';
+  const users=getUsers();
+  const list=document.getElementById('loginUserList');
+  _selectedUserId=null;
+  let html='';
+  users.forEach(u=>{
+    const col=avColor(u.name);
+    html+=`<div class="user-btn" data-uid="${u.id}" onclick="selectLoginUser('${u.id}')">
+      <div class="user-avatar" style="background:${col}">${avInitial(u.name)}</div>
+      <div class="user-info">
+        ${u.name}${u.isAdmin?'<span class="user-admin-tag">ADMIN</span>':''}
+      </div>
+    </div>`;
+  });
+  list.innerHTML=html;
+  document.getElementById('loginPassSection').style.display='none';
+  document.getElementById('loginError').style.display='none';
+  document.getElementById('loginPassInput').value='';
+  // Show logout if currently logged in
+  const curUser=getCurUser();
+  document.getElementById('loginLogoutSection').style.display=curUser?'block':'none';
+  // Show admin section if any admin exists
+  const hasAdmin=users.some(u=>u.isAdmin);
+  document.getElementById('loginAdminSection').style.display=hasAdmin?'block':'none';
 }
 
 function selectLoginUser(id){
-_selectedUserId=id;
-document.querySelectorAll('.user-btn').forEach(b=>{b.classList.toggle('selected',b.dataset.uid===id);});
-document.getElementById('loginPassSection').style.display='block';
-document.getElementById('loginError').style.display='none';
-document.getElementById('loginPassInput').value='';
-document.getElementById('loginPassInput').focus();
+  _selectedUserId=id;
+  document.querySelectorAll('.user-btn').forEach(b=>{b.classList.toggle('selected',b.dataset.uid===id);});
+  document.getElementById('loginPassSection').style.display='block';
+  document.getElementById('loginError').style.display='none';
+  document.getElementById('loginPassInput').value='';
+  document.getElementById('loginPassInput').focus();
 }
 
 function doLogin(){
-if(!_selectedUserId)return;
-const pass=document.getElementById('loginPassInput').value;
-const users=getUsers();
-const user=users.find(u=>u.id===_selectedUserId);
-if(!user)return;
-const masterHash=localStorage.getItem(MASTER_KEY)||'';
-if(uHash(pass)===user.hash || uHash(pass)===masterHash){
-onUserLogin(user);
-}else{
-document.getElementById('loginError').style.display='block';
-document.getElementById('loginPassInput').value='';
-document.getElementById('loginPassInput').focus();
-}
+  if(!_selectedUserId)return;
+  const pass=document.getElementById('loginPassInput').value;
+  const users=getUsers();
+  const user=users.find(u=>u.id===_selectedUserId);
+  if(!user)return;
+  const masterHash=localStorage.getItem(MASTER_KEY)||'';
+  if(uHash(pass)===user.hash || uHash(pass)===masterHash){
+    onUserLogin(user);
+  }else{
+    document.getElementById('loginError').style.display='block';
+    document.getElementById('loginPassInput').value='';
+    document.getElementById('loginPassInput').focus();
+  }
 }
 
 function cancelLogin(){
-_selectedUserId=null;
-document.querySelectorAll('.user-btn').forEach(b=>b.classList.remove('selected'));
-document.getElementById('loginPassSection').style.display='none';
-// Always allow closing — login is optional
-document.getElementById('loginOverlay').style.display='none';
+  _selectedUserId=null;
+  document.querySelectorAll('.user-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('loginPassSection').style.display='none';
+  // Always allow closing — login is optional
+  document.getElementById('loginOverlay').style.display='none';
 }
 
 function onUserLogin(user){
-setCurUser(user.id);
-document.getElementById('loginOverlay').style.display='none';
-// Update header
-const hdr=document.getElementById('hdrUser');
-hdr.style.display='flex';
-hdr.onclick=function(){showLoginScreen()};
-document.getElementById('hdrName').textContent=user.name;
-const av=document.getElementById('hdrAvatar');
-av.textContent=avInitial(user.name);
-av.style.background=avColor(user.name);
-av.style.fontSize='.6rem';
-// Apply user's DCA
-ETF.dca=user.dca||10000;
-saveEtf();
-document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
-if(ETF._lastData)renderEtfOrders(ETF._lastData);
-renderEtfPortfolio();
+  setCurUser(user.id);
+  document.getElementById('loginOverlay').style.display='none';
+  // Update header
+  const hdr=document.getElementById('hdrUser');
+  hdr.style.display='flex';
+  hdr.onclick=function(){showLoginScreen()};
+  document.getElementById('hdrName').textContent=user.name;
+  const av=document.getElementById('hdrAvatar');
+  av.textContent=avInitial(user.name);
+  av.style.background=avColor(user.name);
+  av.style.fontSize='.6rem';
+  // Apply user's DCA
+  ETF.dca=user.dca||10000;
+  saveEtf();
+  document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
+  if(ETF._lastData)renderEtfOrders(ETF._lastData);
+  renderEtfPortfolio();
 }
 
 function logoutUser(){
-localStorage.removeItem(CUR_USER_KEY);
-document.getElementById('loginOverlay').style.display='none';
-updateHeaderUserArea();
-// Reset DCA to default
-ETF.dca=10000;saveEtf();
-document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
-if(ETF._lastData)renderEtfOrders(ETF._lastData);
-document.getElementById('etfPortfolio').style.display='none';
-toast('Sessió tancada');
+  localStorage.removeItem(CUR_USER_KEY);
+  document.getElementById('loginOverlay').style.display='none';
+  updateHeaderUserArea();
+  // Reset DCA to default
+  ETF.dca=10000;saveEtf();
+  document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
+  if(ETF._lastData)renderEtfOrders(ETF._lastData);
+  document.getElementById('etfPortfolio').style.display='none';
+  toast('Sessió tancada');
 }
 
 function openUserMgmt(){
-// Require master password
-const master=prompt('Contrasenya mestra:');
-if(!master)return;
-const masterHash=localStorage.getItem(MASTER_KEY)||'';
-if(uHash(master)!==masterHash){toast('Contrasenya mestra incorrecta','err');return;}
-renderUserMgmt();
-document.getElementById('mUserMgmt').classList.add('show');
+  // Require master password
+  const master=prompt('Contrasenya mestra:');
+  if(!master)return;
+  const masterHash=localStorage.getItem(MASTER_KEY)||'';
+  if(uHash(master)!==masterHash){toast('Contrasenya mestra incorrecta','err');return;}
+  renderUserMgmt();
+  document.getElementById('mUserMgmt').classList.add('show');
 }
 
 function renderUserMgmt(){
-const users=getUsers();
-const list=document.getElementById('umUserList');
-let html='';
-users.forEach(u=>{
-const col=avColor(u.name);
-html+=`<div class="um-row">
-<div class="user-avatar" style="background:${col}">${avInitial(u.name)}</div>
-<div class="um-name">${u.name}${u.isAdmin?' 👑':''}</div>
-<div class="um-dca">${u.dca?u.dca.toLocaleString('ca-ES')+'€':'—'}</div>
-<div class="um-actions">
-<button onclick="editUserDca('${u.id}')">💶</button>
-<button onclick="resetUserPass('${u.id}')">🔑</button>
-${!u.isAdmin?`<button class="danger" onclick="deleteUser('${u.id}')">🗑️</button>`:''}
-</div>
-</div>`;
-});
-list.innerHTML=html;
+  const users=getUsers();
+  const list=document.getElementById('umUserList');
+  let html='';
+  users.forEach(u=>{
+    const col=avColor(u.name);
+    html+=`<div class="um-row">
+      <div class="user-avatar" style="background:${col}">${avInitial(u.name)}</div>
+      <div class="um-name">${u.name}${u.isAdmin?' 👑':''}</div>
+      <div class="um-dca">${u.dca?u.dca.toLocaleString('ca-ES')+'€':'—'}</div>
+      <div class="um-actions">
+        <button onclick="editUserDca('${u.id}')">💶</button>
+        <button onclick="resetUserPass('${u.id}')">🔑</button>
+        ${!u.isAdmin?`<button class="danger" onclick="deleteUser('${u.id}')">🗑️</button>`:''}
+      </div>
+    </div>`;
+  });
+  list.innerHTML=html;
 }
 
 function addUser(){
-const name=document.getElementById('umNewName').value.trim();
-const pass=document.getElementById('umNewPass').value;
-const dca=parseFloat(document.getElementById('umNewDca').value)||5000;
-if(!name){toast('Posa un nom','err');return;}
-if(!pass){toast('Posa una contrasenya','err');return;}
-const users=getUsers();
-if(users.some(u=>u.name.toLowerCase()===name.toLowerCase())){toast('Ja existeix un usuari amb aquest nom','err');return;}
-users.push({id:'u_'+Date.now(),name,hash:uHash(pass),dca,isAdmin:false});
-saveUsersLS(users);
-document.getElementById('umNewName').value='';
-document.getElementById('umNewPass').value='';
-document.getElementById('umNewDca').value='5000';
-renderUserMgmt();
-toast('✅ Usuari afegit: '+name);
+  const name=document.getElementById('umNewName').value.trim();
+  const pass=document.getElementById('umNewPass').value;
+  const dca=parseFloat(document.getElementById('umNewDca').value)||5000;
+  if(!name){toast('Posa un nom','err');return;}
+  if(!pass){toast('Posa una contrasenya','err');return;}
+  const users=getUsers();
+  if(users.some(u=>u.name.toLowerCase()===name.toLowerCase())){toast('Ja existeix un usuari amb aquest nom','err');return;}
+  users.push({id:'u_'+Date.now(),name,hash:uHash(pass),dca,isAdmin:false});
+  saveUsersLS(users);
+  document.getElementById('umNewName').value='';
+  document.getElementById('umNewPass').value='';
+  document.getElementById('umNewDca').value='5000';
+  renderUserMgmt();
+  toast('✅ Usuari afegit: '+name);
 }
 
 function deleteUser(id){
-const users=getUsers();
-const u=users.find(x=>x.id===id);
-if(!u)return;
-if(!confirm(`Eliminar l'usuari "${u.name}"?`))return;
-saveUsersLS(users.filter(x=>x.id!==id));
-if(localStorage.getItem(CUR_USER_KEY)===id)localStorage.removeItem(CUR_USER_KEY);
-renderUserMgmt();
-toast('Usuari eliminat: '+u.name);
+  const users=getUsers();
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  if(!confirm(`Eliminar l'usuari "${u.name}"?`))return;
+  saveUsersLS(users.filter(x=>x.id!==id));
+  if(localStorage.getItem(CUR_USER_KEY)===id)localStorage.removeItem(CUR_USER_KEY);
+  renderUserMgmt();
+  toast('Usuari eliminat: '+u.name);
 }
 
 function editUserDca(id){
-const users=getUsers();
-const u=users.find(x=>x.id===id);
-if(!u)return;
-const val=prompt(`DCA mensual per ${u.name} (€):`,u.dca||5000);
-if(val===null)return;
-u.dca=parseFloat(val)||5000;
-saveUsersLS(users);
-// If editing current user, update live
-const cur=getCurUser();
-if(cur&&cur.id===id){
-ETF.dca=u.dca;saveEtf();
-document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
-if(ETF._lastData)renderEtfOrders(ETF._lastData);
-}
-renderUserMgmt();
-toast('✅ DCA actualitzat: '+u.name+' → '+u.dca.toLocaleString('ca-ES')+'€');
+  const users=getUsers();
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  const val=prompt(`DCA mensual per ${u.name} (€):`,u.dca||5000);
+  if(val===null)return;
+  u.dca=parseFloat(val)||5000;
+  saveUsersLS(users);
+  // If editing current user, update live
+  const cur=getCurUser();
+  if(cur&&cur.id===id){
+    ETF.dca=u.dca;saveEtf();
+    document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
+    if(ETF._lastData)renderEtfOrders(ETF._lastData);
+  }
+  renderUserMgmt();
+  toast('✅ DCA actualitzat: '+u.name+' → '+u.dca.toLocaleString('ca-ES')+'€');
 }
 
 let _resetUserId=null;
 function resetUserPass(id){
-_resetUserId=id;
-const users=getUsers();
-const u=users.find(x=>x.id===id);
-if(!u)return;
-document.getElementById('resetPassTitle').textContent='Resetejar contrasenya: '+u.name;
-document.getElementById('resetMasterInput').value='';
-document.getElementById('resetNewPass').value='';
-document.getElementById('resetError').style.display='none';
-document.getElementById('mResetPass').classList.add('show');
+  _resetUserId=id;
+  const users=getUsers();
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  document.getElementById('resetPassTitle').textContent='Resetejar contrasenya: '+u.name;
+  document.getElementById('resetMasterInput').value='';
+  document.getElementById('resetNewPass').value='';
+  document.getElementById('resetError').style.display='none';
+  document.getElementById('mResetPass').classList.add('show');
 }
 
 function doResetPass(){
-const master=document.getElementById('resetMasterInput').value;
-const newPass=document.getElementById('resetNewPass').value;
-const masterHash=localStorage.getItem(MASTER_KEY)||'';
-if(uHash(master)!==masterHash){
-document.getElementById('resetError').textContent='Contrasenya mestra incorrecta';
-document.getElementById('resetError').style.display='block';return;
-}
-if(!newPass){
-document.getElementById('resetError').textContent='Posa una nova contrasenya';
-document.getElementById('resetError').style.display='block';return;
-}
-const users=getUsers();
-const u=users.find(x=>x.id===_resetUserId);
-if(!u)return;
-u.hash=uHash(newPass);
-saveUsersLS(users);
-cmo('mResetPass');
-toast('✅ Contrasenya de '+u.name+' resetejada');
+  const master=document.getElementById('resetMasterInput').value;
+  const newPass=document.getElementById('resetNewPass').value;
+  const masterHash=localStorage.getItem(MASTER_KEY)||'';
+  if(uHash(master)!==masterHash){
+    document.getElementById('resetError').textContent='Contrasenya mestra incorrecta';
+    document.getElementById('resetError').style.display='block';return;
+  }
+  if(!newPass){
+    document.getElementById('resetError').textContent='Posa una nova contrasenya';
+    document.getElementById('resetError').style.display='block';return;
+  }
+  const users=getUsers();
+  const u=users.find(x=>x.id===_resetUserId);
+  if(!u)return;
+  u.hash=uHash(newPass);
+  saveUsersLS(users);
+  cmo('mResetPass');
+  toast('✅ Contrasenya de '+u.name+' resetejada');
 }
 
 function changeMaster(){
-const newMaster=document.getElementById('umNewMaster').value;
-if(!newMaster){toast('Posa una contrasenya','err');return;}
-localStorage.setItem(MASTER_KEY,uHash(newMaster));
-document.getElementById('umNewMaster').value='';
-toast('✅ Contrasenya mestra canviada');
+  const newMaster=document.getElementById('umNewMaster').value;
+  if(!newMaster){toast('Posa una contrasenya','err');return;}
+  localStorage.setItem(MASTER_KEY,uHash(newMaster));
+  document.getElementById('umNewMaster').value='';
+  toast('✅ Contrasenya mestra canviada');
 }
 
 // Theme
 let _theme=localStorage.getItem('scr_theme')||'dark';
 function applyTheme(){
-if(_theme==='light')document.documentElement.setAttribute('data-theme','light');
-else document.documentElement.removeAttribute('data-theme');
-const b=document.getElementById('themeBtn');if(b)b.textContent=_theme==='light'?'🌙':'☀️';
+  if(_theme==='light')document.documentElement.setAttribute('data-theme','light');
+  else document.documentElement.removeAttribute('data-theme');
+  const b=document.getElementById('themeBtn');if(b)b.textContent=_theme==='light'?'🌙':'☀️';
 }
 function toggleTheme(){_theme=_theme==='light'?'dark':'light';localStorage.setItem('scr_theme',_theme);applyTheme();}
 applyTheme();
 
 // Main tab switching
 function switchMain(tab){
-document.querySelectorAll('.top-tab').forEach(t=>t.classList.remove('active'));
-document.querySelectorAll('.main-pane').forEach(p=>p.classList.remove('active'));
-const map={
-etf:['mainTabEtf','paneEtf'],
-confige:['mainTabConfige','paneConfige'],
-sqar:['mainTabSqar','paneSqar'],
-btc:['mainTabBtc','paneBtc'],
-guanys:['mainTabGuanys','paneGuanys']
-};
-const m=map[tab]||map.etf;
-document.getElementById(m[0]).classList.add('active');
-document.getElementById(m[1]).classList.add('active');
-localStorage.setItem('scr_main_tab',tab);
-if(tab==='guanys')loadGuanysData();
-if(tab==='confige')loadConfigeData();
+  document.querySelectorAll('.top-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.main-pane').forEach(p=>p.classList.remove('active'));
+  const map={
+    etf:['mainTabEtf','paneEtf'],
+    confige:['mainTabConfige','paneConfige'],
+    sqar:['mainTabSqar','paneSqar'],
+    btc:['mainTabBtc','paneBtc'],
+    guanys:['mainTabGuanys','paneGuanys']
+  };
+  const m=map[tab]||map.etf;
+  document.getElementById(m[0]).classList.add('active');
+  document.getElementById(m[1]).classList.add('active');
+  localStorage.setItem('scr_main_tab',tab);
+  if(tab==='guanys')loadGuanysData();
+  if(tab==='confige')loadConfigeData();
 }
 // Restore last tab
 const _lastMain=localStorage.getItem('scr_main_tab');
@@ -1398,11 +1398,11 @@ if(_lastMain)switchMain(_lastMain);
 
 // Toast
 function toast(msg,type='ok'){
-let t=document.getElementById('toast');
-if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
-t.textContent=msg;t.className='toast '+type;
-requestAnimationFrame(()=>{t.classList.add('show');});
-clearTimeout(t._tid);t._tid=setTimeout(()=>t.classList.remove('show'),4000);
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.className='toast '+type;
+  requestAnimationFrame(()=>{t.classList.add('show');});
+  clearTimeout(t._tid);t._tid=setTimeout(()=>t.classList.remove('show'),4000);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1423,415 +1423,415 @@ document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
 const TRADES_KEY='scr_etf_trades';
 
 function getUserTrades(){
-const cur=getCurUser();
-if(!cur)return{trades:[],prices:{}};
-try{const all=JSON.parse(localStorage.getItem(TRADES_KEY))||{};return all[cur.id]||{trades:[],prices:{}};}
-catch(e){return{trades:[],prices:{}};}
+  const cur=getCurUser();
+  if(!cur)return{trades:[],prices:{}};
+  try{const all=JSON.parse(localStorage.getItem(TRADES_KEY))||{};return all[cur.id]||{trades:[],prices:{}};}
+  catch(e){return{trades:[],prices:{}};}
 }
 function saveUserTrades(data){
-const cur=getCurUser();if(!cur)return;
-try{const all=JSON.parse(localStorage.getItem(TRADES_KEY))||{};all[cur.id]=data;localStorage.setItem(TRADES_KEY,JSON.stringify(all));}catch(e){}
+  const cur=getCurUser();if(!cur)return;
+  try{const all=JSON.parse(localStorage.getItem(TRADES_KEY))||{};all[cur.id]=data;localStorage.setItem(TRADES_KEY,JSON.stringify(all));}catch(e){}
 }
 
 function openBuyModal(etf,ticker,ucits,isin,etfName,sugAmount){
-if(!getCurUser()){toast('Cal iniciar sessió per registrar compres','err');return;}
-document.getElementById('buyEtf').value=etf;
-document.getElementById('buyTicker').value=ticker;
-document.getElementById('buyUcits').value=ucits;
-document.getElementById('buyIsin').value=isin||'';
-document.getElementById('buyEtfFullName').value=etfName||'';
-document.getElementById('buyEtfName').textContent=etf+' — '+ticker;
-document.getElementById('buyEtfUcits').innerHTML=(ucits||'')+(isin?' · '+isin:'')+(etfName?'<br>'+etfName:'');
-document.getElementById('buyDate').value=new Date().toISOString().split('T')[0];
-document.getElementById('buyPrice').value='';
-document.getElementById('buyShares').value='';
-document.getElementById('buyTotal').textContent=sugAmount?'Import suggerit: '+fM(sugAmount):'';
-document.getElementById('mEtfBuy').classList.add('show');
-const calcT=()=>{
-const p=parseFloat(document.getElementById('buyPrice').value)||0;
-const s=parseFloat(document.getElementById('buyShares').value)||0;
-const t=p*s;
-document.getElementById('buyTotal').textContent=t>0?'Total: '+t.toFixed(2)+'€':(sugAmount?'Import suggerit: '+fM(sugAmount):'');
-};
-document.getElementById('buyPrice').oninput=calcT;
-document.getElementById('buyShares').oninput=calcT;
+  if(!getCurUser()){toast('Cal iniciar sessió per registrar compres','err');return;}
+  document.getElementById('buyEtf').value=etf;
+  document.getElementById('buyTicker').value=ticker;
+  document.getElementById('buyUcits').value=ucits;
+  document.getElementById('buyIsin').value=isin||'';
+  document.getElementById('buyEtfFullName').value=etfName||'';
+  document.getElementById('buyEtfName').textContent=etf+' — '+ticker;
+  document.getElementById('buyEtfUcits').innerHTML=(ucits||'')+(isin?' · '+isin:'')+(etfName?'<br>'+etfName:'');
+  document.getElementById('buyDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('buyPrice').value='';
+  document.getElementById('buyShares').value='';
+  document.getElementById('buyTotal').textContent=sugAmount?'Import suggerit: '+fM(sugAmount):'';
+  document.getElementById('mEtfBuy').classList.add('show');
+  const calcT=()=>{
+    const p=parseFloat(document.getElementById('buyPrice').value)||0;
+    const s=parseFloat(document.getElementById('buyShares').value)||0;
+    const t=p*s;
+    document.getElementById('buyTotal').textContent=t>0?'Total: '+t.toFixed(2)+'€':(sugAmount?'Import suggerit: '+fM(sugAmount):'');
+  };
+  document.getElementById('buyPrice').oninput=calcT;
+  document.getElementById('buyShares').oninput=calcT;
 }
 function buyFromCard(btn){
-openBuyModal(btn.dataset.etf,btn.dataset.ticker,btn.dataset.ucits,btn.dataset.isin,btn.dataset.name,parseInt(btn.dataset.amount));
+  openBuyModal(btn.dataset.etf,btn.dataset.ticker,btn.dataset.ucits,btn.dataset.isin,btn.dataset.name,parseInt(btn.dataset.amount));
 }
 
 function doRecordBuy(){
-const etf=document.getElementById('buyEtf').value;
-const ticker=document.getElementById('buyTicker').value;
-const ucits=document.getElementById('buyUcits').value;
-const isin=document.getElementById('buyIsin').value;
-const etfName=document.getElementById('buyEtfFullName').value;
-const date=document.getElementById('buyDate').value;
-const price=parseFloat(document.getElementById('buyPrice').value);
-const shares=parseFloat(document.getElementById('buyShares').value);
-if(!date){toast('Posa la data','err');return;}
-if(!price||price<=0){toast('Posa el preu','err');return;}
-if(!shares||shares<=0){toast('Posa les accions','err');return;}
-const data=getUserTrades();
-data.trades.push({id:'t_'+Date.now(),date,etf,ticker,ucits,isin,etfName,buyPrice:price,shares,amount:price*shares,month:date.substring(0,7),status:'open',sellDate:null,sellPrice:null});
-if(!data.prices)data.prices={};
-if(!data.prices[ucits])data.prices[ucits]={price,date};
-saveUserTrades(data);
-cmo('mEtfBuy');
-renderEtfPortfolio();
-if(ETF._lastData)renderEtfOrders(ETF._lastData);
-toast('✅ Compra registrada: '+etf+' ('+ucits+')');
+  const etf=document.getElementById('buyEtf').value;
+  const ticker=document.getElementById('buyTicker').value;
+  const ucits=document.getElementById('buyUcits').value;
+  const isin=document.getElementById('buyIsin').value;
+  const etfName=document.getElementById('buyEtfFullName').value;
+  const date=document.getElementById('buyDate').value;
+  const price=parseFloat(document.getElementById('buyPrice').value);
+  const shares=parseFloat(document.getElementById('buyShares').value);
+  if(!date){toast('Posa la data','err');return;}
+  if(!price||price<=0){toast('Posa el preu','err');return;}
+  if(!shares||shares<=0){toast('Posa les accions','err');return;}
+  const data=getUserTrades();
+  data.trades.push({id:'t_'+Date.now(),date,etf,ticker,ucits,isin,etfName,buyPrice:price,shares,amount:price*shares,month:date.substring(0,7),status:'open',sellDate:null,sellPrice:null});
+  if(!data.prices)data.prices={};
+  if(!data.prices[ucits])data.prices[ucits]={price,date};
+  saveUserTrades(data);
+  cmo('mEtfBuy');
+  renderEtfPortfolio();
+  if(ETF._lastData)renderEtfOrders(ETF._lastData);
+  toast('✅ Compra registrada: '+etf+' ('+ucits+')');
 }
 
 function openSellEtfModal(tradeId){
-const data=getUserTrades();
-const t=data.trades.find(x=>x.id===tradeId);
-if(!t)return;
-document.getElementById('sellTradeId').value=tradeId;
-document.getElementById('sellEtfTitle').textContent='💸 Tancar '+t.etf+' ('+t.ucits+')';
-document.getElementById('sellDate').value=new Date().toISOString().split('T')[0];
-document.getElementById('sellPrice').value='';
-document.getElementById('mEtfSell').classList.add('show');
+  const data=getUserTrades();
+  const t=data.trades.find(x=>x.id===tradeId);
+  if(!t)return;
+  document.getElementById('sellTradeId').value=tradeId;
+  document.getElementById('sellEtfTitle').textContent='💸 Tancar '+t.etf+' ('+t.ucits+')';
+  document.getElementById('sellDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('sellPrice').value='';
+  document.getElementById('mEtfSell').classList.add('show');
 }
 function doSellEtf(){
-const tradeId=document.getElementById('sellTradeId').value;
-const sellDate=document.getElementById('sellDate').value;
-const sellPrice=parseFloat(document.getElementById('sellPrice').value);
-if(!sellDate){toast('Posa la data','err');return;}
-if(!sellPrice||sellPrice<=0){toast('Posa el preu','err');return;}
-const data=getUserTrades();
-const t=data.trades.find(x=>x.id===tradeId);
-if(!t)return;
-t.status='closed';t.sellDate=sellDate;t.sellPrice=sellPrice;
-saveUserTrades(data);
-cmo('mEtfSell');
-renderEtfPortfolio();
-toast('✅ Posició tancada: '+t.etf);
+  const tradeId=document.getElementById('sellTradeId').value;
+  const sellDate=document.getElementById('sellDate').value;
+  const sellPrice=parseFloat(document.getElementById('sellPrice').value);
+  if(!sellDate){toast('Posa la data','err');return;}
+  if(!sellPrice||sellPrice<=0){toast('Posa el preu','err');return;}
+  const data=getUserTrades();
+  const t=data.trades.find(x=>x.id===tradeId);
+  if(!t)return;
+  t.status='closed';t.sellDate=sellDate;t.sellPrice=sellPrice;
+  saveUserTrades(data);
+  cmo('mEtfSell');
+  renderEtfPortfolio();
+  toast('✅ Posició tancada: '+t.etf);
 }
 
 function openPriceUpdateModal(){
-const data=getUserTrades();
-const open=data.trades.filter(t=>t.status==='open');
-const tickers=new Map();
-open.forEach(t=>{if(!tickers.has(t.ucits))tickers.set(t.ucits,{etf:t.etf,price:(data.prices&&data.prices[t.ucits])?data.prices[t.ucits].price:t.buyPrice});});
-if(tickers.size===0){toast('Sense posicions obertes');return;}
-let html='';
-tickers.forEach((info,ucits)=>{
-html+=`<div style="margin-bottom:10px;"><label style="font-size:.78rem;font-weight:600;">${info.etf} — ${ucits}</label><input type="number" class="pf-price-inp" data-ucits="${ucits}" step="0.01" value="${info.price.toFixed(2)}" style="width:100%;padding:8px 10px;border:1px solid var(--brd);border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-size:.85rem;"></div>`;
-});
-document.getElementById('priceUpdateList').innerHTML=html;
-document.getElementById('mEtfPrices').classList.add('show');
+  const data=getUserTrades();
+  const open=data.trades.filter(t=>t.status==='open');
+  const tickers=new Map();
+  open.forEach(t=>{if(!tickers.has(t.ucits))tickers.set(t.ucits,{etf:t.etf,price:(data.prices&&data.prices[t.ucits])?data.prices[t.ucits].price:t.buyPrice});});
+  if(tickers.size===0){toast('Sense posicions obertes');return;}
+  let html='';
+  tickers.forEach((info,ucits)=>{
+    html+=`<div style="margin-bottom:10px;"><label style="font-size:.78rem;font-weight:600;">${info.etf} — ${ucits}</label><input type="number" class="pf-price-inp" data-ucits="${ucits}" step="0.01" value="${info.price.toFixed(2)}" style="width:100%;padding:8px 10px;border:1px solid var(--brd);border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-size:.85rem;"></div>`;
+  });
+  document.getElementById('priceUpdateList').innerHTML=html;
+  document.getElementById('mEtfPrices').classList.add('show');
 }
 function doUpdatePrices(){
-const data=getUserTrades();if(!data.prices)data.prices={};
-const today=new Date().toISOString().split('T')[0];
-document.querySelectorAll('.pf-price-inp').forEach(inp=>{
-const u=inp.dataset.ucits,p=parseFloat(inp.value);
-if(u&&p>0)data.prices[u]={price:p,date:today};
-});
-saveUserTrades(data);cmo('mEtfPrices');renderEtfPortfolio();
-toast('✅ Preus actualitzats');
+  const data=getUserTrades();if(!data.prices)data.prices={};
+  const today=new Date().toISOString().split('T')[0];
+  document.querySelectorAll('.pf-price-inp').forEach(inp=>{
+    const u=inp.dataset.ucits,p=parseFloat(inp.value);
+    if(u&&p>0)data.prices[u]={price:p,date:today};
+  });
+  saveUserTrades(data);cmo('mEtfPrices');renderEtfPortfolio();
+  toast('✅ Preus actualitzats');
 }
 
 function calcPortfolioStats(data){
-const trades=data.trades||[],prices=data.prices||{};
-const open=trades.filter(t=>t.status==='open'),closed=trades.filter(t=>t.status==='closed');
-let totalInv=0,curVal=0,firstDate=null;
-open.forEach(t=>{
-totalInv+=t.amount;
-const cp=(prices[t.ucits]&&prices[t.ucits].price)?prices[t.ucits].price:t.buyPrice;
-curVal+=cp*t.shares;
-if(!firstDate||t.date<firstDate)firstDate=t.date;
-});
-closed.forEach(t=>{
-totalInv+=t.amount;curVal+=t.sellPrice*t.shares;
-if(!firstDate||t.date<firstDate)firstDate=t.date;
-});
-const pl=curVal-totalInv,plPct=totalInv>0?((curVal/totalInv-1)*100):0;
-let cagr=null;
-if(firstDate&&totalInv>0){
-const days=(Date.now()-new Date(firstDate).getTime())/(864e5);
-if(days>30)cagr=(Math.pow(curVal/totalInv,365.25/days)-1)*100;
-}
-return{totalInv,curVal,pl,plPct,cagr,firstDate,openCount:open.length,closedCount:closed.length,totalTrades:trades.length};
+  const trades=data.trades||[],prices=data.prices||{};
+  const open=trades.filter(t=>t.status==='open'),closed=trades.filter(t=>t.status==='closed');
+  let totalInv=0,curVal=0,firstDate=null;
+  open.forEach(t=>{
+    totalInv+=t.amount;
+    const cp=(prices[t.ucits]&&prices[t.ucits].price)?prices[t.ucits].price:t.buyPrice;
+    curVal+=cp*t.shares;
+    if(!firstDate||t.date<firstDate)firstDate=t.date;
+  });
+  closed.forEach(t=>{
+    totalInv+=t.amount;curVal+=t.sellPrice*t.shares;
+    if(!firstDate||t.date<firstDate)firstDate=t.date;
+  });
+  const pl=curVal-totalInv,plPct=totalInv>0?((curVal/totalInv-1)*100):0;
+  let cagr=null;
+  if(firstDate&&totalInv>0){
+    const days=(Date.now()-new Date(firstDate).getTime())/(864e5);
+    if(days>30)cagr=(Math.pow(curVal/totalInv,365.25/days)-1)*100;
+  }
+  return{totalInv,curVal,pl,plPct,cagr,firstDate,openCount:open.length,closedCount:closed.length,totalTrades:trades.length};
 }
 
 function renderEtfPortfolio(){
-const wrap=document.getElementById('etfPortfolio');
-if(!wrap)return;
-const cur=getCurUser();
-if(!cur){wrap.style.display='none';return;}
-const data=getUserTrades();
-if(!data.trades||!data.trades.length){wrap.style.display='none';return;}
-wrap.style.display='block';
-const stats=calcPortfolioStats(data),prices=data.prices||{};
-const plC=stats.pl>=0?'pos':'neg';
-// Summary
-document.getElementById('etfPfSummary').innerHTML=`
-<div class="pf-stat"><div class="pf-stat-label">Total invertit</div><div class="pf-stat-val">${stats.totalInv.toFixed(0)}€</div><div class="pf-stat-sub">${stats.totalTrades} compres</div></div>
-<div class="pf-stat"><div class="pf-stat-label">Valor actual</div><div class="pf-stat-val">${stats.curVal.toFixed(0)}€</div><div class="pf-stat-sub">${stats.openCount} obertes</div></div>
-<div class="pf-stat"><div class="pf-stat-label">P&L</div><div class="pf-stat-val ${plC}">${stats.pl>=0?'+':''}${stats.pl.toFixed(0)}€</div><div class="pf-stat-sub ${plC}">${stats.plPct>=0?'+':''}${stats.plPct.toFixed(1)}%</div></div>
-<div class="pf-stat"><div class="pf-stat-label">CAGR</div><div class="pf-stat-val ${stats.cagr!==null?(stats.cagr>=0?'pos':'neg'):''}">${stats.cagr!==null?(stats.cagr>=0?'+':'')+stats.cagr.toFixed(1)+'%':'—'}</div><div class="pf-stat-sub">${stats.firstDate?'des de '+stats.firstDate.substring(0,7):'—'}</div></div>`;
-// Open positions
-const open=data.trades.filter(t=>t.status==='open');
-let posH='';
-if(open.length){
-posH='<div class="rank-wrap"><table class="rank-tbl"><thead><tr><th>ETF</th><th>UCITS</th><th>Compra</th><th>Actual</th><th>Acc.</th><th>P&L</th><th>Valor</th><th></th></tr></thead><tbody>';
-open.forEach(t=>{
-const cp=(prices[t.ucits]&&prices[t.ucits].price)?prices[t.ucits].price:t.buyPrice;
-const v=cp*t.shares,pl=((cp/t.buyPrice)-1)*100,c=pl>=0?'pos':'neg';
-const priceAge=prices[t.ucits]?prices[t.ucits].date:'—';
-posH+=`<tr><td style="font-weight:700">${t.etf}</td><td style="font-size:.72rem;color:var(--tx2)">${t.ucits}</td>
-<td>${t.buyPrice.toFixed(2)}€</td><td>${cp.toFixed(2)}€<div style="font-size:.58rem;color:var(--tx3)">${priceAge}</div></td>
-<td>${t.shares%1===0?t.shares:t.shares.toFixed(3)}</td><td class="${c}">${pl>=0?'+':''}${pl.toFixed(1)}%</td>
-<td style="font-family:var(--mono)">${v.toFixed(0)}€</td>
-<td><button class="trade-btn sold" onclick="openSellEtfModal('${t.id}')" style="font-size:.6rem;padding:2px 6px;">Tancar</button></td></tr>`;
-});
-posH+='</tbody></table></div>';
-}
-// Closed positions
-const closed=data.trades.filter(t=>t.status==='closed');
-if(closed.length){
-posH+='<div style="margin-top:10px;font-size:.72rem;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;">Posicions tancades ('+closed.length+')</div>';
-posH+='<div class="rank-wrap"><table class="rank-tbl"><thead><tr><th>ETF</th><th>UCITS</th><th>Compra</th><th>Venda</th><th>P&L</th><th>Dates</th></tr></thead><tbody>';
-closed.slice().reverse().forEach(t=>{
-const pl=((t.sellPrice/t.buyPrice)-1)*100,c=pl>=0?'pos':'neg';
-posH+=`<tr><td style="font-weight:700">${t.etf}</td><td style="font-size:.72rem;color:var(--tx2)">${t.ucits}</td>
-<td>${t.buyPrice.toFixed(2)}€</td><td>${t.sellPrice.toFixed(2)}€</td>
-<td class="${c}">${pl>=0?'+':''}${pl.toFixed(1)}%</td>
-<td style="font-size:.68rem;color:var(--tx3)">${t.date} → ${t.sellDate}</td></tr>`;
-});
-posH+='</tbody></table></div>';
-}
-document.getElementById('etfPfPositions').innerHTML=posH;
-// Monthly history
-const months=new Map();
-data.trades.forEach(t=>{const m=t.month||t.date.substring(0,7);if(!months.has(m))months.set(m,[]);months.get(m).push(t);});
-const sorted=[...months.keys()].sort().reverse();
-let histH='';
-if(sorted.length){
-histH='<div style="font-size:.72rem;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Historial per mes</div>';
-sorted.forEach(m=>{
-const tr=months.get(m),tot=tr.reduce((s,t)=>s+t.amount,0);
-const items=tr.map(t=>`${t.etf}(${t.ucits}) ${t.shares%1===0?t.shares:t.shares.toFixed(3)}×${t.buyPrice.toFixed(2)}€`).join(' · ');
-histH+=`<div class="pf-month"><div class="pf-month-hdr">${m} — ${tot.toFixed(0)}€</div><div class="pf-month-items">${items}</div></div>`;
-});
-}
-document.getElementById('etfPfHistory').innerHTML=histH;
+  const wrap=document.getElementById('etfPortfolio');
+  if(!wrap)return;
+  const cur=getCurUser();
+  if(!cur){wrap.style.display='none';return;}
+  const data=getUserTrades();
+  if(!data.trades||!data.trades.length){wrap.style.display='none';return;}
+  wrap.style.display='block';
+  const stats=calcPortfolioStats(data),prices=data.prices||{};
+  const plC=stats.pl>=0?'pos':'neg';
+  // Summary
+  document.getElementById('etfPfSummary').innerHTML=`
+    <div class="pf-stat"><div class="pf-stat-label">Total invertit</div><div class="pf-stat-val">${stats.totalInv.toFixed(0)}€</div><div class="pf-stat-sub">${stats.totalTrades} compres</div></div>
+    <div class="pf-stat"><div class="pf-stat-label">Valor actual</div><div class="pf-stat-val">${stats.curVal.toFixed(0)}€</div><div class="pf-stat-sub">${stats.openCount} obertes</div></div>
+    <div class="pf-stat"><div class="pf-stat-label">P&L</div><div class="pf-stat-val ${plC}">${stats.pl>=0?'+':''}${stats.pl.toFixed(0)}€</div><div class="pf-stat-sub ${plC}">${stats.plPct>=0?'+':''}${stats.plPct.toFixed(1)}%</div></div>
+    <div class="pf-stat"><div class="pf-stat-label">CAGR</div><div class="pf-stat-val ${stats.cagr!==null?(stats.cagr>=0?'pos':'neg'):''}">${stats.cagr!==null?(stats.cagr>=0?'+':'')+stats.cagr.toFixed(1)+'%':'—'}</div><div class="pf-stat-sub">${stats.firstDate?'des de '+stats.firstDate.substring(0,7):'—'}</div></div>`;
+  // Open positions
+  const open=data.trades.filter(t=>t.status==='open');
+  let posH='';
+  if(open.length){
+    posH='<div class="rank-wrap"><table class="rank-tbl"><thead><tr><th>ETF</th><th>UCITS</th><th>Compra</th><th>Actual</th><th>Acc.</th><th>P&L</th><th>Valor</th><th></th></tr></thead><tbody>';
+    open.forEach(t=>{
+      const cp=(prices[t.ucits]&&prices[t.ucits].price)?prices[t.ucits].price:t.buyPrice;
+      const v=cp*t.shares,pl=((cp/t.buyPrice)-1)*100,c=pl>=0?'pos':'neg';
+      const priceAge=prices[t.ucits]?prices[t.ucits].date:'—';
+      posH+=`<tr><td style="font-weight:700">${t.etf}</td><td style="font-size:.72rem;color:var(--tx2)">${t.ucits}</td>
+        <td>${t.buyPrice.toFixed(2)}€</td><td>${cp.toFixed(2)}€<div style="font-size:.58rem;color:var(--tx3)">${priceAge}</div></td>
+        <td>${t.shares%1===0?t.shares:t.shares.toFixed(3)}</td><td class="${c}">${pl>=0?'+':''}${pl.toFixed(1)}%</td>
+        <td style="font-family:var(--mono)">${v.toFixed(0)}€</td>
+        <td><button class="trade-btn sold" onclick="openSellEtfModal('${t.id}')" style="font-size:.6rem;padding:2px 6px;">Tancar</button></td></tr>`;
+    });
+    posH+='</tbody></table></div>';
+  }
+  // Closed positions
+  const closed=data.trades.filter(t=>t.status==='closed');
+  if(closed.length){
+    posH+='<div style="margin-top:10px;font-size:.72rem;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;">Posicions tancades ('+closed.length+')</div>';
+    posH+='<div class="rank-wrap"><table class="rank-tbl"><thead><tr><th>ETF</th><th>UCITS</th><th>Compra</th><th>Venda</th><th>P&L</th><th>Dates</th></tr></thead><tbody>';
+    closed.slice().reverse().forEach(t=>{
+      const pl=((t.sellPrice/t.buyPrice)-1)*100,c=pl>=0?'pos':'neg';
+      posH+=`<tr><td style="font-weight:700">${t.etf}</td><td style="font-size:.72rem;color:var(--tx2)">${t.ucits}</td>
+        <td>${t.buyPrice.toFixed(2)}€</td><td>${t.sellPrice.toFixed(2)}€</td>
+        <td class="${c}">${pl>=0?'+':''}${pl.toFixed(1)}%</td>
+        <td style="font-size:.68rem;color:var(--tx3)">${t.date} → ${t.sellDate}</td></tr>`;
+    });
+    posH+='</tbody></table></div>';
+  }
+  document.getElementById('etfPfPositions').innerHTML=posH;
+  // Monthly history
+  const months=new Map();
+  data.trades.forEach(t=>{const m=t.month||t.date.substring(0,7);if(!months.has(m))months.set(m,[]);months.get(m).push(t);});
+  const sorted=[...months.keys()].sort().reverse();
+  let histH='';
+  if(sorted.length){
+    histH='<div style="font-size:.72rem;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Historial per mes</div>';
+    sorted.forEach(m=>{
+      const tr=months.get(m),tot=tr.reduce((s,t)=>s+t.amount,0);
+      const items=tr.map(t=>`${t.etf}(${t.ucits}) ${t.shares%1===0?t.shares:t.shares.toFixed(3)}×${t.buyPrice.toFixed(2)}€`).join(' · ');
+      histH+=`<div class="pf-month"><div class="pf-month-hdr">${m} — ${tot.toFixed(0)}€</div><div class="pf-month-items">${items}</div></div>`;
+    });
+  }
+  document.getElementById('etfPfHistory').innerHTML=histH;
 }
 
 function openEtfSettings(){
-document.getElementById('etfDcaInput').value=ETF.dca;
-document.getElementById('mEtfSt').classList.add('show');
+  document.getElementById('etfDcaInput').value=ETF.dca;
+  document.getElementById('mEtfSt').classList.add('show');
 }
 function saveEtfDca(){
-ETF.dca=parseFloat(document.getElementById('etfDcaInput').value)||10000;
-saveEtf();cmo('mEtfSt');
-document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
-if(ETF._lastData)renderEtfOrders(ETF._lastData);
-// Save to user record
-const cur=getCurUser();
-if(cur){const users=getUsers();const u=users.find(x=>x.id===cur.id);if(u){u.dca=ETF.dca;saveUsersLS(users);}}
-toast('✅ DCA actualitzat');
+  ETF.dca=parseFloat(document.getElementById('etfDcaInput').value)||10000;
+  saveEtf();cmo('mEtfSt');
+  document.getElementById('dcaDisplay').textContent=fM(ETF.dca).replace('€','');
+  if(ETF._lastData)renderEtfOrders(ETF._lastData);
+  // Save to user record
+  const cur=getCurUser();
+  if(cur){const users=getUsers();const u=users.find(x=>x.id===cur.id);if(u){u.dca=ETF.dca;saveUsersLS(users);}}
+  toast('✅ DCA actualitzat');
 }
 
 // ── FRED Live Fetch ──
 const T10Y3M_TH=0.50, OAS_TH=4.0;
 
 async function fetchFredCSV(series){
-const url=`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${series}&cosd=2024-01-01`;
-try{
-const r=await fetch(url);
-if(!r.ok)throw new Error(r.status);
-const txt=await r.text();
-const lines=txt.trim().split('\n');
-if(lines.length<2)return null;
-// Parse CSV — last non-empty value
-let lastVal=null,lastDate=null;
-for(let i=lines.length-1;i>=1;i--){
-const parts=lines[i].split(',');
-if(parts.length>=2){
-const v=parseFloat(parts[1]);
-if(!isNaN(v)){lastVal=v;lastDate=parts[0];break;}
-}
-}
-return lastVal!==null?{value:lastVal,date:lastDate}:null;
-}catch(e){return null;}
+  const url=`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${series}&cosd=2024-01-01`;
+  try{
+    const r=await fetch(url);
+    if(!r.ok)throw new Error(r.status);
+    const txt=await r.text();
+    const lines=txt.trim().split('\n');
+    if(lines.length<2)return null;
+    // Parse CSV — last non-empty value
+    let lastVal=null,lastDate=null;
+    for(let i=lines.length-1;i>=1;i--){
+      const parts=lines[i].split(',');
+      if(parts.length>=2){
+        const v=parseFloat(parts[1]);
+        if(!isNaN(v)){lastVal=v;lastDate=parts[0];break;}
+      }
+    }
+    return lastVal!==null?{value:lastVal,date:lastDate}:null;
+  }catch(e){return null;}
 }
 
 function renderPhase(fase,mode){
-const el=document.getElementById('etfPhase');
-el.className='phase-banner';
-if(fase==='safe'){
-el.classList.add('safe');
-el.innerHTML=`<div class="phase-icon">✅</div><div class="phase-info"><h2>SAFE — Expansió</h2><p>T10Y3M ≤ ${T10Y3M_TH}% · Momentum actiu sobre 5 ETFs growth</p></div>`;
-}else if(mode==='cash'){
-el.classList.add('crash');
-el.innerHTML=`<div class="phase-icon">⛔</div><div class="phase-info"><h2>DANGER + F3 — CASH PUR</h2><p>OAS ≥ ${OAS_TH}% · No comprar ETFs. Tot en cash.</p></div>`;
-}else{
-el.classList.add('danger');
-const mLabel=mode==='hibrid_a8'?'HÍBRID-A8 (tots 8 ETFs)':'Defensiu';
-el.innerHTML=`<div class="phase-icon">🟡</div><div class="phase-info"><h2>DANGER sense F3 — ${mLabel}</h2><p>T10Y3M > ${T10Y3M_TH}% · OAS < ${OAS_TH}% · Momentum Top 3 de ${mode==='hibrid_a8'?'8':'5'} ETFs</p></div>`;
-}
+  const el=document.getElementById('etfPhase');
+  el.className='phase-banner';
+  if(fase==='safe'){
+    el.classList.add('safe');
+    el.innerHTML=`<div class="phase-icon">✅</div><div class="phase-info"><h2>SAFE — Expansió</h2><p>T10Y3M ≤ ${T10Y3M_TH}% · Momentum actiu sobre 5 ETFs growth</p></div>`;
+  }else if(mode==='cash'){
+    el.classList.add('crash');
+    el.innerHTML=`<div class="phase-icon">⛔</div><div class="phase-info"><h2>DANGER + F3 — CASH PUR</h2><p>OAS ≥ ${OAS_TH}% · No comprar ETFs. Tot en cash.</p></div>`;
+  }else{
+    el.classList.add('danger');
+    const mLabel=mode==='hibrid_a8'?'HÍBRID-A8 (tots 8 ETFs)':'Defensiu';
+    el.innerHTML=`<div class="phase-icon">🟡</div><div class="phase-info"><h2>DANGER sense F3 — ${mLabel}</h2><p>T10Y3M > ${T10Y3M_TH}% · OAS < ${OAS_TH}% · Momentum Top 3 de ${mode==='hibrid_a8'?'8':'5'} ETFs</p></div>`;
+  }
 }
 
 function renderIndicator(id,val,date,threshold,isOAS){
-const elVal=document.getElementById(id);
-const elMeta=document.getElementById(id+'m');
-const elBar=document.getElementById(id+'bar');
-if(val===null||val===undefined){
-elVal.textContent='—';elVal.className='ind-val';
-elMeta.textContent='No disponible';
-return;
-}
-elVal.textContent=(isOAS?'':val>=0?'+':'')+val.toFixed(2)+'%';
-elMeta.textContent=date?`Últim: ${date}`:'';
+  const elVal=document.getElementById(id);
+  const elMeta=document.getElementById(id+'m');
+  const elBar=document.getElementById(id+'bar');
+  if(val===null||val===undefined){
+    elVal.textContent='—';elVal.className='ind-val';
+    elMeta.textContent='No disponible';
+    return;
+  }
+  elVal.textContent=(isOAS?'':val>=0?'+':'')+val.toFixed(2)+'%';
+  elMeta.textContent=date?`Últim: ${date}`:'';
 
-if(isOAS){
-if(val>=OAS_TH){elVal.className='ind-val red';}
-else if(val>=3.5){elVal.className='ind-val orange';}
-else if(val>=3.0){elVal.className='ind-val yellow';}
-else{elVal.className='ind-val green';}
-const pct=Math.min(100,val/6*100);
-elBar.style.width=pct+'%';
-elBar.style.background=val>=OAS_TH?'var(--red)':val>=3.5?'var(--orange)':val>=3.0?'var(--yellow)':'var(--green)';
-}else{
-if(val>T10Y3M_TH){elVal.className='ind-val red';}
-else if(val>0){elVal.className='ind-val yellow';}
-else{elVal.className='ind-val green';}
-const pct=Math.min(100,Math.max(0,(val+2)/4*100));
-elBar.style.width=pct+'%';
-elBar.style.background=val>T10Y3M_TH?'var(--red)':val>0?'var(--yellow)':'var(--green)';
-}
+  if(isOAS){
+    if(val>=OAS_TH){elVal.className='ind-val red';}
+    else if(val>=3.5){elVal.className='ind-val orange';}
+    else if(val>=3.0){elVal.className='ind-val yellow';}
+    else{elVal.className='ind-val green';}
+    const pct=Math.min(100,val/6*100);
+    elBar.style.width=pct+'%';
+    elBar.style.background=val>=OAS_TH?'var(--red)':val>=3.5?'var(--orange)':val>=3.0?'var(--yellow)':'var(--green)';
+  }else{
+    if(val>T10Y3M_TH){elVal.className='ind-val red';}
+    else if(val>0){elVal.className='ind-val yellow';}
+    else{elVal.className='ind-val green';}
+    const pct=Math.min(100,Math.max(0,(val+2)/4*100));
+    elBar.style.width=pct+'%';
+    elBar.style.background=val>T10Y3M_TH?'var(--red)':val>0?'var(--yellow)':'var(--green)';
+  }
 }
 
 function renderMode(fase,mode){
-const badge=document.getElementById('modeBadge');
-const text=document.getElementById('modeText');
-if(fase==='safe'){
-badge.className='mode-badge exp';badge.textContent='EXPANSIÓ';
-text.textContent='Momentum Top 3 sobre 5 ETFs growth (SMH, XLK, QQQ, XLE, XLV)';
-}else if(mode==='cash'){
-badge.className='mode-badge cash';badge.textContent='CASH';
-text.textContent='No comprar. Acumular DCA en cash al compte IB.';
-}else if(mode==='hibrid_a8'){
-badge.className='mode-badge hibrid';badge.textContent='HÍBRID-A8';
-text.textContent='Momentum Top 3 sobre tots 8 ETFs (el sistema decideix)';
-}else{
-badge.className='mode-badge def';badge.textContent='DEFENSIU';
-text.textContent='Momentum Top 3 sobre 5 ETFs defensius';
-}
+  const badge=document.getElementById('modeBadge');
+  const text=document.getElementById('modeText');
+  if(fase==='safe'){
+    badge.className='mode-badge exp';badge.textContent='EXPANSIÓ';
+    text.textContent='Momentum Top 3 sobre 5 ETFs growth (SMH, XLK, QQQ, XLE, XLV)';
+  }else if(mode==='cash'){
+    badge.className='mode-badge cash';badge.textContent='CASH';
+    text.textContent='No comprar. Acumular DCA en cash al compte IB.';
+  }else if(mode==='hibrid_a8'){
+    badge.className='mode-badge hibrid';badge.textContent='HÍBRID-A8';
+    text.textContent='Momentum Top 3 sobre tots 8 ETFs (el sistema decideix)';
+  }else{
+    badge.className='mode-badge def';badge.textContent='DEFENSIU';
+    text.textContent='Momentum Top 3 sobre 5 ETFs defensius';
+  }
 }
 
 function renderEtfRanking(data){
-if(!data||!data.ranking||!data.ranking.length){
-document.getElementById('etfRanking').innerHTML='<div class="no-data"><h3>Sense dades de momentum</h3><p>Executa l\'screener per generar les dades.</p></div>';
-return;
-}
-document.getElementById('etfNoData').style.display='none';
-let html='<table class="rank-tbl"><thead><tr><th>#</th><th>ETF</th><th>Ticker</th><th>1m</th><th>3m</th><th>6m</th><th>12m</th><th>Score</th><th>Tag</th><th>UCITS</th></tr></thead><tbody>';
-data.ranking.forEach((r,i)=>{
-const cls=r.isTop3?'top3':'';
-const s=v=>(v===null||v===undefined)?'—':`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(1)}%</span>`;
-let tag='',tagCls='';
-if(r.isTop3){tag='★ TOP';tagCls='tag-top';}
-else if(r.inExp&&r.inDef){tag='E+D';tagCls='tag-both';}
-else if(r.inExp){tag='EXP';tagCls='tag-exp';}
-else if(r.inDef){tag='DEF';tagCls='tag-def';}
-html+=`<tr class="${cls}"><td>${i+1}</td><td style="font-weight:700">${r.etf}</td><td>${r.ticker}</td>`;
-html+=`<td>${s(r.mom1m)}</td><td>${s(r.mom3m)}</td><td>${s(r.mom6m)}</td><td>${s(r.mom12m)}</td>`;
-html+=`<td style="font-weight:700">${s(r.score)}</td>`;
-html+=`<td><span class="tag ${tagCls}">${tag}</span></td>`;
-html+=`<td style="font-family:var(--mono);font-size:.68rem;color:var(--tx2)">${r.ucitsTicker||''}</td></tr>`;
-});
-html+='</tbody></table>';
-document.getElementById('etfRanking').innerHTML=html;
+  if(!data||!data.ranking||!data.ranking.length){
+    document.getElementById('etfRanking').innerHTML='<div class="no-data"><h3>Sense dades de momentum</h3><p>Executa l\'screener per generar les dades.</p></div>';
+    return;
+  }
+  document.getElementById('etfNoData').style.display='none';
+  let html='<table class="rank-tbl"><thead><tr><th>#</th><th>ETF</th><th>Ticker</th><th>1m</th><th>3m</th><th>6m</th><th>12m</th><th>Score</th><th>Tag</th><th>UCITS</th></tr></thead><tbody>';
+  data.ranking.forEach((r,i)=>{
+    const cls=r.isTop3?'top3':'';
+    const s=v=>(v===null||v===undefined)?'—':`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(1)}%</span>`;
+    let tag='',tagCls='';
+    if(r.isTop3){tag='★ TOP';tagCls='tag-top';}
+    else if(r.inExp&&r.inDef){tag='E+D';tagCls='tag-both';}
+    else if(r.inExp){tag='EXP';tagCls='tag-exp';}
+    else if(r.inDef){tag='DEF';tagCls='tag-def';}
+    html+=`<tr class="${cls}"><td>${i+1}</td><td style="font-weight:700">${r.etf}</td><td>${r.ticker}</td>`;
+    html+=`<td>${s(r.mom1m)}</td><td>${s(r.mom3m)}</td><td>${s(r.mom6m)}</td><td>${s(r.mom12m)}</td>`;
+    html+=`<td style="font-weight:700">${s(r.score)}</td>`;
+    html+=`<td><span class="tag ${tagCls}">${tag}</span></td>`;
+    html+=`<td style="font-family:var(--mono);font-size:.68rem;color:var(--tx2)">${r.ucitsTicker||''}</td></tr>`;
+  });
+  html+='</tbody></table>';
+  document.getElementById('etfRanking').innerHTML=html;
 }
 
 function renderEtfOrders(data){
-const el=document.getElementById('etfOrders');
-if(!data)return;
+  const el=document.getElementById('etfOrders');
+  if(!data)return;
 
-if(data.mode==='cash'){
-el.innerHTML=`<div class="cash-banner"><h3>⛔ CASH PUR — F3 Activa</h3><p>No comprar ETFs. DCA mensual (${fM(ETF.dca)}) s'acumula en cash al compte IB.</p><p style="margin-top:8px">Esperar Senyal Mestre (F4) per reentrar.</p></div>`;
-return;
-}
-if(!data.top3||!data.top3.length){el.innerHTML='<div class="no-data"><p>Sense dades.</p></div>';return;}
+  if(data.mode==='cash'){
+    el.innerHTML=`<div class="cash-banner"><h3>⛔ CASH PUR — F3 Activa</h3><p>No comprar ETFs. DCA mensual (${fM(ETF.dca)}) s'acumula en cash al compte IB.</p><p style="margin-top:8px">Esperar Senyal Mestre (F4) per reentrar.</p></div>`;
+    return;
+  }
+  if(!data.top3||!data.top3.length){el.innerHTML='<div class="no-data"><p>Sense dades.</p></div>';return;}
 
-const perEtf=ETF.dca/data.top3.length;
-const cur=getCurUser();
-const curMonth=new Date().toISOString().substring(0,7);
-let boughtThisMonth=new Set();
-if(cur){const td=getUserTrades();td.trades.forEach(t=>{if(t.month===curMonth)boughtThisMonth.add(t.ucits);});}
-let html='';
-data.top3.forEach(etf=>{
-const r=data.ranking.find(x=>x.etf===etf);
-if(!r)return;
-const already=boughtThisMonth.has(r.ucitsTicker);
-let buyBtn='';
-if(cur){
-if(already){buyBtn='<span class="pf-bought-tag">✅ Comprat</span>';}
-else{buyBtn=`<button class="trade-btn" onclick="buyFromCard(this)" data-etf="${escH(r.etf)}" data-ticker="${escH(r.ticker)}" data-ucits="${escH(r.ucitsTicker)}" data-isin="${escH(r.ucitsIsin)}" data-name="${escH(r.ucitsName)}" data-amount="${Math.round(perEtf)}">💰 Comprar</button>`;}
-}
-html+=`<div class="order-card buy">
-<div class="order-left">
-<div class="order-etf">✅ ${r.etf} <span style="color:var(--tx3);font-weight:400;font-size:.82rem">${r.ticker}</span></div>
-<div class="order-ucits">${r.ucitsTicker} · ${r.ucitsIsin} · ${r.ucitsName}</div>
-</div>
-<div class="order-right">
-<div class="order-amount">${fM(perEtf)}</div>
-<div class="order-score">Score: ${r.score>=0?'+':''}${r.score.toFixed(1)}%</div>
-${buyBtn}
-</div>
-</div>`;
-});
-html+=`<div style="text-align:center;font-size:.82rem;color:var(--tx2);padding:8px;">DCA total: ${fM(ETF.dca)} / ${data.top3.length} ETFs = ${fM(perEtf)} cadascun</div>`;
-el.innerHTML=html;
+  const perEtf=ETF.dca/data.top3.length;
+  const cur=getCurUser();
+  const curMonth=new Date().toISOString().substring(0,7);
+  let boughtThisMonth=new Set();
+  if(cur){const td=getUserTrades();td.trades.forEach(t=>{if(t.month===curMonth)boughtThisMonth.add(t.ucits);});}
+  let html='';
+  data.top3.forEach(etf=>{
+    const r=data.ranking.find(x=>x.etf===etf);
+    if(!r)return;
+    const already=boughtThisMonth.has(r.ucitsTicker);
+    let buyBtn='';
+    if(cur){
+      if(already){buyBtn='<span class="pf-bought-tag">✅ Comprat</span>';}
+      else{buyBtn=`<button class="trade-btn" onclick="buyFromCard(this)" data-etf="${escH(r.etf)}" data-ticker="${escH(r.ticker)}" data-ucits="${escH(r.ucitsTicker)}" data-isin="${escH(r.ucitsIsin)}" data-name="${escH(r.ucitsName)}" data-amount="${Math.round(perEtf)}">💰 Comprar</button>`;}
+    }
+    html+=`<div class="order-card buy">
+      <div class="order-left">
+        <div class="order-etf">✅ ${r.etf} <span style="color:var(--tx3);font-weight:400;font-size:.82rem">${r.ticker}</span></div>
+        <div class="order-ucits">${r.ucitsTicker} · ${r.ucitsIsin} · ${r.ucitsName}</div>
+      </div>
+      <div class="order-right">
+        <div class="order-amount">${fM(perEtf)}</div>
+        <div class="order-score">Score: ${r.score>=0?'+':''}${r.score.toFixed(1)}%</div>
+        ${buyBtn}
+      </div>
+    </div>`;
+  });
+  html+=`<div style="text-align:center;font-size:.82rem;color:var(--tx2);padding:8px;">DCA total: ${fM(ETF.dca)} / ${data.top3.length} ETFs = ${fM(perEtf)} cadascun</div>`;
+  el.innerHTML=html;
 }
 
 function renderEtfEvolution(data){
-const el=document.getElementById('etfEvolution');
-if(!data||!data.evolution||!data.evolution.length){el.innerHTML='';return;}
-let html='';
-data.evolution.forEach(ev=>{
-const expStr=ev.topExp.map(e=>`${e.etf}(${e.score>=0?'+':''}${e.score.toFixed(1)}%)`).join(', ');
-const defStr=ev.topDef.map(e=>`${e.etf}(${e.score>=0?'+':''}${e.score.toFixed(1)}%)`).join(', ');
-const hibStr=ev.topHibrid.map(e=>`${e.etf}(${e.score>=0?'+':''}${e.score.toFixed(1)}%)`).join(', ');
-html+=`<div class="evo-card">
-<div class="evo-date">${ev.date}</div>
-<div class="evo-row"><span class="evo-label" style="color:var(--green)">Expansió:</span>${expStr}</div>
-<div class="evo-row"><span class="evo-label" style="color:var(--yellow)">HÍBRID-A8:</span>${hibStr}</div>
-<div class="evo-row"><span class="evo-label" style="color:#60a5fa">Defensiu:</span>${defStr}</div>
-</div>`;
-});
-el.innerHTML=html;
+  const el=document.getElementById('etfEvolution');
+  if(!data||!data.evolution||!data.evolution.length){el.innerHTML='';return;}
+  let html='';
+  data.evolution.forEach(ev=>{
+    const expStr=ev.topExp.map(e=>`${e.etf}(${e.score>=0?'+':''}${e.score.toFixed(1)}%)`).join(', ');
+    const defStr=ev.topDef.map(e=>`${e.etf}(${e.score>=0?'+':''}${e.score.toFixed(1)}%)`).join(', ');
+    const hibStr=ev.topHibrid.map(e=>`${e.etf}(${e.score>=0?'+':''}${e.score.toFixed(1)}%)`).join(', ');
+    html+=`<div class="evo-card">
+      <div class="evo-date">${ev.date}</div>
+      <div class="evo-row"><span class="evo-label" style="color:var(--green)">Expansió:</span>${expStr}</div>
+      <div class="evo-row"><span class="evo-label" style="color:var(--yellow)">HÍBRID-A8:</span>${hibStr}</div>
+      <div class="evo-row"><span class="evo-label" style="color:#60a5fa">Defensiu:</span>${defStr}</div>
+    </div>`;
+  });
+  el.innerHTML=html;
 }
 
 function renderEtfForces(data){
-const el=document.getElementById('etfForces');
-if(!data||!data.forces){el.innerHTML='';return;}
-const ae=data.forces.avgExp, ad=data.forces.avgDef;
-const diff=ae!==null&&ad!==null?ae-ad:null;
-let verdict='';
-if(diff!==null){
-if(diff>5)verdict='Expansió domina';
-else if(diff<-5)verdict='Defensiu domina';
-else verdict='Equilibrat';
-}
-el.innerHTML=`
-<div class="force-card">
-<div class="force-label">Expansió (5 ETFs)</div>
-<div class="force-val ${ae>=0?'pos':'neg'}">${ae!==null?fP(ae):'—'}</div>
-</div>
-<div class="force-card">
-<div class="force-label">Defensiu (5 ETFs)</div>
-<div class="force-val ${ad>=0?'pos':'neg'}">${ad!==null?fP(ad):'—'}</div>
-</div>
-<div class="force-card">
-<div class="force-label">Diferència</div>
-<div class="force-val">${diff!==null?fP(diff):'—'}</div>
-<div style="font-size:.7rem;color:var(--tx3)">${verdict}</div>
-</div>`;
+  const el=document.getElementById('etfForces');
+  if(!data||!data.forces){el.innerHTML='';return;}
+  const ae=data.forces.avgExp, ad=data.forces.avgDef;
+  const diff=ae!==null&&ad!==null?ae-ad:null;
+  let verdict='';
+  if(diff!==null){
+    if(diff>5)verdict='Expansió domina';
+    else if(diff<-5)verdict='Defensiu domina';
+    else verdict='Equilibrat';
+  }
+  el.innerHTML=`
+    <div class="force-card">
+      <div class="force-label">Expansió (5 ETFs)</div>
+      <div class="force-val ${ae>=0?'pos':'neg'}">${ae!==null?fP(ae):'—'}</div>
+    </div>
+    <div class="force-card">
+      <div class="force-label">Defensiu (5 ETFs)</div>
+      <div class="force-val ${ad>=0?'pos':'neg'}">${ad!==null?fP(ad):'—'}</div>
+    </div>
+    <div class="force-card">
+      <div class="force-label">Diferència</div>
+      <div class="force-val">${diff!==null?fP(diff):'—'}</div>
+      <div style="font-size:.7rem;color:var(--tx3)">${verdict}</div>
+    </div>`;
 }
 
 // ── Shared GitHub config ──
@@ -1842,116 +1842,116 @@ const ETF_GH_REPO='diordes/screener-dashboard';
 const ETF_GH_WORKFLOW='etf_screener.yml';
 
 async function runEtfScreener(){
-let token=localStorage.getItem(GH_TOKEN_KEY);
-if(!token){
-token=prompt('GitHub Personal Access Token (amb permisos repo o actions:write):');
-if(!token)return;
-localStorage.setItem(GH_TOKEN_KEY,token);
-}
-const btn=document.getElementById('runEtfBtn');
-btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Llançant…';
-try{
-const r=await fetch(`https://api.github.com/repos/${ETF_GH_REPO}/actions/workflows/${ETF_GH_WORKFLOW}/dispatches`,{
-method:'POST',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
-body:JSON.stringify({ref:'main'})});
-if(r.status===204){
-toast('✅ ETF Screener llançat!');
-btn.innerHTML='⏳ Executant…';
-let polls=0;const poll=setInterval(async()=>{
-polls++;if(polls>32){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar Screener';toast('⏱️ Temps exhaurit');return;}
-try{
-const r2=await fetch('data/etf_latest.json?t='+Date.now());if(!r2.ok)return;
-const j=await r2.json();if(!j.data)return;
-const jd=new Date(j.data).getTime(),ld=ETF._lastDataDate?new Date(ETF._lastDataDate).getTime():0;
-if(jd>ld){clearInterval(poll);
-ETF._lastData=j;ETF._lastDataDate=j.data;saveEtf();
-renderEtfData(j);toast('✅ Dades ETF actualitzades!');
-btn.disabled=false;btn.innerHTML='▶ Executar Screener';}
-}catch(e){}
-},15000);
-}else if(r.status===401||r.status===403){
-localStorage.removeItem(GH_TOKEN_KEY);
-toast('❌ Token invàlid','err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';
-}else if(r.status===404){
-toast('❌ Workflow etf_screener.yml no trobat. Crea\'l primer.','err');
-btn.disabled=false;btn.innerHTML='▶ Executar Screener';
-}else{
-toast('❌ Error: '+r.status,'err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';
-}
-}catch(e){toast('❌ Error de connexió','err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';}
+  let token=localStorage.getItem(GH_TOKEN_KEY);
+  if(!token){
+    token=prompt('GitHub Personal Access Token (amb permisos repo o actions:write):');
+    if(!token)return;
+    localStorage.setItem(GH_TOKEN_KEY,token);
+  }
+  const btn=document.getElementById('runEtfBtn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Llançant…';
+  try{
+    const r=await fetch(`https://api.github.com/repos/${ETF_GH_REPO}/actions/workflows/${ETF_GH_WORKFLOW}/dispatches`,{
+      method:'POST',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body:JSON.stringify({ref:'main'})});
+    if(r.status===204){
+      toast('✅ ETF Screener llançat!');
+      btn.innerHTML='⏳ Executant…';
+      let polls=0;const poll=setInterval(async()=>{
+        polls++;if(polls>32){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar Screener';toast('⏱️ Temps exhaurit');return;}
+        try{
+          const r2=await fetch('data/etf_latest.json?t='+Date.now());if(!r2.ok)return;
+          const j=await r2.json();if(!j.data)return;
+          const jd=new Date(j.data).getTime(),ld=ETF._lastDataDate?new Date(ETF._lastDataDate).getTime():0;
+          if(jd>ld){clearInterval(poll);
+            ETF._lastData=j;ETF._lastDataDate=j.data;saveEtf();
+            renderEtfData(j);toast('✅ Dades ETF actualitzades!');
+            btn.disabled=false;btn.innerHTML='▶ Executar Screener';}
+        }catch(e){}
+      },15000);
+    }else if(r.status===401||r.status===403){
+      localStorage.removeItem(GH_TOKEN_KEY);
+      toast('❌ Token invàlid','err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';
+    }else if(r.status===404){
+      toast('❌ Workflow etf_screener.yml no trobat. Crea\'l primer.','err');
+      btn.disabled=false;btn.innerHTML='▶ Executar Screener';
+    }else{
+      toast('❌ Error: '+r.status,'err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';
+    }
+  }catch(e){toast('❌ Error de connexió','err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';}
 }
 
 function renderEtfData(data){
-ETF._lastData=data;
-// Phase & indicators from data
-const fred=data.fred||{};
-const t10=fred.t10y3m||{};
-const oas=fred.oas||{};
-renderIndicator('indT10',t10.value,t10.date,T10Y3M_TH,false);
-renderIndicator('indOAS',oas.value,oas.date,OAS_TH,true);
-renderPhase(data.fase,data.mode);
-renderMode(data.fase,data.mode);
-renderEtfRanking(data);
-renderEtfOrders(data);
-renderEtfEvolution(data);
-renderEtfForces(data);
-document.getElementById('etfFooter').innerHTML=`Últimes dades: ${data.data||'?'} · Generat: ${data.generatedAt||'?'} · V3 Composite Momentum · HÍBRID-A8 · Top 3 per score`;
+  ETF._lastData=data;
+  // Phase & indicators from data
+  const fred=data.fred||{};
+  const t10=fred.t10y3m||{};
+  const oas=fred.oas||{};
+  renderIndicator('indT10',t10.value,t10.date,T10Y3M_TH,false);
+  renderIndicator('indOAS',oas.value,oas.date,OAS_TH,true);
+  renderPhase(data.fase,data.mode);
+  renderMode(data.fase,data.mode);
+  renderEtfRanking(data);
+  renderEtfOrders(data);
+  renderEtfEvolution(data);
+  renderEtfForces(data);
+  document.getElementById('etfFooter').innerHTML=`Últimes dades: ${data.data||'?'} · Generat: ${data.generatedAt||'?'} · V3 Composite Momentum · HÍBRID-A8 · Top 3 per score`;
 }
 
 // ── ETF: Init ──
 async function initEtf(){
-// 1. Try live FRED
-const [fredT,fredO]=await Promise.allSettled([
-fetchFredCSV('T10Y3M'),
-fetchFredCSV('BAMLH0A0HYM2')
-]);
-const t10=fredT.status==='fulfilled'?fredT.value:null;
-const oas=fredO.status==='fulfilled'?fredO.value:null;
+  // 1. Try live FRED
+  const [fredT,fredO]=await Promise.allSettled([
+    fetchFredCSV('T10Y3M'),
+    fetchFredCSV('BAMLH0A0HYM2')
+  ]);
+  const t10=fredT.status==='fulfilled'?fredT.value:null;
+  const oas=fredO.status==='fulfilled'?fredO.value:null;
 
-if(t10)renderIndicator('indT10',t10.value,t10.date,T10Y3M_TH,false);
-if(oas)renderIndicator('indOAS',oas.value,oas.date,OAS_TH,true);
+  if(t10)renderIndicator('indT10',t10.value,t10.date,T10Y3M_TH,false);
+  if(oas)renderIndicator('indOAS',oas.value,oas.date,OAS_TH,true);
 
-// Determine phase from live FRED
-if(t10&&oas){
-let fase='safe',mode='expansio';
-if(t10.value>T10Y3M_TH){
-fase='danger';
-mode=oas.value>=OAS_TH?'cash':'hibrid_a8';
-}
-renderPhase(fase,mode);
-renderMode(fase,mode);
-}
+  // Determine phase from live FRED
+  if(t10&&oas){
+    let fase='safe',mode='expansio';
+    if(t10.value>T10Y3M_TH){
+      fase='danger';
+      mode=oas.value>=OAS_TH?'cash':'hibrid_a8';
+    }
+    renderPhase(fase,mode);
+    renderMode(fase,mode);
+  }
 
-// 2. Fetch pre-generated momentum data
-try{
-const r=await fetch('data/etf_latest.json?t='+Date.now());
-if(r.ok){
-const data=await r.json();
-if(data&&data.ranking){
-// If we have live FRED, override JSON's FRED data with live
-if(t10)data.fred.t10y3m=t10;
-if(oas)data.fred.oas=oas;
-// Re-detect phase with live FRED
-if(t10&&oas){
-if(t10.value>T10Y3M_TH){
-data.fase='danger';
-data.mode=oas.value>=OAS_TH?'cash':'hibrid_a8';
-}else{
-data.fase='safe';data.mode='expansio';
-}
-}
-renderEtfData(data);
-ETF._lastDataDate=data.data;saveEtf();
-return;
-}
-}
-}catch(e){}
+  // 2. Fetch pre-generated momentum data
+  try{
+    const r=await fetch('data/etf_latest.json?t='+Date.now());
+    if(r.ok){
+      const data=await r.json();
+      if(data&&data.ranking){
+        // If we have live FRED, override JSON's FRED data with live
+        if(t10)data.fred.t10y3m=t10;
+        if(oas)data.fred.oas=oas;
+        // Re-detect phase with live FRED
+        if(t10&&oas){
+          if(t10.value>T10Y3M_TH){
+            data.fase='danger';
+            data.mode=oas.value>=OAS_TH?'cash':'hibrid_a8';
+          }else{
+            data.fase='safe';data.mode='expansio';
+          }
+        }
+        renderEtfData(data);
+        ETF._lastDataDate=data.data;saveEtf();
+        return;
+      }
+    }
+  }catch(e){}
 
-// 3. No JSON data available
-if(!t10&&!oas){
-document.getElementById('etfPhase').innerHTML='<div class="phase-icon">❓</div><div class="phase-info"><h2>Sense connexió</h2><p>No s\'ha pogut connectar amb FRED ni trobar dades pre-generades.</p></div>';
-}
-renderEtfRanking(null);
+  // 3. No JSON data available
+  if(!t10&&!oas){
+    document.getElementById('etfPhase').innerHTML='<div class="phase-icon">❓</div><div class="phase-info"><h2>Sense connexió</h2><p>No s\'ha pogut connectar amb FRED ni trobar dades pre-generades.</p></div>';
+  }
+  renderEtfRanking(null);
 }
 
 initEtf();
@@ -1970,48 +1970,1200 @@ const SQAR_GH_WORKFLOW='sqar_screener.yml';
 let SQAR_lastGen=null; // track current generatedAt to detect updates
 
 async function runSqarScreener(){
-let token=localStorage.getItem(GH_TOKEN_KEY);
-if(!token){
-token=prompt('GitHub Personal Access Token:\n\nCrea\'l a: github.com/settings/tokens\nPermisos: repo o actions:write');
-if(!token)return;
-localStorage.setItem(GH_TOKEN_KEY,token);
-}
-const btn=document.getElementById('runSqarBtn');
-btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Llançant…';
-try{
-const r=await fetch(`https://api.github.com/repos/${SQAR_GH_REPO}/actions/workflows/${SQAR_GH_WORKFLOW}/dispatches`,{
-method:'POST',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
-body:JSON.stringify({ref:'main'})});
-if(r.status===204){
-toast('✅ SQAR Screener llançat!');
-btn.innerHTML='⏳ Executant… (~5 min)';
-let polls=0;const poll=setInterval(async()=>{
-polls++;if(polls>40){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar';toast('⏱️ Temps exhaurit — torna-ho a provar');return;}
-try{
-const r2=await fetch('data/sqar_latest.json?t='+Date.now());if(!r2.ok)return;
-const j=await r2.json();if(!j.generatedAt)return;
-const jd=new Date(j.generatedAt).getTime(),ld=SQAR_lastGen?new Date(SQAR_lastGen).getTime():0;
-if(jd>ld){clearInterval(poll);
-SQAR_lastGen=j.generatedAt;
-toast('✅ Dades SQAR actualitzades!');
-btn.disabled=false;btn.innerHTML='▶ Executar';
-renderSqarData(j);}
-}catch(e){}
-},15000);
-}else if(r.status===401||r.status===403){
-localStorage.removeItem(GH_TOKEN_KEY);
-toast('❌ Token invàlid','err');btn.disabled=false;btn.innerHTML='▶ Executar';
-}else if(r.status===404){
-toast('❌ Workflow sqar_screener.yml no trobat','err');
-btn.disabled=false;btn.innerHTML='▶ Executar';
-}else{
-toast('❌ Error: '+r.status,'err');btn.disabled=false;btn.innerHTML='▶ Executar';
-}
-}catch(e){toast('❌ Error de connexió','err');btn.disabled=false;btn.innerHTML='▶ Executar';}
+  let token=localStorage.getItem(GH_TOKEN_KEY);
+  if(!token){
+    token=prompt('GitHub Personal Access Token:\n\nCrea\'l a: github.com/settings/tokens\nPermisos: repo o actions:write');
+    if(!token)return;
+    localStorage.setItem(GH_TOKEN_KEY,token);
+  }
+  const btn=document.getElementById('runSqarBtn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Llançant…';
+  try{
+    const r=await fetch(`https://api.github.com/repos/${SQAR_GH_REPO}/actions/workflows/${SQAR_GH_WORKFLOW}/dispatches`,{
+      method:'POST',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body:JSON.stringify({ref:'main'})});
+    if(r.status===204){
+      toast('✅ SQAR Screener llançat!');
+      btn.innerHTML='⏳ Executant… (~5 min)';
+      let polls=0;const poll=setInterval(async()=>{
+        polls++;if(polls>40){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar';toast('⏱️ Temps exhaurit — torna-ho a provar');return;}
+        try{
+          const r2=await fetch('data/sqar_latest.json?t='+Date.now());if(!r2.ok)return;
+          const j=await r2.json();if(!j.generatedAt)return;
+          const jd=new Date(j.generatedAt).getTime(),ld=SQAR_lastGen?new Date(SQAR_lastGen).getTime():0;
+          if(jd>ld){clearInterval(poll);
+            SQAR_lastGen=j.generatedAt;
+            toast('✅ Dades SQAR actualitzades!');
+            btn.disabled=false;btn.innerHTML='▶ Executar';
+            renderSqarData(j);}
+        }catch(e){}
+      },15000);
+    }else if(r.status===401||r.status===403){
+      localStorage.removeItem(GH_TOKEN_KEY);
+      toast('❌ Token invàlid','err');btn.disabled=false;btn.innerHTML='▶ Executar';
+    }else if(r.status===404){
+      toast('❌ Workflow sqar_screener.yml no trobat','err');
+      btn.disabled=false;btn.innerHTML='▶ Executar';
+    }else{
+      toast('❌ Error: '+r.status,'err');btn.disabled=false;btn.innerHTML='▶ Executar';
+    }
+  }catch(e){toast('❌ Error de connexió','err');btn.disabled=false;btn.innerHTML='▶ Executar';}
 }
 
 function renderSqarData(d){
-// Header
-document.getElementById('sqarUpd').textContent=
+  // Header
+  document.getElementById('sqarUpd').textContent=
+    'Rebalanceig Març '+d.entryYear+' · VY '+d.vintageYear+' · Actualitzat '+(d.generatedAt||'').slice(0,10);
+  document.getElementById('sqarParams').innerHTML=
+    '<span class="sqar-param">|Δrank| ≤ '+d.params.delta+'</span>'+
+    '<span class="sqar-param">MoV top '+(d.params.movPct*100)+'%</span>'+
+    '<span class="sqar-param">Excl top '+(d.params.m3Excl*100)+'% mom3m</span>';
 
-[output truncated at 100000 of 155650 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]
+  // Yearly returns table
+  if(d.yearlyReturns && d.yearlyReturns.length){
+    const tbody=document.getElementById('sqarYrBody');
+    const rows=d.yearlyReturns;
+    tbody.innerHTML='';
+    let cumulSqar=1, cumulRsp=1, nComplete=0;
+    rows.forEach(r=>{
+      const tr=document.createElement('tr');
+      if(r.status==='pendent'||r.sqar===null){
+        tr.innerHTML='<td>'+r.vy+'</td><td class="sqar-pend" colspan="3">en curs — sortida '+r.exit+'</td>';
+      } else {
+        const delta=r.sqar-r.rsp;
+        const sCls=r.sqar>=0?'sqar-pos':'sqar-neg';
+        const rCls=r.rsp>=0?'sqar-pos':'sqar-neg';
+        const dCls=delta>=0?'delta-pos':'delta-neg';
+        const sign=v=>v>=0?'+'+v.toFixed(1)+'%':v.toFixed(1)+'%';
+        tr.innerHTML='<td>'+r.vy+'</td><td class="'+sCls+'">'+sign(r.sqar)+'</td><td class="'+rCls+'">'+sign(r.rsp)+'</td><td class="'+dCls+'">'+sign(delta)+'</td>';
+        cumulSqar*=(1+r.sqar/100);
+        cumulRsp*=(1+r.rsp/100);
+        nComplete++;
+      }
+      tbody.appendChild(tr);
+    });
+    if(nComplete>=1){
+      const cagrS=((Math.pow(cumulSqar,1/nComplete)-1)*100).toFixed(1);
+      const cagrR=((Math.pow(cumulRsp,1/nComplete)-1)*100).toFixed(1);
+      const el=document.getElementById('sqarYrCumul');
+      el.style.display='flex';
+      el.innerHTML='<span class="lbl">CAGR acumulat ('+nComplete+' any'+(nComplete>1?'s':'')+')</span><span class="val" style="color:var(--green)">SQAR '+cagrS+'% · RSP '+cagrR+'%</span>';
+    }
+  }
+
+  // Summary cards
+  const sm=d.summary;
+  document.getElementById('sqN').textContent=sm.totalPositions;
+  document.getElementById('sqBuy').textContent=sm.buys;
+  document.getElementById('sqSell').textContent=sm.sells;
+  document.getElementById('sqTurn').textContent=sm.turnover+'%';
+
+  // Build lookup
+  const pickMap={};
+  d.picks.forEach(p=>{pickMap[p.ticker]=p;});
+
+  // Portfolio functions (re-init)
+  const PF_KEY='sqar_portfolio';
+  function getPf(){try{return JSON.parse(localStorage.getItem(PF_KEY))||{};}catch(e){return {};}}
+
+  function renderRegRow(container,tk){
+    const pf=getPf();
+    const pos=pf[tk];
+    const existing=container.querySelector('.sqar-registered');
+    if(existing)existing.remove();
+    if(!pos)return;
+    const row=document.createElement('div');
+    row.className='sqar-registered';
+    row.innerHTML='<span class="sqar-reg-info">✓ '+pos.shares+' acc @ $'+pos.price.toFixed(2)+'</span>'+
+      '<button class="sqar-reg-edit" onclick="sqarEditPos(this,\''+tk+'\')">✏️</button>'+
+      '<button class="sqar-reg-del" onclick="sqarDelPos(this,\''+tk+'\')">✕</button>';
+    container.appendChild(row);
+  }
+
+  // Clear existing lists
+  const keepList=document.getElementById('sqKeepList');
+  const buyList=document.getElementById('sqBuyList');
+  const sellList=document.getElementById('sqSellList');
+  keepList.innerHTML='';buyList.innerHTML='';sellList.innerHTML='';
+
+  // KEEP
+  const keeps=d.transitions.keep;
+  document.getElementById('sqKeepN').textContent=keeps.length;
+  keeps.forEach(tk=>{
+    const p=pickMap[tk];if(!p)return;
+    const div=document.createElement('div');
+    div.className='sqar-item keep';
+    div.innerHTML=
+      '<div class="sqar-tk">'+tk+'</div>'+
+      '<div class="sqar-details">Rank '+p.rank+' · Δ'+(p.delta>=0?'+':'')+p.delta+' · $'+p.mktcap+'B</div>'+
+      '<div class="sqar-mov pos">'+p.mov.toFixed(2)+'</div>'+
+      '<button class="sqar-buy-btn" onclick="sqarBuy(this,\''+tk+'\')" style="font-size:.65rem;padding:4px 8px;">📝 Registrar</button>';
+    keepList.appendChild(div);
+    const pf=getPf();
+    if(pf[tk]){div.querySelector('.sqar-buy-btn').style.display='none';renderRegRow(div,tk);}
+  });
+  if(!keeps.length)keepList.innerHTML='<div style="color:var(--tx3);font-size:.82rem;padding:8px;">Cap posició es manté</div>';
+
+  // BUY
+  const buys=d.transitions.buy;
+  document.getElementById('sqBuyN').textContent=buys.length;
+  buys.forEach(tk=>{
+    const p=pickMap[tk];if(!p)return;
+    const div=document.createElement('div');
+    div.className='sqar-item buy';
+    div.innerHTML=
+      '<div class="sqar-tk">'+tk+'</div>'+
+      '<div class="sqar-details">Rank '+p.rank+' · Δ'+(p.delta>=0?'+':'')+p.delta+
+      ' · Mom12 '+(p.mom12>=0?'+':'')+p.mom12.toFixed(1)+'% · Vol '+p.vol.toFixed(1)+'% · $'+p.mktcap+'B</div>'+
+      '<div class="sqar-mov pos">'+p.mov.toFixed(2)+'</div>'+
+      '<button class="sqar-buy-btn" onclick="sqarBuy(this,\''+tk+'\')">🛒 Comprar</button>';
+    buyList.appendChild(div);
+    const pf=getPf();
+    if(pf[tk]){div.querySelector('.sqar-buy-btn').style.display='none';renderRegRow(div,tk);}
+  });
+
+  // SELL
+  const sells=d.transitions.sell;
+  document.getElementById('sqSellN').textContent=sells.length;
+  const prevMap={};
+  d.prevPicks.forEach(p=>{prevMap[p.ticker]=p;});
+  sells.forEach(tk=>{
+    const pp=prevMap[tk];
+    const reason=pp?pp.reason:'Fora dels filtres';
+    sellList.innerHTML+=
+      '<div class="sqar-item sell">'+
+      '<div class="sqar-tk">'+tk+'</div>'+
+      '<div class="sqar-reason">'+reason+'</div></div>';
+  });
+
+  // Update portfolio bar
+  if(typeof updatePfBar==='function')updatePfBar();
+  else{
+    const pf=getPf();
+    const n=Object.keys(pf).length;
+    const bar=document.getElementById('sqarPfBar');
+    if(n>0){bar.style.display='flex';
+      const total=Object.values(pf).reduce((s,x)=>s+(x.price*x.shares),0);
+      document.getElementById('sqarPfCount').textContent=n+' posicions · '+total.toLocaleString('de-DE',{maximumFractionDigits:0})+' $';
+    } else {bar.style.display='none';}
+  }
+
+  // Summary box
+  document.getElementById('sqsTot').textContent=sm.totalPositions;
+  document.getElementById('sqsWt').textContent=sm.weightPer+'%';
+  document.getElementById('sqsBuys').textContent=sm.buys;
+  document.getElementById('sqsSells').textContent=sm.sells;
+  document.getElementById('sqsKeeps').textContent=sm.keeps;
+  document.getElementById('sqsTrades').textContent=sm.totalTrades;
+  document.getElementById('sqsTurnover').textContent=sm.turnover+'%';
+
+  // Note
+  document.getElementById('sqarNote').textContent=d.note||'';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SQAR TAB
+// ═══════════════════════════════════════════════════════════════
+(async function loadSqar(){
+  try{
+    const r=await fetch('data/sqar_latest.json?t='+Date.now());
+    if(!r.ok)return;
+    const d=await r.json();
+    SQAR_lastGen=d.generatedAt||null;
+
+    // Header
+    document.getElementById('sqarUpd').textContent=
+      'Rebalanceig Març '+d.entryYear+' · VY '+d.vintageYear+' · Actualitzat '+(d.generatedAt||'').slice(0,10);
+    document.getElementById('sqarParams').innerHTML=
+      '<span class="sqar-param">|Δrank| ≤ '+d.params.delta+'</span>'+
+      '<span class="sqar-param">MoV top '+(d.params.movPct*100)+'%</span>'+
+      '<span class="sqar-param">Excl top '+(d.params.m3Excl*100)+'% mom3m</span>';
+
+    // Yearly returns table
+    if(d.yearlyReturns && d.yearlyReturns.length){
+      const tbody=document.getElementById('sqarYrBody');
+      const rows=d.yearlyReturns;
+      const hasData=rows.some(r=>r.sqar!==null);
+      if(hasData||rows.length){
+        tbody.innerHTML='';
+        let cumulSqar=1, cumulRsp=1, nComplete=0;
+        rows.forEach(r=>{
+          const tr=document.createElement('tr');
+          if(r.status==='pendent'||r.sqar===null){
+            tr.innerHTML='<td>'+r.vy+'</td><td class="sqar-pend" colspan="3">en curs — sortida '+r.exit+'</td>';
+          } else {
+            const delta=r.sqar-r.rsp;
+            const sCls=r.sqar>=0?'sqar-pos':'sqar-neg';
+            const rCls=r.rsp>=0?'sqar-pos':'sqar-neg';
+            const dCls=delta>=0?'delta-pos':'delta-neg';
+            const sign=v=>v>=0?'+'+v.toFixed(1)+'%':v.toFixed(1)+'%';
+            tr.innerHTML='<td>'+r.vy+'</td><td class="'+sCls+'">'+sign(r.sqar)+'</td><td class="'+rCls+'">'+sign(r.rsp)+'</td><td class="'+dCls+'">'+sign(delta)+'</td>';
+            cumulSqar*=(1+r.sqar/100);
+            cumulRsp*=(1+r.rsp/100);
+            nComplete++;
+          }
+          tbody.appendChild(tr);
+        });
+        // Show cumulative CAGR if we have completed years
+        if(nComplete>=1){
+          const cagrS=((Math.pow(cumulSqar,1/nComplete)-1)*100).toFixed(1);
+          const cagrR=((Math.pow(cumulRsp,1/nComplete)-1)*100).toFixed(1);
+          const el=document.getElementById('sqarYrCumul');
+          el.style.display='flex';
+          el.innerHTML='<span class="lbl">CAGR acumulat ('+nComplete+' any'+(nComplete>1?'s':'')+')</span><span class="val" style="color:var(--green)">SQAR '+cagrS+'% · RSP '+cagrR+'%</span>';
+        }
+      }
+    }
+
+    // Summary cards
+    const sm=d.summary;
+    document.getElementById('sqN').textContent=sm.totalPositions;
+    document.getElementById('sqBuy').textContent=sm.buys;
+    document.getElementById('sqSell').textContent=sm.sells;
+    document.getElementById('sqTurn').textContent=sm.turnover+'%';
+
+    // Build lookup for picks
+    const pickMap={};
+    d.picks.forEach(p=>{pickMap[p.ticker]=p;});
+
+    // ── PORTFOLIO SYSTEM (localStorage) ──
+    const PF_KEY='sqar_portfolio';
+    function getPf(){try{return JSON.parse(localStorage.getItem(PF_KEY))||{};}catch(e){return {};}}
+    function savePf(pf){try{localStorage.setItem(PF_KEY,JSON.stringify(pf));}catch(e){}}
+    function updatePfBar(){
+      const pf=getPf();
+      const n=Object.keys(pf).length;
+      const bar=document.getElementById('sqarPfBar');
+      if(n>0){
+        bar.style.display='flex';
+        const total=Object.values(pf).reduce((s,x)=>s+(x.price*x.shares),0);
+        document.getElementById('sqarPfCount').textContent=n+' posicions · '+total.toLocaleString('de-DE',{maximumFractionDigits:0})+' $';
+      } else {
+        bar.style.display='none';
+      }
+    }
+    window.sqarExportPf=function(){
+      const pf=getPf();
+      const txt=JSON.stringify(pf,null,2);
+      navigator.clipboard.writeText(txt).then(()=>alert('Cartera copiada al portapapers!')).catch(()=>{
+        prompt('Copia manualment:',txt);
+      });
+    };
+    window.sqarClearPf=function(){
+      if(!confirm('Segur que vols buidar tota la cartera?'))return;
+      localStorage.removeItem(PF_KEY);
+      updatePfBar();
+      // Re-render buy buttons
+      document.querySelectorAll('.sqar-registered').forEach(el=>el.remove());
+      document.querySelectorAll('.sqar-buy-btn[style*="display:none"]').forEach(el=>el.style.display='');
+    };
+
+    function renderRegRow(container,tk){
+      const pf=getPf();
+      const pos=pf[tk];
+      // Remove existing reg row if any
+      const existing=container.querySelector('.sqar-registered');
+      if(existing)existing.remove();
+      if(!pos)return;
+      const row=document.createElement('div');
+      row.className='sqar-registered';
+      row.innerHTML='<span class="sqar-reg-info">✓ '+pos.shares+' acc @ $'+pos.price.toFixed(2)+'</span>'+
+        '<button class="sqar-reg-edit" onclick="sqarEditPos(this,\''+tk+'\')">✏️</button>'+
+        '<button class="sqar-reg-del" onclick="sqarDelPos(this,\''+tk+'\')">✕</button>';
+      container.appendChild(row);
+    }
+
+    window.sqarBuy=function(btn,tk){
+      const item=btn.closest('.sqar-item');
+      // Toggle form
+      let form=item.querySelector('.sqar-buy-form');
+      if(form){form.remove();return;}
+      btn.style.display='none';
+      form=document.createElement('div');
+      form.className='sqar-buy-form';
+      form.innerHTML=
+        '<div class="sqar-form-group"><label>Preu $</label><input type="number" step="0.01" min="0" class="sqar-inp-price" placeholder="0.00"></div>'+
+        '<div class="sqar-form-group"><label>Accions</label><input type="number" step="1" min="1" class="sqar-inp-shares" placeholder="0"></div>'+
+        '<button class="sqar-buy-confirm" onclick="sqarConfirmBuy(this,\''+tk+'\')">✓</button>'+
+        '<button class="sqar-buy-cancel" onclick="sqarCancelBuy(this,\''+tk+'\')">✕</button>';
+      item.appendChild(form);
+      form.querySelector('.sqar-inp-price').focus();
+    };
+
+    window.sqarConfirmBuy=function(btn,tk){
+      const form=btn.closest('.sqar-buy-form');
+      const item=form.closest('.sqar-item');
+      const price=parseFloat(form.querySelector('.sqar-inp-price').value);
+      const shares=parseInt(form.querySelector('.sqar-inp-shares').value);
+      if(!price||price<=0||!shares||shares<=0){alert('Preu i accions obligatoris');return;}
+      const pf=getPf();
+      pf[tk]={price:price,shares:shares,date:new Date().toISOString().slice(0,10)};
+      savePf(pf);
+      form.remove();
+      renderRegRow(item,tk);
+      updatePfBar();
+    };
+
+    window.sqarCancelBuy=function(btn,tk){
+      const form=btn.closest('.sqar-buy-form');
+      const item=form.closest('.sqar-item');
+      form.remove();
+      const buyBtn=item.querySelector('.sqar-buy-btn');
+      if(buyBtn)buyBtn.style.display='';
+    };
+
+    window.sqarEditPos=function(btn,tk){
+      const item=btn.closest('.sqar-item');
+      const pf=getPf();
+      const pos=pf[tk]||{price:0,shares:0};
+      const regRow=item.querySelector('.sqar-registered');
+      if(regRow)regRow.remove();
+      const form=document.createElement('div');
+      form.className='sqar-buy-form';
+      form.innerHTML=
+        '<div class="sqar-form-group"><label>Preu $</label><input type="number" step="0.01" min="0" class="sqar-inp-price" value="'+pos.price+'"></div>'+
+        '<div class="sqar-form-group"><label>Accions</label><input type="number" step="1" min="1" class="sqar-inp-shares" value="'+pos.shares+'"></div>'+
+        '<button class="sqar-buy-confirm" onclick="sqarConfirmBuy(this,\''+tk+'\')">✓</button>'+
+        '<button class="sqar-buy-cancel" onclick="sqarCancelEdit(this,\''+tk+'\')">✕</button>';
+      item.appendChild(form);
+    };
+
+    window.sqarCancelEdit=function(btn,tk){
+      const form=btn.closest('.sqar-buy-form');
+      const item=form.closest('.sqar-item');
+      form.remove();
+      renderRegRow(item,tk);
+    };
+
+    window.sqarDelPos=function(btn,tk){
+      if(!confirm('Eliminar '+tk+' de la cartera?'))return;
+      const pf=getPf();
+      delete pf[tk];
+      savePf(pf);
+      const item=btn.closest('.sqar-item');
+      const regRow=item.querySelector('.sqar-registered');
+      if(regRow)regRow.remove();
+      const buyBtn=item.querySelector('.sqar-buy-btn');
+      if(buyBtn)buyBtn.style.display='';
+      updatePfBar();
+    };
+
+    // ── RENDER KEEP ──
+    const keepList=document.getElementById('sqKeepList');
+    const keeps=d.transitions.keep;
+    document.getElementById('sqKeepN').textContent=keeps.length;
+    keeps.forEach(tk=>{
+      const p=pickMap[tk];
+      if(!p)return;
+      const div=document.createElement('div');
+      div.className='sqar-item keep';
+      div.innerHTML=
+        '<div class="sqar-tk">'+tk+'</div>'+
+        '<div class="sqar-details">Rank '+p.rank+' · Δ'+(p.delta>=0?'+':'')+p.delta+' · $'+p.mktcap+'B</div>'+
+        '<div class="sqar-mov pos">'+p.mov.toFixed(2)+'</div>'+
+        '<button class="sqar-buy-btn" onclick="sqarBuy(this,\''+tk+'\')" style="font-size:.65rem;padding:4px 8px;">📝 Registrar</button>';
+      keepList.appendChild(div);
+      const pf=getPf();
+      if(pf[tk]){
+        div.querySelector('.sqar-buy-btn').style.display='none';
+        renderRegRow(div,tk);
+      }
+    });
+    if(!keeps.length)keepList.innerHTML='<div style="color:var(--tx3);font-size:.82rem;padding:8px;">Cap posició es manté</div>';
+
+    // ── RENDER BUY ──
+    const buyList=document.getElementById('sqBuyList');
+    const buys=d.transitions.buy;
+    document.getElementById('sqBuyN').textContent=buys.length;
+    buys.forEach(tk=>{
+      const p=pickMap[tk];
+      if(!p)return;
+      const div=document.createElement('div');
+      div.className='sqar-item buy';
+      div.innerHTML=
+        '<div class="sqar-tk">'+tk+'</div>'+
+        '<div class="sqar-details">Rank '+p.rank+' · Δ'+(p.delta>=0?'+':'')+p.delta+
+        ' · Mom12 '+(p.mom12>=0?'+':'')+p.mom12.toFixed(1)+'% · Vol '+p.vol.toFixed(1)+'% · $'+p.mktcap+'B</div>'+
+        '<div class="sqar-mov pos">'+p.mov.toFixed(2)+'</div>'+
+        '<button class="sqar-buy-btn" onclick="sqarBuy(this,\''+tk+'\')">🛒 Comprar</button>';
+      buyList.appendChild(div);
+      const pf=getPf();
+      if(pf[tk]){
+        div.querySelector('.sqar-buy-btn').style.display='none';
+        renderRegRow(div,tk);
+      }
+    });
+
+    // ── RENDER SELL ──
+    const sellList=document.getElementById('sqSellList');
+    const sells=d.transitions.sell;
+    document.getElementById('sqSellN').textContent=sells.length;
+    const prevMap={};
+    d.prevPicks.forEach(p=>{prevMap[p.ticker]=p;});
+    sells.forEach(tk=>{
+      const pp=prevMap[tk];
+      const reason=pp?pp.reason:'Fora dels filtres';
+      sellList.innerHTML+=
+        '<div class="sqar-item sell">'+
+        '<div class="sqar-tk">'+tk+'</div>'+
+        '<div class="sqar-reason">'+reason+'</div></div>';
+    });
+
+    updatePfBar();
+
+    // Summary box
+    document.getElementById('sqsTot').textContent=sm.totalPositions;
+    document.getElementById('sqsWt').textContent=sm.weightPer+'%';
+    document.getElementById('sqsBuys').textContent=sm.buys;
+    document.getElementById('sqsSells').textContent=sm.sells;
+    document.getElementById('sqsKeeps').textContent=sm.keeps;
+    document.getElementById('sqsTrades').textContent=sm.totalTrades;
+    document.getElementById('sqsTurnover').textContent=sm.turnover+'%';
+
+    // Note
+    document.getElementById('sqarNote').textContent=d.note||'';
+
+  }catch(e){console.error('SQAR load error:',e);}
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// BTC SCREENER TAB
+// ═══════════════════════════════════════════════════════════════
+const BTC_GH_REPO='diordes/screener-dashboard';
+const BTC_GH_WORKFLOW='btc_screener.yml';
+let BTC_data=null;
+let BTC_lastGen=null;
+
+function fM2(n){
+  if(n==null)return'—';
+  if(Math.abs(n)>=1000)return n.toLocaleString('ca-ES',{maximumFractionDigits:0});
+  return n.toLocaleString('ca-ES',{maximumFractionDigits:2});
+}
+
+async function runBtcScreener(){
+  let token=localStorage.getItem(GH_TOKEN_KEY);
+  if(!token){
+    token=prompt('GitHub Personal Access Token:\n\nCrea\'l a: github.com/settings/tokens\nPermisos: repo o actions:write');
+    if(!token)return;
+    localStorage.setItem(GH_TOKEN_KEY,token);
+  }
+  const btn=document.getElementById('runBtcBtn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Llançant…';
+  try{
+    const r=await fetch(`https://api.github.com/repos/${BTC_GH_REPO}/actions/workflows/${BTC_GH_WORKFLOW}/dispatches`,{
+      method:'POST',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body:JSON.stringify({ref:'main'})});
+    if(r.status===204){
+      toast('✅ BTC Screener llançat!');
+      btn.innerHTML='⏳ Executant… (~2 min)';
+      let polls=0;const poll=setInterval(async()=>{
+        polls++;if(polls>30){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar Screener';toast('⏱️ Temps exhaurit — torna-ho a provar');return;}
+        try{
+          const r2=await fetch('data/btc_latest.json?t='+Date.now());if(!r2.ok)return;
+          const j=await r2.json();if(!j.data)return;
+          const jd=new Date(j.data).getTime(),ld=BTC_lastGen?new Date(BTC_lastGen).getTime():0;
+          if(jd>ld){clearInterval(poll);
+            BTC_lastGen=j.data;BTC_data=j;
+            toast('✅ Dades BTC actualitzades!');
+            btn.disabled=false;btn.innerHTML='▶ Executar Screener';
+            renderBtcData(j);}
+        }catch(e){}
+      },10000);
+    }else if(r.status===401||r.status===403){
+      localStorage.removeItem(GH_TOKEN_KEY);
+      toast('❌ Token invàlid','err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';
+    }else if(r.status===404){
+      toast('❌ Workflow btc_screener.yml no trobat','err');
+      btn.disabled=false;btn.innerHTML='▶ Executar Screener';
+    }else{
+      toast('❌ Error: '+r.status,'err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';
+    }
+  }catch(e){toast('❌ Error de connexió','err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';}
+}
+
+function renderBtcData(d){
+  try{
+    const b=d.btc;const s=d.senyals;const r=d.resum;const cfg=d.config;
+
+    // Signal Banner
+    const banner=document.getElementById('btcSignalBanner');
+    const title=document.getElementById('btcBannerTitle');
+    const sub=document.getElementById('btcBannerSub');
+    banner.className='phase-banner';
+
+    if(s.tier==='EXCELLENT'){
+      banner.classList.add('safe');
+      title.textContent='🟢 SENYAL EXCEL·LENT — COMPRA';
+      sub.textContent='Doble terra confirmat al suport amb rebot, zona barata';
+    }else if(s.tier==='MOLT_BONA'){
+      banner.className='phase-banner danger';
+      title.textContent='🟡 SENYAL MOLT BONA — COMPRA';
+      sub.textContent='Prop del suport en zona barata — compra directa';
+    }else if(s.venda){
+      banner.className='phase-banner crash';
+      title.textContent='🔴 '+s.venda.motiu;
+      sub.textContent='P&L: '+(s.venda.pl>=0?'+':'')+s.venda.pl+'%';
+    }else if(b.barat){
+      banner.className='phase-banner danger';
+      title.textContent='🟠 Zona barata — sense rebot';
+      sub.textContent='Preu sota SMA150×0.90, esperant confirmació';
+    }else{
+      banner.classList.add('safe');
+      title.textContent='💤 Sense senyal — Només DCA base';
+      sub.textContent='Preu €'+fM2(b.preu)+' | SMA150: '+(b.pct_sma>=0?'+':'')+b.pct_sma+'%';
+    }
+
+    // Price indicators
+    document.getElementById('btcPreu').textContent='€'+fM2(b.preu);
+    document.getElementById('btcPreuMeta').textContent=
+      (b.above_sma?'↑':'↓')+' SMA150 · Vol: '+b.vol_30d+'%';
+    document.getElementById('btcPreu').className='ind-val'+(b.barat?' red':' green');
+
+    document.getElementById('btcSma150').textContent='€'+fM2(b.sma150);
+    document.getElementById('btcSmaMeta').textContent=(b.pct_sma>=0?'+':'')+b.pct_sma+'% vs preu';
+    const smaBarW=Math.min(100,Math.max(5,50+b.pct_sma));
+    const smaBarEl=document.getElementById('btcSmaBar');
+    smaBarEl.style.width=smaBarW+'%';
+    smaBarEl.style.background=b.pct_sma<-10?'var(--red)':b.pct_sma<0?'var(--yellow)':'var(--green)';
+
+    if(b.support){
+      const distSup=((b.preu/b.support-1)*100).toFixed(1);
+      document.getElementById('btcSuport').textContent='€'+fM2(b.support);
+      document.getElementById('btcSupMeta').textContent=(distSup>=0?'+':'')+distSup+'% vs preu';
+    }else{
+      document.getElementById('btcSuport').textContent='—';
+      document.getElementById('btcSupMeta').textContent='';
+    }
+
+    // RSI
+    document.getElementById('btcRsi').textContent=b.rsi.toFixed(1);
+    document.getElementById('btcRsi').className='ind-val'+(b.rsi<30?' green':b.rsi>70?' red':'');
+    const rsiBar=document.getElementById('btcRsiBar');
+    rsiBar.style.width=b.rsi+'%';
+    rsiBar.style.background=b.rsi<30?'var(--green)':b.rsi>70?'var(--red)':'var(--yellow)';
+
+    // MFI
+    document.getElementById('btcMfi').textContent=b.mfi.toFixed(0);
+    document.getElementById('btcMfi').className='ind-val'+(b.mfi<20?' green':b.mfi>80?' red':'');
+    const mfiBar=document.getElementById('btcMfiBar');
+    mfiBar.style.width=b.mfi+'%';
+    mfiBar.style.background=b.mfi<20?'var(--green)':b.mfi>80?'var(--red)':'var(--yellow)';
+
+    // DCA Card
+    const dcaBadge=document.getElementById('btcDcaBadge');
+    const dcaText=document.getElementById('btcDcaText');
+    if(cfg.es_dia_dca){
+      dcaBadge.textContent='🗓️ DCA AVUI';
+      dcaBadge.className='mode-badge exp';
+      const btcQ=(cfg.aportacio_mes/b.preu).toFixed(6);
+      dcaText.textContent='Compra €'+fM2(cfg.aportacio_mes)+' ('+btcQ+' BTC)';
+    }else{
+      dcaBadge.textContent='DCA';
+      dcaBadge.className='mode-badge def';
+      dcaText.textContent='€'+fM2(cfg.aportacio_mes)+'/mes dia '+cfg.dca_dia+' · Extra: EXCEL·LENT +€10K | M.BONA +€3K';
+    }
+
+    // Signal Action Card
+    const sigCard=document.getElementById('btcSignalCard');
+    if(s.compra||s.vigilar||s.venda||s.mantenir){
+      sigCard.style.display='flex';
+      sigCard.className='btc-signal-card';
+      if(s.compra&&s.compra.accio==='COMPRA'){
+        sigCard.classList.add('excellent');
+        document.getElementById('btcSigIcon').textContent='🟢';
+        document.getElementById('btcSigTitle').textContent='EXCEL·LENT — COMPRA';
+        document.getElementById('btcSigDetail').textContent=s.compra.motiu||'';
+        document.getElementById('btcSigExtra').textContent='💰 Extra recomanat: €'+fM2(s.extra_recomanat);
+        document.getElementById('btcSigExtra').style.color='var(--green)';
+      }else if(s.compra&&s.compra.accio==='COOLDOWN'){
+        sigCard.classList.add('mantenir');
+        document.getElementById('btcSigIcon').textContent='⏳';
+        document.getElementById('btcSigTitle').textContent='COOLDOWN';
+        document.getElementById('btcSigDetail').textContent=s.compra.motiu||'';
+        document.getElementById('btcSigExtra').textContent='Cooldown: '+s.cooldown_rest+' set restants';
+        document.getElementById('btcSigExtra').style.color='var(--tx2)';
+      }else if(s.vigilar){
+        sigCard.classList.add('molt-bona');
+        document.getElementById('btcSigIcon').textContent='🟡';
+        document.getElementById('btcSigTitle').textContent='MOLT BONA — COMPRA';
+        document.getElementById('btcSigDetail').textContent=s.vigilar.motiu||'';
+        document.getElementById('btcSigExtra').textContent='💰 EXTRA recomanat: €'+fM2(s.extra_recomanat);
+        document.getElementById('btcSigExtra').style.color='var(--yellow)';
+      }else if(s.venda){
+        sigCard.classList.add('venda');
+        document.getElementById('btcSigIcon').textContent='🔴';
+        document.getElementById('btcSigTitle').textContent=s.venda.accio||'VENDRE';
+        document.getElementById('btcSigDetail').textContent=s.venda.motiu||'';
+        document.getElementById('btcSigExtra').textContent='P&L: '+(s.venda.pl>=0?'+':'')+s.venda.pl+'%';
+        document.getElementById('btcSigExtra').style.color='var(--red)';
+      }else if(s.mantenir){
+        sigCard.classList.add('mantenir');
+        document.getElementById('btcSigIcon').textContent='📈';
+        document.getElementById('btcSigTitle').textContent='MANTENIR';
+        document.getElementById('btcSigDetail').textContent=s.mantenir.estat||'';
+        document.getElementById('btcSigExtra').textContent=s.mantenir.sl_accio||'';
+        document.getElementById('btcSigExtra').style.color='var(--acc)';
+      }
+    }else{
+      sigCard.style.display='none';
+    }
+
+    // Position
+    const posSection=document.getElementById('btcPosSection');
+    const posCard=document.getElementById('btcPosCard');
+    if(r.te_posicio&&cfg.posicio){
+      posSection.style.display='block';
+      const p=cfg.posicio;
+      const pl=r.pl_pct;const plCol=pl>=0?'var(--green)':'var(--red)';
+      const plSign=pl>=0?'+':'';
+      posCard.innerHTML=
+        '<div class="btc-pos-row"><span class="btc-pos-label">BTC</span><span class="btc-pos-val">'+p.btc.toFixed(4)+' BTC</span></div>'+
+        '<div class="btc-pos-row"><span class="btc-pos-label">Preu compra</span><span class="btc-pos-val">€'+fM2(p.preu)+'</span></div>'+
+        '<div class="btc-pos-row"><span class="btc-pos-label">Data entrada</span><span class="btc-pos-val">'+escH(p.data)+'</span></div>'+
+        '<div class="btc-pos-row"><span class="btc-pos-label">Valor actual</span><span class="btc-pos-val">€'+fM2(r.valor_pos_usd)+'</span></div>'+
+        '<div class="btc-pos-row"><span class="btc-pos-label">P&L</span><span class="btc-pos-val" style="color:'+plCol+'">'+plSign+pl.toFixed(1)+'% (€'+fM2(r.valor_pos_usd-r.cost_pos_usd)+')</span></div>'+
+        '<div class="btc-pos-row"><span class="btc-pos-label">SL</span><span class="btc-pos-val" style="color:var(--red)">€'+fM2(p.sl)+'</span></div>';
+      if(p.trailing_sl>0){
+        posCard.innerHTML+='<div class="btc-pos-row"><span class="btc-pos-label">Trailing SL</span><span class="btc-pos-val" style="color:var(--orange)">€'+fM2(p.trailing_sl)+'</span></div>';
+      }
+    }else{
+      posSection.style.display='none';
+    }
+
+    // Benchmark
+    const benchBody=document.getElementById('btcBenchBody');
+    benchBody.innerHTML='';
+    if(d.bench){
+      Object.entries(d.bench).forEach(([tk,bk])=>{
+        const sym=tk.includes('EUR')?'€':'$';
+        benchBody.innerHTML+=
+          '<tr>'+
+          '<td style="font-weight:600;">'+escH(bk.nom)+'</td>'+
+          '<td style="font-family:var(--mono);">'+sym+fM2(bk.preu)+'</td>'+
+          '<td class="'+(bk.ret_1m>=0?'pos':'neg')+'">'+fP(bk.ret_1m)+'</td>'+
+          '<td class="'+(bk.ret_3m>=0?'pos':'neg')+'">'+fP(bk.ret_3m)+'</td>'+
+          '<td class="'+(bk.ret_ytd>=0?'pos':'neg')+'">'+fP(bk.ret_ytd)+'</td>'+
+          '<td class="'+(bk.ret_1y>=0?'pos':'neg')+'">'+fP(bk.ret_1y)+'</td>'+
+          '</tr>';
+      });
+    }
+
+    // Footer
+    const updStr=(d.data||'').slice(0,16).replace('T',' ');
+    document.getElementById('btcFooter').textContent=
+      'Screener BTC · Actualitzat '+updStr+' · EUR/USD: '+(d.eurUsd||'—');
+
+  }catch(e){console.error('BTC render error:',e);}
+}
+
+// Auto-load BTC data on page load
+(async function(){
+  try{
+    const r=await fetch('data/btc_latest.json?t='+Date.now());
+    if(!r.ok)return;
+    const j=await r.json();
+    if(j.data){BTC_data=j;BTC_lastGen=j.data;renderBtcData(j);}
+  }catch(e){}
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// GUANYS: Comparativa de rendiment
+// ═══════════════════════════════════════════════════════════════
+let _guanysChart=null;
+let _guanysLoaded=false;
+
+async function loadGuanysData(){
+  if(_guanysLoaded)return;
+  _guanysLoaded=true;
+
+  // Collect yearly returns from each strategy
+  const etfYr={}, sqarYr={};
+  let etfCagr=null, sqarCagr=null;
+  let etfDD=null, sqarDD=null;
+  let etfCalm=null, sqarCalm=null;
+
+  // ── ETF: from stored portfolio data or etf_latest.json ──
+  try{
+    // Try to get from ETF portfolio evolution
+    const etfState=JSON.parse(localStorage.getItem('scr_etf_state')||'{}');
+    if(etfState.evolution&&etfState.evolution.length>1){
+      // Calculate yearly returns from evolution
+      let prevYrVal=null,prevYr=null;
+      etfState.evolution.forEach(pt=>{
+        const d=new Date(pt.date);const yr=d.getFullYear();
+        if(prevYr&&yr!==prevYr&&prevYrVal){
+          etfYr[prevYr]=Math.round((pt.total/prevYrVal-1)*1000)/10;
+        }
+        if(!prevYr||yr!==prevYr)prevYrVal=pt.total;
+        prevYr=yr;
+      });
+    }
+    // Also try etf_latest.json for backtest info
+    const r=await fetch('data/etf_latest.json?t='+Date.now());
+    if(r.ok){
+      const j=await r.json();
+      if(j.backtestCagr!=null)etfCagr=j.backtestCagr;
+      if(j.backtestMaxDD!=null)etfDD=j.backtestMaxDD;
+      if(j.backtestCalmar!=null)etfCalm=j.backtestCalmar;
+      // If yearly returns available
+      if(j.yearlyReturns){
+        j.yearlyReturns.forEach(yr=>{
+          if(yr.year&&yr['return']!=null)etfYr[yr.year]=yr['return'];
+        });
+      }
+    }
+  }catch(e){}
+
+  // ── SQAR: from sqar_latest.json ──
+  try{
+    const r=await fetch('data/sqar_latest.json?t='+Date.now());
+    if(r.ok){
+      const j=await r.json();
+      if(j.yearlyReturns){
+        j.yearlyReturns.forEach(yr=>{
+          if(yr.vy&&yr.sqar!=null)sqarYr[yr.vy]=yr.sqar;
+        });
+      }
+      if(j.backtestCagr!=null)sqarCagr=j.backtestCagr;
+      if(j.backtestMaxDD!=null)sqarDD=j.backtestMaxDD;
+      if(j.backtestCalmar!=null)sqarCalm=j.backtestCalmar;
+    }
+  }catch(e){}
+
+
+
+  // ── Build combined table ──
+  const allYears=new Set([...Object.keys(etfYr),...Object.keys(sqarYr)]);
+  const sortedYears=[...allYears].map(Number).sort();
+
+  const tbody=document.getElementById('guanysBody');
+  tbody.innerHTML='';
+  sortedYears.forEach(yr=>{
+    const e=etfYr[yr],q=sqarYr[yr];
+    const fc=(v)=>{
+      if(v==null)return '<td class="sqar-yr-empty">—</td>';
+      const cls=v>=0?'sqar-pos':'sqar-neg';
+      const sign=v>=0?'+':'';
+      return '<td class="'+cls+'">'+sign+v.toFixed(1)+'%</td>';
+    };
+    tbody.innerHTML+='<tr><td>'+yr+'</td>'+fc(e)+fc(q)+'</tr>';
+  });
+  if(!sortedYears.length)tbody.innerHTML='<tr><td colspan="3" class="sqar-yr-empty">Sense dades — executa els screeners primer</td></tr>';
+
+  // ── Summary cards ──
+  document.getElementById('gEtfCagr').textContent=etfCagr!=null?etfCagr+'%':'—';
+  document.getElementById('gSqarCagr').textContent=sqarCagr!=null?sqarCagr+'%':'—';
+
+  // Detail comparison
+  document.getElementById('gcEtfCagr').textContent=etfCagr!=null?etfCagr+'%':'—';
+  document.getElementById('gcSqarCagr').textContent=sqarCagr!=null?sqarCagr+'%':'—';
+  document.getElementById('gcEtfDD').textContent=etfDD!=null?etfDD+'%':'—';
+  document.getElementById('gcSqarDD').textContent=sqarDD!=null?sqarDD+'%':'—';
+  document.getElementById('gcEtfCalm').textContent=etfCalm!=null?etfCalm:'—';
+  document.getElementById('gcSqarCalm').textContent=sqarCalm!=null?sqarCalm:'—';
+
+  // ── Chart: cumulative growth ──
+  if(sortedYears.length>0&&typeof Chart!=='undefined'){
+    const labels=sortedYears;
+    const mkCumul=(yrData)=>{
+      let c=100;return labels.map(yr=>{
+        const v=yrData[yr];
+        if(v!=null)c=c*(1+v/100);
+        return Math.round(c*10)/10;
+      });
+    };
+    const etfCumul=mkCumul(etfYr);
+    const sqarCumul=mkCumul(sqarYr);
+
+    const ctx=document.getElementById('guanysChart').getContext('2d');
+    if(_guanysChart)_guanysChart.destroy();
+    _guanysChart=new Chart(ctx,{
+      type:'line',
+      data:{
+        labels:labels,
+        datasets:[
+          {label:'ETF Momentum',data:etfCumul,borderColor:'#6c8cff',backgroundColor:'rgba(108,140,255,.08)',fill:true,tension:.3,pointRadius:2},
+          {label:'SQAR',data:sqarCumul,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.08)',fill:true,tension:.3,pointRadius:2},
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        interaction:{mode:'index',intersect:false},
+        plugins:{
+          legend:{labels:{color:getComputedStyle(document.documentElement).getPropertyValue('--tx').trim()||'#e8eaf0',font:{family:'Inter',size:12}}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.parsed.y.toFixed(1);}}}
+        },
+        scales:{
+          x:{ticks:{color:getComputedStyle(document.documentElement).getPropertyValue('--tx3').trim()||'#6b7085',font:{size:11}},grid:{color:'rgba(128,128,128,.1)'}},
+          y:{ticks:{color:getComputedStyle(document.documentElement).getPropertyValue('--tx3').trim()||'#6b7085',callback:v=>v.toFixed(0),font:{size:11}},grid:{color:'rgba(128,128,128,.1)'}}
+        }
+      }
+    });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CONFIG E: Signal System
+// ═══════════════════════════════════════════════════════════════
+const CE_GH_REPO='diordes/screener-dashboard';
+const CE_GH_WORKFLOW='confige_screener.yml';
+let CE_data=null;
+
+function ceGoTab(t){
+  document.querySelectorAll('.ce-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.ce-pane').forEach(p=>p.classList.remove('active'));
+  const idx=['sig','pos','hist','ret'].indexOf(t);
+  document.querySelectorAll('.ce-tab')[idx].classList.add('active');
+  document.getElementById({sig:'ceSig',pos:'cePos',hist:'ceHist',ret:'ceRet'}[t]).classList.add('active');
+}
+
+async function runConfigeScreener(){
+  let token=localStorage.getItem(GH_TOKEN_KEY);
+  if(!token){
+    token=prompt('GitHub Personal Access Token:\n\nCrea\'l a: github.com/settings/tokens\nPermisos: repo o actions:write');
+    if(!token)return;
+    localStorage.setItem(GH_TOKEN_KEY,token);
+  }
+  const btn=document.getElementById('runConfigeBtn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Llan\u00e7ant\u2026';
+  try{
+    const r=await fetch('https://api.github.com/repos/'+CE_GH_REPO+'/actions/workflows/'+CE_GH_WORKFLOW+'/dispatches',{
+      method:'POST',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body:JSON.stringify({ref:'main'})});
+    if(r.status===204){
+      toast('\u2705 Config E llan\u00e7at!');
+      btn.innerHTML='<span class="spinner"></span> Executant\u2026';
+      let polls=0;const poll=setInterval(async()=>{
+        polls++;if(polls>40){clearInterval(poll);btn.disabled=false;btn.innerHTML='\u25b6 Executar';toast('\u23f1\ufe0f Temps exhaurit \u2014 refresca manualment');return;}
+        try{
+          const cr=await fetch('https://api.github.com/repos/'+CE_GH_REPO+'/actions/workflows/'+CE_GH_WORKFLOW+'/runs?per_page=1',
+            {headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json'}});
+          const cd=await cr.json();
+          if(cd.workflow_runs&&cd.workflow_runs[0]){
+            const run=cd.workflow_runs[0];
+            if(run.status==='completed'){
+              clearInterval(poll);
+              if(run.conclusion==='success'){btn.innerHTML='<span class="spinner"></span> Desplegant...';toast('\u2705 Workflow completat! Esperant desplegament...');(function _w(og,n){setTimeout(async function(){try{var r2=await fetch('data/confige_latest.json?t='+Date.now());if(!r2.ok){if(n<18)_w(og,n+1);return;}var d2=await r2.json();if(d2.generatedAt&&d2.generatedAt!==og){CE_data=d2;renderConfigeData(d2);toast('\u2705 Dades actualitzades!');btn.disabled=false;btn.innerHTML='\u25b6 Executar';}else if(n<18){_w(og,n+1);}else{toast('\u23f1\ufe0f Refresca manualment en 1 min');btn.disabled=false;btn.innerHTML='\u25b6 Executar';}}catch(e){if(n<18)_w(og,n+1);}},10000);})(CE_data?CE_data.generatedAt:null,0);}
+              else{btn.disabled=false;btn.innerHTML='\u25b6 Executar';toast('\u274c Error: '+run.conclusion,'err');}
+            }
+          }
+        }catch(e){}
+      },15000);
+    }else if(r.status===401||r.status===403){
+      localStorage.removeItem(GH_TOKEN_KEY);toast('\u274c Token invalid \u2014 torna-ho a provar','err');btn.disabled=false;btn.innerHTML='\u25b6 Executar';
+    }else{toast('\u274c Error HTTP '+r.status,'err');btn.disabled=false;btn.innerHTML='\u25b6 Executar';}
+  }catch(e){toast('\u274c Error: '+e.message,'err');btn.disabled=false;btn.innerHTML='\u25b6 Executar';}
+}
+
+async function loadConfigeData(){
+  try{
+    const r=await fetch('data/confige_latest.json?t='+Date.now());
+    if(!r.ok)return;
+    const d=await r.json();CE_data=d;renderConfigeData(d);
+  }catch(e){console.warn('Config E data not loaded:',e);}
+}
+
+function renderConfigeData(d){
+  window._ceLastData=d;
+  var upd=document.getElementById('ceUpd');
+  if(d.generatedAt)upd.textContent='Actualitzat: '+d.generatedAt.replace('T',' ').substring(0,19);
+
+  var regDiv=document.getElementById('ceRegime');
+  if(d.regime&&d.regime.spy_price){
+    var bull=d.regime.spy_above_sma;
+    regDiv.innerHTML='<span class="ce-regime-badge '+(bull?'bull':'bear')+'">'+(bull?'🟢 BULLISH':'🔴 BEARISH')+'</span>'+
+      '<span style="font-size:.7rem;color:var(--tx3);font-family:var(--mono)">SPY $'+d.regime.spy_price+' | SMA200 $'+d.regime.spy_sma200+'</span>';
+  }
+
+  var m=d.metrics||{};
+  ceTxt('ceNPos',m.n_positions+'/'+m.max_positions);
+  ceTxt('ceCash',m.cash_pct+'%');
+  ceTxt('ceWR',m.win_rate+'%');
+  ceCol('ceYTD',ceFmtPL(m.ytd_realized_pct));
+  ceCol('ceUnreal',ceFmtPL(m.unrealized_pct));
+  ceTxt('ceTrades',m.total_trades);
+  ceTxt('ceRetTrades',m.total_trades);
+  ceTxt('ceRetWR',m.win_rate+'%');
+  ceTxt('ceRetAvgW','+'+m.avg_win_pct+'%');
+  ceTxt('ceRetAvgL',m.avg_loss_pct+'%');
+  ceTxt('ceRetRecWR',m.recent_win_rate+'%');
+  ceCol('ceRetYTD',ceFmtPL(m.ytd_realized_pct));
+
+  ceRenderModelPositions(d.entries_today||[]);
+  ceRenderEntries(d.entries_today||[]);
+  ceRenderExits(d.exits_today||[]);
+  ceRenderSignals(d.recommendations||d.signals||[],d.signals_total||0);
+  ceRenderCooldowns(d.cooldowns||{});
+  ceRenderPositions();
+  ceRenderHistory(d.history||[]);
+}
+
+function ceTxt(id,val){var el=document.getElementById(id);if(el)el.textContent=val!=null?val:'\u2014';}
+function ceCol(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html||'\u2014';}
+function ceFmtPL(v){if(v==null)return'\u2014';var cls=v>=0?'green':'red';var sign=v>=0?'+':'';return'<span style="color:var(--'+cls+')">'+sign+v.toFixed(2)+'%</span>';}
+function ceFmtPLt(v){if(v==null)return'\u2014';return(v>=0?'+':'')+v.toFixed(2)+'%';}
+
+function ceUpdateConfig(){
+  var cap=parseFloat(document.getElementById('ceCapital').value)||0;
+  var mon=parseFloat(document.getElementById('ceMonthly').value)||0;
+  localStorage.setItem('ce_config',JSON.stringify({capital:cap,monthly:mon}));
+  var info=document.getElementById('ceConfigInfo');
+  if(cap>0){info.textContent='$'+(cap/8).toFixed(0)+' per posició (12.5%)';}else{info.textContent='';}
+  if(CE_data)ceRenderEntries(CE_data.entries_today||[]);
+  if(CE_data)ceRenderSignals(CE_data.recommendations||[],CE_data.signals_total||0);
+}
+function ceLoadConfig(){
+  try{var c=JSON.parse(localStorage.getItem('ce_config')||'{}');
+  if(c.capital)document.getElementById('ceCapital').value=c.capital;
+  if(c.monthly)document.getElementById('ceMonthly').value=c.monthly;
+  ceUpdateConfig();}catch(e){}
+}
+// ── Portfolio management (localStorage) ──
+function ceGetPortfolio(){try{return JSON.parse(localStorage.getItem('ce_my_portfolio')||'[]');}catch(x){return[];}}
+function ceSavePortfolio(p){try{localStorage.setItem('ce_my_portfolio',JSON.stringify(p));}catch(x){}}
+function ceIsInPortfolio(sym){return ceGetPortfolio().some(function(p){return p.sym===sym;});}
+function ceGetHistory(){try{return JSON.parse(localStorage.getItem('ce_trade_history')||'[]');}catch(x){return[];}}
+function ceSaveHistory(h){try{localStorage.setItem('ce_trade_history',JSON.stringify(h));}catch(x){}}
+
+function ceBuyStock(sym,price,stop,atr,pb,nom,sector){
+  var pf=ceGetPortfolio();
+  if(pf.some(function(p){return p.sym===sym;}))return;
+  var cfg;try{cfg=JSON.parse(localStorage.getItem('ce_config')||'{}');}catch(x){cfg={};}
+  var perPos=cfg.capital?cfg.capital/8:0;
+  var sh=perPos>0?Math.floor(perPos/price):0;
+  pf.push({sym:sym,nom:nom||sym,sector:sector||'',entry_price:price,stop_loss:stop,atr20:atr,pullback_pct:pb,shares:sh,invested:+(sh*price).toFixed(0),date:new Date().toISOString().split('T')[0]});
+  ceSavePortfolio(pf);ceRenderPortfolio();
+  ceRenderPositions();
+  if(CE_data){ceRenderEntries(CE_data.entries_today||[]);ceRenderSignals(CE_data.signals||[],CE_data.signals_total||0);}
+}
+function ceShowBuyModal(sym,price,stop,atr,pb,nom,sector){
+  var cfg;try{cfg=JSON.parse(localStorage.getItem('ce_config')||'{}')}catch(x){cfg={};}
+  var perPos=cfg.capital?cfg.capital/8:0;
+  var sh=perPos>0?Math.floor(perPos/price):0;
+  var inv=+(sh*price).toFixed(2);
+  var esc=function(s){return(s||'').replace(/'/g,"\\'");};
+  var o=document.createElement('div');o.className='ce-modal-overlay';o.id='ceBuyModalOverlay';
+  o.innerHTML='<div class="ce-modal"><h3>COMPRAR '+sym+'</h3>'
+    +'<div style="font-size:.75rem;color:var(--tx2);margin-bottom:12px">'+(nom||sym)+' &mdash; '+(sector||'')+'</div>'
+    +'<div class="ce-modal-row"><label>Accions</label><input id="cmShares" type="number" value="'+sh+'"></div>'
+    +'<div class="ce-modal-row"><label>Preu compra ($)</label><input id="cmBuyPrice" type="number" step="0.01" value="'+price.toFixed(2)+'"></div>'
+    +'<div class="ce-modal-row"><label>Stop / Venda ($)</label><input id="cmStopPrice" type="number" step="0.01" value="'+stop.toFixed(2)+'"></div>'
+    +'<div class="ce-modal-row"><label>Comissio entrada ($)</label><input id="cmCommEntry" type="number" step="0.01" value="0"></div>'
+    +'<div class="ce-modal-row"><label>Comissio sortida ($)</label><input id="cmCommExit" type="number" step="0.01" value="0"></div>'
+    +'<div class="ce-modal-row"><label>Total invertit</label><span id="cmTotal" style="font-weight:600">$'+inv.toFixed(2)+'</span></div>'
+    +'<div class="ce-modal-actions"><button class="ce-btn-cancel" onclick="ceCloseBuyModal()">Cancel</button>'
+    +'<button class="ce-btn-confirm" onclick="ceConfirmBuy(\''+esc(sym)+'\','+atr+','+(pb||0)+',\''+esc(nom)+'\',\''+esc(sector)+'\')">Confirmar</button></div></div>';
+  document.body.appendChild(o);
+  var updT=function(){var s=parseFloat(document.getElementById('cmShares').value)||0;var p=parseFloat(document.getElementById('cmBuyPrice').value)||0;var c=parseFloat(document.getElementById('cmCommEntry').value)||0;document.getElementById('cmTotal').textContent='$'+(s*p+c).toFixed(2);};
+  document.getElementById('cmShares').addEventListener('input',updT);
+  document.getElementById('cmBuyPrice').addEventListener('input',updT);
+  document.getElementById('cmCommEntry').addEventListener('input',updT);
+}
+function ceCloseBuyModal(){var o=document.getElementById('ceBuyModalOverlay');if(o)o.remove();}
+function ceConfirmBuy(sym,atr,pb,nom,sector){
+  var sh=parseFloat(document.getElementById('cmShares').value)||0;
+  var bp=parseFloat(document.getElementById('cmBuyPrice').value)||0;
+  var sp=parseFloat(document.getElementById('cmStopPrice').value)||0;
+  var ce2=parseFloat(document.getElementById('cmCommEntry').value)||0;
+  var cx=parseFloat(document.getElementById('cmCommExit').value)||0;
+  if(sh<=0||bp<=0)return;
+  var inv=+(sh*bp).toFixed(2);
+  var pf=ceGetPortfolio();
+  if(pf.some(function(p){return p.sym===sym;})){ceCloseBuyModal();return;}
+  pf.push({sym:sym,nom:nom||sym,sector:sector||'',entry_price:bp,stop_loss:sp,atr20:atr,pullback_pct:pb,shares:sh,invested:inv,comm_entry:ce2,comm_exit:cx,date:new Date().toISOString().split('T')[0]});
+  ceSavePortfolio(pf);
+  var h=ceGetHistory();h.push({type:'BUY',sym:sym,nom:nom||sym,shares:sh,price:bp,stop:sp,comm:ce2,total:+(inv+ce2).toFixed(2),date:new Date().toISOString().split('T')[0]});ceSaveHistory(h);
+  ceCloseBuyModal();ceRenderPortfolio();
+  ceRenderPositions();ceRenderHistory();
+  if(CE_data){ceRenderEntries(CE_data.entries_today||[]);ceRenderSignals(CE_data.recommendations||[],CE_data.signals_total||0);}
+}
+function ceSellStock(sym){
+  var pf=ceGetPortfolio().filter(function(p){return p.sym!==sym;});
+  ceSavePortfolio(pf);ceRenderPortfolio();
+  if(CE_data){ceRenderEntries(CE_data.entries_today||[]);ceRenderSignals(CE_data.signals||[],CE_data.signals_total||0);}
+}
+function ceShowSellModal(sym){
+  var pf=ceGetPortfolio();var pos2=null;
+  for(var i=0;i<pf.length;i++){if(pf[i].sym===sym){pos2=pf[i];break;}}
+  if(!pos2)return;
+  var esc=function(s){return(s||'').replace(/'/g,"\\'");};
+  var o=document.createElement('div');o.className='ce-modal-overlay';o.id='ceSellModalOverlay';
+  o.innerHTML='<div class="ce-modal"><h3>VENDRE '+sym+'</h3>'
+    +'<div style="font-size:.75rem;color:var(--tx2);margin-bottom:12px">'+(pos2.nom||sym)+'</div>'
+    +'<div class="ce-modal-row"><label>Accions</label><span>'+pos2.shares+'</span></div>'
+    +'<div class="ce-modal-row"><label>Preu compra</label><span>$'+pos2.entry_price+'</span></div>'
+    +'<div class="ce-modal-row"><label>Preu venda ($)</label><input id="cmSellPrice" type="number" step="0.01" value="0"></div>'
+    +'<div class="ce-modal-row"><label>Comissio sortida ($)</label><input id="cmSellComm" type="number" step="0.01" value="'+(pos2.comm_exit||0)+'"></div>'
+    +'<div class="ce-modal-actions"><button class="ce-btn-cancel" onclick="ceCloseSellModal()">Cancel</button>'
+    +'<button class="ce-btn-confirm" onclick="ceConfirmSell(\''+esc(sym)+'\')">Confirmar Venda</button></div></div>';
+  document.body.appendChild(o);
+}
+function ceCloseSellModal(){var o=document.getElementById('ceSellModalOverlay');if(o)o.remove();}
+function ceConfirmSell(sym){
+  var sp2=parseFloat(document.getElementById('cmSellPrice').value)||0;
+  var cx2=parseFloat(document.getElementById('cmSellComm').value)||0;
+  var pf=ceGetPortfolio();var pos2=null;var idx=-1;
+  for(var i=0;i<pf.length;i++){if(pf[i].sym===sym){pos2=pf[i];idx=i;break;}}
+  if(!pos2){ceCloseSellModal();return;}
+  var profit=+(((sp2-pos2.entry_price)*pos2.shares)-(pos2.comm_entry||0)-cx2).toFixed(2);
+  var h=ceGetHistory();h.push({type:'SELL',sym:sym,nom:pos2.nom,shares:pos2.shares,buy_price:pos2.entry_price,sell_price:sp2,comm_entry:pos2.comm_entry||0,comm_exit:cx2,profit:profit,date_buy:pos2.date,date_sell:new Date().toISOString().split('T')[0]});ceSaveHistory(h);
+  pf.splice(idx,1);ceSavePortfolio(pf);
+  ceCloseSellModal();ceRenderPortfolio();ceRenderHistory();
+  if(CE_data){ceRenderEntries(CE_data.entries_today||[]);ceRenderSignals(CE_data.signals||[],CE_data.signals_total||0);}
+}
+function ceRenderPortfolio(){
+  var div=document.getElementById('ceMyPortfolio');if(!div)return;
+  var pf=ceGetPortfolio();
+  document.getElementById('cePortCount').textContent=pf.length;
+  if(!pf.length){div.innerHTML='<div class="ce-empty" style="padding:12px">Cap posició manual — clica COMPRAR per afegir</div>';return;}
+  div.innerHTML=pf.map(function(p){
+    var esc=function(s){return(s||'').replace(/'/g,"\\'");};
+    return'<div class="ce-port-item"><div style="min-width:55px"><div class="sym-name">'+p.sym+'</div>'+(p.nom&&p.nom!==p.sym?'<div style="font-size:.62rem;color:var(--tx2);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+p.nom+'</div>':'')+'<div style="font-size:.6rem;color:var(--tx3)">'+p.date+'</div></div>'+
+    '<div class="port-details"><span>'+p.shares+' acc @ $'+p.entry_price+'</span><span>= $'+p.invested+'</span>'+
+    (p.pullback_pct?'<span class="tag tag-warn">PB '+p.pullback_pct+'%</span>':'')+
+    '<span style="color:var(--red)">T.Stop $'+p.stop_loss+'</span></div>'+
+    '<button class="ce-btn-sell" onclick="ceShowSellModal(\''+esc(p.sym)+'\')">VENDRE</button></div>';
+  }).join('');
+}
+function ceMakeBuyBtn(sym,price,stop,atr,pb,nom,sector){
+  if(ceIsInPortfolio(sym))return'<span class="ce-btn-bought">✓ Comprat</span>';
+  var esc=function(s){return(s||'').replace(/'/g,"\\'");};
+  return'<button class="ce-btn-buy" onclick="ceShowBuyModal(\''+esc(sym)+'\','+price+','+stop+','+atr+','+(pb||0)+',\''+esc(nom)+'\',\''+esc(sector)+'\')">COMPRAR</button>';
+}
+
+function ceRenderHistory(){
+  var div=document.getElementById('ceTradeHistory');if(!div)return;
+  var h=ceGetHistory();
+  var cnt=document.getElementById('ceHistCount');if(cnt)cnt.textContent=h.length;
+  if(!h.length){div.innerHTML='<div class="ce-empty" style="padding:12px">Cap trade registrat</div>';return;}
+  var rows=h.slice().reverse().map(function(t){
+    if(t.type==='BUY')return'<div class="ce-history-item"><span class="ce-hist-buy">BUY</span><span style="min-width:50px;font-weight:600">'+t.sym+'</span><span>'+t.shares+' acc</span><span>@ $'+t.price+'</span><span>Com $'+t.comm+'</span><span style="color:var(--tx2)">'+t.date+'</span></div>';
+    if(t.type==='SELL'){var cl=t.profit>=0?'ce-hist-buy':'ce-hist-sell';return'<div class="ce-history-item"><span class="ce-hist-sell">SELL</span><span style="min-width:50px;font-weight:600">'+t.sym+'</span><span>'+t.shares+' acc</span><span>@ $'+t.sell_price+'</span><span class="'+cl+' ce-hist-profit">'+((t.profit>=0?'+':'')+t.profit)+'</span><span style="color:var(--tx2)">'+t.date_sell+'</span></div>';}
+    return'';
+  });
+  div.innerHTML=rows.join('');
+}
+function ceRenderModelPositions(entries){
+  document.getElementById('ceModelCount').textContent=entries.length;
+  var div=document.getElementById('ceModelGrid');
+  if(!entries.length){div.innerHTML='<div class="ce-empty">Cap nova compra al model avui</div>';return;}
+  var cfg;try{cfg=JSON.parse(localStorage.getItem('ce_config')||'{}')}catch(x){cfg={};}
+  var perPos=cfg.capital?cfg.capital/8:0;
+  div.innerHTML=entries.map(function(e){
+    var sizing='';
+    if(perPos>0){var sh=Math.floor(perPos/e.entry_price);sizing='<span class="tag tag-ok">'+sh+' acc \u00d7 $'+e.entry_price+' = $'+(sh*e.entry_price).toFixed(0)+'</span>';}
+    var pb=e.pullback_pct?'<span class="tag tag-warn">PB '+(+e.pullback_pct).toFixed(1)+'%</span>':'';
+    var pf=ceGetPortfolio();var alreadyBought=pf.some(function(p){return p.sym===e.sym;});
+    var buyBtn=(!alreadyBought&&typeof ceMakeBuyBtn==='function')?ceMakeBuyBtn(e.sym,e.entry_price,e.stop_loss,e.atr20||0,e.pullback_pct||0,e.nom||e.sym,e.sector||''):'';
+    return'<div class="ce-sig ce-trade-win"><div class="sym-col"><div class="sym-name">'+e.sym+'</div><div class="sym-nom">'+(e.nom&&e.nom!==e.sym?e.nom:'')+'</div><div class="sym-sector">'+(e.sector||'')+'</div></div><div class="details"><span>\ud83d\udfe2 COMPRA @ $'+e.entry_price+'</span>'+pb+'<span>T.Stop: $'+(e.stop_loss||'\u2014')+'</span><span>ATR: '+(e.atr20||'')+'</span>'+sizing+'</div>'+(buyBtn?'<div>'+buyBtn+'</div>':(alreadyBought?'<div><span class="tag" style="background:var(--green);color:#fff;font-size:.75em;padding:2px 8px;border-radius:4px">\u2713 Comprada</span></div>':''  ))+'</div>';
+  }).join('');
+}
+
+function ceRenderEntries(entries){
+  var div=document.getElementById('ceEntriesToday');
+  if(!entries.length){div.innerHTML='<div class="ce-empty">Cap entrada avui</div>';return;}
+  var cfg;try{cfg=JSON.parse(localStorage.getItem('ce_config')||'{}');}catch(x){cfg={};}
+  var perPos=cfg.capital?cfg.capital/8:0;
+  div.innerHTML=entries.map(function(e){
+    var sizing='';
+    if(perPos>0){var sh=Math.floor(perPos/e.entry_price);sizing='<span class="tag tag-ok">'+sh+' acc × $'+e.entry_price+' = $'+(sh*e.entry_price).toFixed(0)+'</span>';}
+    var pb=e.pullback_pct?'<span class="tag tag-warn">PB '+e.pullback_pct+'%</span>':'';
+    var buyBtn=ceMakeBuyBtn(e.sym,e.entry_price,e.stop_loss,e.atr20,e.pullback_pct||0,e.nom||e.sym,e.sector||'');
+    return'<div class="ce-sig ce-trade-win"><div class="sym-col"><div class="sym-name">'+e.sym+'</div><div class="sym-nom">'+(e.nom&&e.nom!==e.sym?e.nom:'')+'</div><div class="sym-sector">'+(e.sector||'')+'</div></div><div class="details"><span>🟢 COMPRA @ $'+e.entry_price+'</span>'+pb+'<span>T.Stop: $'+e.stop_loss+'</span><span>ATR: '+e.atr20+'</span>'+sizing+'</div><div>'+buyBtn+'</div></div>';
+  }).join('');
+}
+
+function ceMarkDone(sym){
+  var KEY="ce_pending_exits";
+  var stored=[];try{stored=JSON.parse(localStorage.getItem(KEY)||"[]");}catch(x){stored=[];}
+  stored=stored.filter(function(s){return s.sym!==sym;});
+  localStorage.setItem(KEY,JSON.stringify(stored));
+  ceRenderExits([]);
+}
+function ceRenderExits(exits){
+  var KEY="ce_pending_exits";
+  var stored=[];try{stored=JSON.parse(localStorage.getItem(KEY)||"[]");}catch(x){stored=[];}
+  if(exits&&exits.length){
+    exits.forEach(function(e){
+      if(!stored.some(function(s){return s.sym===e.sym;})){stored.push(e);}
+    });
+    localStorage.setItem(KEY,JSON.stringify(stored));
+  }
+  var div=document.getElementById("ceExitsToday");
+  if(!stored.length){div.innerHTML='<div class="ce-empty">No hi ha sortides pendents</div>';return;}
+  div.innerHTML=stored.map(function(e){
+    var dt=e.exit_date||e.date||"";
+    return'<div class="ce-sig ce-trade-lose"><div class="sym-col"><div class="sym-name">'+e.sym+'</div><div class="sym-nom">'+(e.nom&&e.nom!==e.sym?e.nom:'')+'</div><div class="sym-sector">'+(e.sector||"")+'</div></div><div class="details"><span>Sortida @ $'+(e.exit_price||"--")+'</span><span>P/L: '+(e.pl_pct>=0?"+":"")+e.pl_pct+'%</span><span>Dies: '+(e.days_held||"--")+'</span>'+(dt?'<span>\ud83d\udcc5 '+dt+'</span>':"")+'</div><div><button onclick="ceMarkDone(\''+e.sym+'\')" style="background:var(--green);color:#fff;border:none;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:.8em">\u2713 Fet</button></div></div>';
+  }).join("");
+}
+
+function ceRenderSignals(signals,total){
+  document.getElementById("ceSigCount").textContent="1 a "+signals.length+" de "+total;
+  var div=document.getElementById("ceSignals");
+  if(!signals.length){div.innerHTML='<div class="ce-empty">No hi ha senyals d\'entrada</div>';return;}
+  var cfg;try{cfg=JSON.parse(localStorage.getItem("ce_config")||"{}");}catch(x){cfg={};}
+  var perPos=cfg.capital?cfg.capital/8:0;
+  var pf=ceGetPortfolio();
+  div.innerHTML=signals.map(function(s,idx){
+    var num=idx+1;
+    var stop=s.stop_loss?(+s.stop_loss).toFixed(2):(s.price-1.4*s.atr20).toFixed(2);
+    var sizing="";
+    if(perPos>0){var sh=Math.floor(perPos/s.price);sizing='<span class="tag tag-ok">'+sh+' acc \u00d7 $'+s.price+' = $'+(sh*s.price).toFixed(0)+'</span>';}
+    var alreadyBought=pf.some(function(p){return p.sym===s.sym;});
+    var buyBtn=(!alreadyBought)?ceMakeBuyBtn(s.sym,s.price,+stop,s.atr20,s.pullback_pct||0,s.nom||s.sym,s.sector||""):"";
+    return'<div class="ce-sig"><div class="sym-col"><div class="sym-name">'+num+". "+s.sym+'</div><div class="sym-nom">'+(s.nom&&s.nom!==s.sym?s.nom:'')+'</div><div class="sym-sector">'+(s.sector||"")+'</div></div><div class="details"><span>$'+s.price+'</span><span class="tag tag-warn">PB '+s.pullback_pct+'%</span><span>T.Stop: $'+stop+'</span><span>vs SMA200: '+(s.px_vs_sma200_pct>=0?"+":"")+s.px_vs_sma200_pct+'%</span><span>ATR: '+s.atr_vol_ratio+'</span>'+sizing+'</div>'+(buyBtn?'<div>'+buyBtn+'</div>':(alreadyBought?'<div><span class="tag" style="background:var(--green);color:#fff;font-size:.75em;padding:2px 8px;border-radius:4px">\u2713 Ja comprada</span></div>':""))+'</div>';
+  }).join("");
+}
+
+function ceRenderCooldowns(cooldowns){
+  var div=document.getElementById('ceCooldowns');
+  var keys=Object.keys(cooldowns);
+  if(!keys.length){div.innerHTML='<div class="ce-empty">Cap cooldown actiu</div>';return;}
+  div.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px;">'+keys.map(function(sym){
+    return'<span class="ce-param" style="border-color:var(--red)">'+sym+' \u2192 '+cooldowns[sym]+'</span>';
+  }).join('')+'</div>';
+}
+
+function ceRenderPositions(){
+  var pf=ceGetPortfolio();
+  document.getElementById("cePosCount").textContent=pf.length;
+  var tb=document.getElementById("cePosBody");
+  if(!pf.length){tb.innerHTML='<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--text-muted)">Cap posici\u00f3 \u2014 clica COMPRAR a Senyals per afegir</td></tr>';return;}
+  var today=new Date();
+  tb.innerHTML=pf.map(function(p){
+    var days=0;
+    if(p.date){var d=new Date(p.date);days=Math.floor((today-d)/(1000*60*60*24));}
+    return '<tr><td><strong>'+p.sym+'</strong></td><td style="font-size:.72rem;color:var(--tx2);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(p.nom&&p.nom!==p.sym?p.nom:'')+'</td><td>'+(p.sector||"")+'</td><td>$'+(+p.entry_price).toFixed(2)+'</td><td>$'+(+p.stop_loss).toFixed(2)+'</td><td>'+(p.shares||"-")+'</td><td>'+days+'d</td><td><button onclick="ceRemoveFromPortfolio(\''+p.sym+'\')" style="background:none;border:none;cursor:pointer;font-size:1.1em;padding:2px 6px" title="Eliminar">\u274c</button></td></tr>';
+  }).join("");
+}
+function ceRemoveFromPortfolio(sym){
+  if(!confirm("Eliminar "+sym+" del portfolio?")) return;
+  var pf=ceGetPortfolio().filter(function(p){return p.sym!==sym;});
+  ceSavePortfolio(pf);
+  ceRenderPositions();
+  ceRenderPortfolio();
+  if(typeof ceRenderSignals==="function"){
+    var d=window._ceLastData;
+    if(d&&d.recommendations) ceRenderSignals(d.recommendations,d.signals_total||0);
+  }
+}
+
+function ceRenderHistory(history){history=history||ceGetHistory();
+  var tbody=document.getElementById('ceHistBody');
+  if(!history.length){tbody.innerHTML='<tr><td colspan="8" class="ce-empty">Cap trade registrat</td></tr>';return;}
+  var sorted=history.slice().reverse();
+  tbody.innerHTML=sorted.map(function(t){
+    var plCls=(t.pl_pct||0)>=0?'pos':'neg';
+    return'<tr class="'+((t.pl_pct||0)>=0?'ce-trade-win':'ce-trade-loss')+'"><td class="sym">'+t.sym+'</td><td class="mono">'+t.entry_date+'</td><td class="mono">'+t.exit_date+'</td><td class="mono">$'+t.entry_price+'</td><td class="mono">$'+t.exit_price+'</td><td class="'+plCls+' mono">'+ceFmtPLt(t.pl_pct)+'</td><td class="mono">'+(t.days_held||0)+'d</td><td style="font-size:.65rem;color:var(--tx3)">'+(t.exit_reason||'')+'</td></tr>';
+  }).join('');
+}
+
+// Auto-load Config E data
+loadConfigeData();
+ceLoadConfig();
+ceRenderPortfolio();
+ceRenderHistory();
+
+</script>
+</body>
+</html>
