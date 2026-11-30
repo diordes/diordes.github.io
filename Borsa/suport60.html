@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suport 60d</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--bg2:#1a1d27;--bg3:#232733;--card:#1e2230;
+  --tx:#e8eaf0;--tx2:#9ba0b0;--tx3:#6b7085;
+  --acc:#6c8cff;--acc2:#4a6aef;--green:#34d399;--red:#f87171;
+  --yellow:#fbbf24;--orange:#fb923c;
+  --brd:#2a2e3d;--brd2:#353a4d;
+  --radius:10px;--radius2:14px;
+  --font:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh;padding:16px;}
+a{color:var(--acc);text-decoration:none;}
+
+.container{max-width:800px;margin:0 auto;}
+
+/* Header */
+.app-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+.app-hdr h1{font-size:1.4rem;font-weight:800;letter-spacing:-.03em;}
+.app-hdr h1 span{color:var(--acc);}
+.app-hdr a{font-size:.82rem;}
+.sub{color:var(--tx3);font-size:.78rem;margin:-12px 0 12px;}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--brd);border-radius:var(--radius2);padding:16px;margin-bottom:14px;}
+.section-title{font-size:.88rem;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+.section-title .icon{font-size:1rem;}
+.section-title .badge-count{font-size:.7rem;background:var(--acc);color:#fff;padding:1px 8px;border-radius:12px;font-weight:600;}
+
+/* Params bar */
+.params{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.param{background:var(--bg3);border:1px solid var(--brd);border-radius:6px;padding:3px 10px;font-size:.68rem;color:var(--tx2);font-family:var(--mono);}
+
+/* Controls */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.btn{font-family:var(--font);font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.btn.primary{background:var(--acc);color:#fff;}
+.btn.primary:hover{background:var(--acc2);}
+.btn.secondary{background:var(--bg3);color:var(--tx);border:1px solid var(--brd);}
+.btn.secondary:hover{background:var(--brd);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Market state */
+.market-row{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.market-card{flex:1;min-width:120px;background:var(--card);border:1px solid var(--brd);border-radius:var(--radius);padding:12px;text-align:center;}
+.market-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--tx3);}
+.market-val{font-size:1.4rem;font-weight:700;font-family:var(--mono);margin:4px 0;}
+.market-val.green{color:var(--green);}
+.market-val.yellow{color:var(--yellow);}
+.market-val.red{color:var(--red);}
+.market-val.acc{color:var(--acc);}
+.market-meta{font-size:.68rem;color:var(--tx3);}
+
+/* Model position banner */
+.model-banner{border-radius:var(--radius2);padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.model-banner.active{background:linear-gradient(135deg,#064e3b,#065f46);border:1px solid #10b981;}
+.model-banner.empty{background:var(--card);border:1px solid var(--brd);}
+.model-banner.sell{background:linear-gradient(135deg,#78350f,#92400e);border:1px solid var(--yellow);}
+.model-icon{font-size:1.8rem;}
+.model-info{flex:1;}
+.model-info h3{font-size:.95rem;font-weight:700;margin-bottom:2px;}
+.model-info p{font-size:.78rem;color:var(--tx2);}
+.model-pl{font-size:1.2rem;font-weight:700;font-family:var(--mono);}
+.model-pl.pos{color:var(--green);}
+.model-pl.neg{color:var(--red);}
+
+/* Signal cards */
+.sig-grid{display:grid;gap:8px;}
+.sig{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--radius);padding:10px 12px;display:flex;align-items:center;gap:12px;}
+.sig.top1{border-left:3px solid var(--green);background:linear-gradient(135deg,rgba(52,211,153,.06),transparent);}
+.sig .sym-col{min-width:60px;}
+.sig .sym-name{font-size:.75rem;font-weight:700;color:var(--acc);font-family:var(--mono);}
+.sig .sym-nom{font-size:.62rem;color:var(--tx2);line-height:1.2;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sig .sym-sector{font-size:.58rem;color:var(--tx3);}
+.sig .details{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.68rem;color:var(--tx2);font-family:var(--mono);}
+.tag{padding:2px 6px;border-radius:4px;font-size:.62rem;font-weight:600;}
+.tag-ok{background:rgba(52,211,153,.12);color:var(--green);}
+.tag-warn{background:rgba(251,191,36,.12);color:var(--yellow);}
+.tag-dist{background:rgba(108,140,255,.12);color:var(--acc);}
+.btn-buy{padding:4px 10px;border-radius:5px;font-size:.65rem;font-weight:700;cursor:pointer;border:none;font-family:var(--mono);background:rgba(52,211,153,.18);color:var(--green);border:1px solid rgba(52,211,153,.5);white-space:nowrap;}
+.btn-buy:hover{background:rgba(52,211,153,.35);}
+.btn-sell{padding:4px 10px;border-radius:5px;font-size:.65rem;font-weight:700;cursor:pointer;border:none;font-family:var(--mono);background:rgba(248,113,113,.18);color:var(--red);border:1px solid rgba(248,113,113,.5);white-space:nowrap;}
+.btn-sell:hover{background:rgba(248,113,113,.35);}
+.btn-bought{padding:4px 10px;border-radius:5px;font-size:.65rem;font-weight:600;font-family:var(--mono);background:rgba(52,211,153,.08);color:var(--green);border:1px solid rgba(52,211,153,.2);opacity:.6;cursor:default;}
+.btn-rota{padding:4px 10px;border-radius:5px;font-size:.65rem;font-weight:700;cursor:pointer;border:none;font-family:var(--mono);background:rgba(251,191,36,.18);color:var(--yellow);border:1px solid rgba(251,191,36,.5);white-space:nowrap;}
+.btn-rota:hover{background:rgba(251,191,36,.35);}
+
+/* Portfolio */
+.port-item{display:flex;align-items:center;gap:12px;padding:8px 10px;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--radius);margin-bottom:6px;border-left:3px solid var(--acc);}
+.port-details{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.68rem;color:var(--tx2);font-family:var(--mono);}
+
+/* History table */
+.hist-wrap{overflow-x:auto;}
+.hist-tbl{width:100%;border-collapse:collapse;font-size:.75rem;}
+.hist-tbl th{text-align:left;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--tx3);padding:6px 6px;border-bottom:1px solid var(--brd2);}
+.hist-tbl td{padding:6px;border-bottom:1px solid var(--brd);color:var(--tx2);font-family:var(--mono);font-size:.72rem;}
+.hist-tbl .sym{color:var(--acc);font-weight:700;}
+.hist-tbl .pos{color:var(--green);}
+.hist-tbl .neg{color:var(--red);}
+
+/* Tabs */
+.tabs{display:flex;gap:2px;margin-bottom:12px;overflow-x:auto;}
+.tab{background:none;border:none;color:var(--tx3);font-family:var(--font);font-size:.78rem;font-weight:600;padding:7px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.15s;}
+.tab:hover{color:var(--tx2);}
+.tab.active{color:var(--acc);border-bottom-color:var(--acc);}
+.pane{display:none;}
+.pane.active{display:block;}
+
+/* Empty */
+.empty{text-align:center;padding:20px;color:var(--tx3);font-size:.82rem;}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;}
+.modal{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--radius2);padding:20px;width:100%;max-width:400px;}
+.modal h3{margin-bottom:12px;font-size:1rem;}
+.modal label{display:block;font-size:.78rem;font-weight:600;margin:10px 0 4px;color:var(--tx2);}
+.modal input{width:100%;padding:8px 10px;border:1px solid var(--brd);border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);font-size:.85rem;}
+.modal-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:.82rem;}
+.modal-actions{display:flex;gap:8px;margin-top:16px;}
+.modal-actions .btn{flex:1;padding:9px;font-size:.82rem;}
+.btn-cancel{background:var(--bg3);color:var(--tx);border:1px solid var(--brd);border-radius:8px;cursor:pointer;font-family:var(--font);font-weight:600;}
+.btn-confirm{background:var(--acc);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:var(--font);font-weight:600;}
+
+/* Config bar */
+.config-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;background:var(--bg2);border-radius:8px;margin-bottom:12px;}
+.config-bar label{font-size:.72rem;color:var(--tx2);}
+.config-bar input{width:90px;padding:4px 8px;border:1px solid var(--brd);border-radius:4px;font-size:.78rem;background:var(--bg);color:var(--tx);font-family:var(--mono);}
+.config-info{font-size:.72rem;color:var(--acc);font-family:var(--mono);}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg2);color:var(--tx);border:1px solid var(--brd);border-radius:10px;padding:10px 20px;font-size:.82rem;font-weight:500;opacity:0;transition:.3s;z-index:300;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.err{border-color:var(--red);background:#2d1215;}
+
+/* Footer */
+.footer{font-size:.7rem;color:var(--tx3);text-align:center;padding:20px 0;border-top:1px solid var(--brd);margin-top:20px;}
+
+/* Metric row */
+.metric{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--brd);font-size:.85rem;}
+.metric:last-child{border:none;}
+.metric .label{color:var(--tx2);}
+.metric .val{font-family:var(--mono);font-weight:600;}
+
+/* Hold progress */
+.hold-bar{height:6px;background:var(--bg3);border-radius:3px;margin-top:6px;overflow:hidden;}
+.hold-fill{height:100%;border-radius:3px;transition:width .3s;}
+
+@media(max-width:500px){
+  .market-row{flex-direction:column;}
+  .market-card{min-width:auto;}
+  .sig{flex-direction:column;align-items:flex-start;gap:6px;}
+  .sig .details{font-size:.65rem;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="app-hdr">
+    <div>
+      <h1>🎯 Suport <span>60d</span></h1>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a href="./">← Borsa</a>
+    </div>
+  </div>
+  <p class="sub">Compra a suport · Hold 5 dies · 1 posició · Backtest ~30% CAGR</p>
+
+  <!-- Params -->
+  <div class="params">
+    <span class="param">Suport 60d</span>
+    <span class="param">Threshold 5%</span>
+    <span class="param">Hold 5 dies</span>
+    <span class="param">1 posició</span>
+    <span class="param">71 accions</span>
+    <span class="param">IBKR comissions</span>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn primary" id="runBtn" onclick="runScreener()">▶ Executar screener</button>
+    <span id="updInfo" style="font-size:.72rem;color:var(--tx3);align-self:center;font-family:var(--mono);"></span>
+  </div>
+
+  <!-- Market state -->
+  <div class="market-row">
+    <div class="market-card">
+      <div class="market-label">Accions &gt; SMA50</div>
+      <div class="market-val acc" id="mktPct">—</div>
+      <div class="market-meta" id="mktDetail">—</div>
+    </div>
+    <div class="market-card">
+      <div class="market-label">Senyals actius</div>
+      <div class="market-val green" id="mktSignals">—</div>
+      <div class="market-meta">dins 5% del suport</div>
+    </div>
+    <div class="market-card">
+      <div class="market-label">Senyals propers</div>
+      <div class="market-val yellow" id="mktNear">—</div>
+      <div class="market-meta">entre 5-8%</div>
+    </div>
+  </div>
+
+  <!-- Model position -->
+  <div id="modelBanner" class="model-banner empty">
+    <div class="model-icon">📋</div>
+    <div class="model-info">
+      <h3>Model: Sense posició</h3>
+      <p>Esperant senyal de compra</p>
+    </div>
+  </div>
+
+  <!-- Config bar -->
+  <div class="config-bar">
+    <label>Capital ($):</label>
+    <input type="number" id="cfgCapital" placeholder="10000" onchange="updateConfig()">
+    <span class="config-info" id="cfgInfo"></span>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="goTab('signals')">🎯 Senyals</button>
+    <button class="tab" onclick="goTab('portfolio')">💼 Portfoli <span id="portCountTab" style="font-size:.65rem;"></span></button>
+    <button class="tab" onclick="goTab('history')">📊 Historial</button>
+    <button class="tab" onclick="goTab('model')">🤖 Model</button>
+  </div>
+
+  <!-- Signals pane -->
+  <div class="pane active" id="paneSignals">
+    <div class="card">
+      <div class="section-title"><span class="icon">🟢</span> Senyals actius (≤5% del suport) <span class="badge-count" id="sigCount">0</span></div>
+      <div class="sig-grid" id="sigGrid">
+        <div class="empty">Carregant dades…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="icon">🟡</span> Senyals propers (5-8%) <span class="badge-count" id="nearCount">0</span></div>
+      <div class="sig-grid" id="nearGrid">
+        <div class="empty">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio pane -->
+  <div class="pane" id="panePortfolio">
+    <div class="card">
+      <div class="section-title"><span class="icon">💼</span> Les meves posicions <span class="badge-count" id="portCount">0</span></div>
+      <div id="portGrid">
+        <div class="empty">Cap posició — clica COMPRAR a Senyals</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="icon">📝</span> Historial de trades <span class="badge-count" id="tradeCount">0</span></div>
+      <div id="tradeGrid">
+        <div class="empty">Cap trade registrat</div>
+      </div>
+      <div style="margin-top:8px;text-align:right;">
+        <button class="btn secondary" onclick="clearMyHistory()" style="font-size:.7rem;padding:4px 10px;">Esborrar historial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History pane (model) -->
+  <div class="pane" id="paneHistory">
+    <div class="card">
+      <div class="section-title"><span class="icon">📊</span> Mètriques del model (últims 20 trades)</div>
+      <div id="modelMetrics">
+        <div class="empty">—</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="icon">📋</span> Últims trades del model</div>
+      <div class="hist-wrap">
+        <table class="hist-tbl">
+          <thead><tr><th>Sym</th><th>Entrada</th><th>Sortida</th><th>Compra</th><th>Venda</th><th>P/L</th><th>Dies</th></tr></thead>
+          <tbody id="modelHistBody"><tr><td colspan="7" class="empty">—</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Model pane -->
+  <div class="pane" id="paneModel">
+    <div class="card">
+      <div class="section-title"><span class="icon">ℹ️</span> Estratègia Suport 60d</div>
+      <div class="metric"><span class="label">Senyal</span><span class="val">Preu dins del 5% del mínim de 60 dies</span></div>
+      <div class="metric"><span class="label">Ordenació</span><span class="val">Per distància al suport (ascendent)</span></div>
+      <div class="metric"><span class="label">Hold</span><span class="val">5 dies laborables</span></div>
+      <div class="metric"><span class="label">Posicions</span><span class="val">1 (concentrada)</span></div>
+      <div class="metric"><span class="label">Univers</span><span class="val">71 accions de qualitat (11 sectors)</span></div>
+      <div class="metric"><span class="label">Comissions</span><span class="val">IBKR (0.035%)</span></div>
+      <div style="margin-top:12px;padding:12px;background:var(--bg3);border-radius:8px;">
+        <div style="font-size:.78rem;font-weight:700;margin-bottom:6px;">Backtest 1996-2024:</div>
+        <div class="metric"><span class="label">CAGR</span><span class="val green">~30%</span></div>
+        <div class="metric"><span class="label">Max Drawdown</span><span class="val red">-52%</span></div>
+        <div class="metric"><span class="label">Calmar</span><span class="val acc">0.57</span></div>
+        <div class="metric"><span class="label">Edge</span><span class="val">Senyal + Univers curat</span></div>
+      </div>
+      <div style="margin-top:12px;font-size:.72rem;color:var(--tx3);line-height:1.6;">
+        <strong>Dos edges:</strong> L'estratègia funciona pel senyal (suport 60d/5%, hold 5d) I per l'univers curat (71 accions de qualitat). El filtratge de fases PERJUDICA (x73 vs x169) — menys senyals = menys oportunitats.<br>
+        <strong>NUM_POS=1:</strong> La concentració és l'edge. Diversificar redueix rendiment.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Suport 60d · Estratègia validada per backtest · Dades actualitzades automàticament
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════════════════════
+var GH_TOKEN_KEY = 'gh_pat_borsa';
+var GH_REPO = 'diordes/diordes.github.io';
+var GH_WORKFLOW = 'suport60.yml';
+var DATA = null;
+
+// ══════════════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════════════
+function toast(msg, type) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type === 'err' ? ' err' : '');
+  setTimeout(function() { t.className = 'toast'; }, 3000);
+}
+
+// ══════════════════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════════════════
+function goTab(name) {
+  var tabs = document.querySelectorAll('.tab');
+  var panes = document.querySelectorAll('.pane');
+  var map = { signals: 0, portfolio: 1, history: 2, model: 3 };
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  panes.forEach(function(p) { p.classList.remove('active'); });
+  tabs[map[name]].classList.add('active');
+  document.getElementById({
+    signals: 'paneSignals',
+    portfolio: 'panePortfolio',
+    history: 'paneHistory',
+    model: 'paneModel'
+  }[name]).classList.add('active');
+}
+
+// ══════════════════════════════════════════════════════════════
+// CONFIG (capital)
+// ══════════════════════════════════════════════════════════════
+function loadConfig() {
+  try {
+    var c = JSON.parse(localStorage.getItem('s60_config') || '{}');
+    if (c.capital) document.getElementById('cfgCapital').value = c.capital;
+    updateConfig();
+  } catch (e) {}
+}
+function updateConfig() {
+  var cap = parseFloat(document.getElementById('cfgCapital').value) || 0;
+  localStorage.setItem('s60_config', JSON.stringify({ capital: cap }));
+  var info = document.getElementById('cfgInfo');
+  if (cap > 0) {
+    info.textContent = '100% en 1 posició = $' + cap.toFixed(0);
+  } else {
+    info.textContent = '';
+  }
+  if (DATA) renderSignals(DATA.signals || []);
+}
+
+// ══════════════════════════════════════════════════════════════
+// PORTFOLIO (localStorage)
+// ══════════════════════════════════════════════════════════════
+function getPortfolio() { try { return JSON.parse(localStorage.getItem('s60_portfolio') || '[]'); } catch (e) { return []; } }
+function savePortfolio(p) { try { localStorage.setItem('s60_portfolio', JSON.stringify(p)); } catch (e) {} }
+function isInPortfolio(sym) { return getPortfolio().some(function(p) { return p.sym === sym; }); }
+function getMyHistory() { try { return JSON.parse(localStorage.getItem('s60_my_history') || '[]'); } catch (e) { return []; } }
+function saveMyHistory(h) { try { localStorage.setItem('s60_my_history', JSON.stringify(h)); } catch (e) {} }
+
+// ══════════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════════
+function esc(s) { return (s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+function fmtPL(v) {
+  if (v == null) return '—';
+  var cls = v >= 0 ? 'pos' : 'neg';
+  var sign = v >= 0 ? '+' : '';
+  return '<span class="' + cls + '">' + sign + v.toFixed(2) + '%</span>';
+}
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+
+// ══════════════════════════════════════════════════════════════
+// LOAD DATA
+// ══════════════════════════════════════════════════════════════
+async function loadData() {
+  try {
+    var r = await fetch('data/suport60_latest.json?t=' + Date.now());
+    if (!r.ok) return;
+    var d = await r.json();
+    DATA = d;
+    renderAll(d);
+  } catch (e) {
+    console.warn('Suport 60d data not loaded:', e);
+  }
+}
+
+function renderAll(d) {
+  // Update time
+  var upd = document.getElementById('updInfo');
+  if (d.generatedAt) {
+    upd.textContent = 'Actualitzat: ' + d.generatedAt.replace('T', ' ').substring(0, 16);
+  }
+
+  // Market
+  var mkt = d.market || {};
+  document.getElementById('mktPct').textContent = (mkt.pct_above_sma50 || 0) + '%';
+  document.getElementById('mktDetail').textContent = (mkt.above_sma50 || 0) + ' de ' + (mkt.total_stocks || 0);
+  document.getElementById('mktSignals').textContent = d.signals_total || 0;
+  document.getElementById('mktNear').textContent = d.near_total || 0;
+
+  // Color market pct
+  var pct = mkt.pct_above_sma50 || 0;
+  var pctEl = document.getElementById('mktPct');
+  pctEl.className = 'market-val ' + (pct >= 60 ? 'green' : pct >= 40 ? 'yellow' : 'red');
+
+  // Model position
+  renderModelBanner(d.model_position);
+
+  // Signals
+  renderSignals(d.signals || []);
+  renderNearSignals(d.near_signals || []);
+
+  // Model history
+  renderModelMetrics(d.model_metrics || {});
+  renderModelHistory(d.model_history || []);
+
+  // Portfolio
+  renderPortfolio();
+  renderMyHistory();
+}
+
+// ══════════════════════════════════════════════════════════════
+// MODEL BANNER
+// ══════════════════════════════════════════════════════════════
+function renderModelBanner(pos) {
+  var div = document.getElementById('modelBanner');
+  if (!pos) {
+    div.className = 'model-banner empty';
+    div.innerHTML = '<div class="model-icon">📋</div><div class="model-info"><h3>Model: Sense posició</h3><p>Esperant senyal de compra</p></div>';
+    return;
+  }
+
+  var pl = pos.pl_pct || 0;
+  var plCls = pl >= 0 ? 'pos' : 'neg';
+  var ready = pos.ready_to_sell;
+  var pctHeld = Math.min(100, (pos.bdays_held / pos.hold_days) * 100);
+
+  div.className = 'model-banner ' + (ready ? 'sell' : 'active');
+  div.innerHTML =
+    '<div class="model-icon">' + (ready ? '⏰' : '📈') + '</div>' +
+    '<div class="model-info">' +
+      '<h3>Model: ' + pos.sym + ' — ' + (pos.nom || '') + '</h3>' +
+      '<p>Compra @ $' + pos.entry_price + ' el ' + pos.entry_date +
+      ' · ' + pos.bdays_held + '/' + pos.hold_days + ' dies' +
+      (ready ? ' · <strong style="color:var(--yellow)">VENDRE AVUI ($' + (pos.current_price || '—') + ')</strong>' : '') +
+      (pos.sell_date && !ready ? ' · Venda prevista: ' + pos.sell_date : '') + '</p>' +
+      '<div class="hold-bar"><div class="hold-fill" style="width:' + pctHeld + '%;background:' + (ready ? 'var(--yellow)' : 'var(--green)') + '"></div></div>' +
+    '</div>' +
+    '<div class="model-pl ' + plCls + '">' + (pl >= 0 ? '+' : '') + pl.toFixed(2) + '%</div>';
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER SIGNALS
+// ══════════════════════════════════════════════════════════════
+function renderSignals(signals) {
+  document.getElementById('sigCount').textContent = signals.length;
+  var div = document.getElementById('sigGrid');
+
+  if (!signals.length) {
+    div.innerHTML = '<div class="empty">Cap senyal actiu — cap acció dins del 5% del suport</div>';
+    return;
+  }
+
+  var cfg;
+  try { cfg = JSON.parse(localStorage.getItem('s60_config') || '{}'); } catch (e) { cfg = {}; }
+  var capital = cfg.capital || 0;
+
+  div.innerHTML = signals.map(function(s, i) {
+    var isTop = i === 0;
+    var sizing = '';
+    if (capital > 0) {
+      var sh = Math.floor(capital / s.price);
+      sizing = '<span class="tag tag-ok">' + sh + ' acc × $' + s.price + ' = $' + (sh * s.price).toFixed(0) + '</span>';
+    }
+
+    var buyBtn = makeBuyBtn(s);
+
+    return '<div class="sig' + (isTop ? ' top1' : '') + '">' +
+      '<div class="sym-col">' +
+        '<div class="sym-name">' + (isTop ? '🥇 ' : (i + 1) + '. ') + s.sym + '</div>' +
+        '<div class="sym-nom">' + (s.nom || '') + '</div>' +
+        '<div class="sym-sector">' + (s.sector || '') + '</div>' +
+      '</div>' +
+      '<div class="details">' +
+        '<span>$' + s.price + '</span>' +
+        '<span class="tag tag-dist">↕ ' + s.distance_pct + '% del suport</span>' +
+        '<span>Suport: $' + s.support + '</span>' +
+        (s.above_sma50 === true ? '<span class="tag tag-ok">SMA50 ✓</span>' : s.above_sma50 === false ? '<span class="tag tag-warn">SMA50 ✗</span>' : '') +
+        sizing +
+      '</div>' +
+      '<div>' + buyBtn + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderNearSignals(signals) {
+  document.getElementById('nearCount').textContent = signals.length;
+  var div = document.getElementById('nearGrid');
+
+  if (!signals.length) {
+    div.innerHTML = '<div class="empty">Cap senyal proper</div>';
+    return;
+  }
+
+  div.innerHTML = signals.map(function(s, i) {
+    return '<div class="sig">' +
+      '<div class="sym-col">' +
+        '<div class="sym-name">' + s.sym + '</div>' +
+        '<div class="sym-nom">' + (s.nom || '') + '</div>' +
+      '</div>' +
+      '<div class="details">' +
+        '<span>$' + s.price + '</span>' +
+        '<span class="tag tag-warn">↕ ' + s.distance_pct + '%</span>' +
+        '<span>Suport: $' + s.support + '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+// BUY / SELL
+// ══════════════════════════════════════════════════════════════
+function makeBuyBtn(s) {
+  if (isInPortfolio(s.sym)) return '<span class="btn-bought">✓ Comprada</span>';
+  var pf = getPortfolio();
+  if (pf.length >= 1) {
+    // Ja hi ha posició — oferir ROTA
+    return '<button class="btn-rota" onclick="showRotaModal(\'' + esc(s.sym) + '\',' + s.price + ',\'' + esc(s.nom) + '\',\'' + esc(s.sector) + '\')">⇄ ROTA</button>';
+  }
+  return '<button class="btn-buy" onclick="showBuyModal(\'' + esc(s.sym) + '\',' + s.price + ',' + s.support + ',\'' + esc(s.nom) + '\',\'' + esc(s.sector) + '\')">COMPRAR</button>';
+}
+
+function showBuyModal(sym, price, support, nom, sector) {
+  var cfg;
+  try { cfg = JSON.parse(localStorage.getItem('s60_config') || '{}'); } catch (e) { cfg = {}; }
+  var capital = cfg.capital || 0;
+  var sh = capital > 0 ? Math.floor(capital / price) : 0;
+  var inv = +(sh * price).toFixed(2);
+
+  var o = document.createElement('div');
+  o.className = 'modal-overlay';
+  o.id = 'buyOverlay';
+  o.innerHTML = '<div class="modal"><h3>COMPRAR ' + sym + '</h3>' +
+    '<div style="font-size:.75rem;color:var(--tx2);margin-bottom:12px">' + (nom || sym) + ' — ' + (sector || '') + '</div>' +
+    '<label>Accions</label><input id="mShares" type="number" value="' + sh + '">' +
+    '<label>Preu compra ($)</label><input id="mPrice" type="number" step="0.01" value="' + price.toFixed(2) + '">' +
+    '<label>Comissió ($)</label><input id="mComm" type="number" step="0.01" value="0">' +
+    '<div class="modal-row" style="margin-top:8px;"><span>Total invertit</span><span id="mTotal" style="font-weight:600">$' + inv.toFixed(2) + '</span></div>' +
+    '<div class="modal-actions">' +
+      '<button class="btn-cancel btn" onclick="closeBuyModal()">Cancel·lar</button>' +
+      '<button class="btn-confirm btn" onclick="confirmBuy(\'' + esc(sym) + '\',\'' + esc(nom) + '\',\'' + esc(sector) + '\',' + support + ')">Confirmar</button>' +
+    '</div></div>';
+  document.body.appendChild(o);
+
+  // Update total on change
+  var updTotal = function() {
+    var s2 = parseFloat(document.getElementById('mShares').value) || 0;
+    var p2 = parseFloat(document.getElementById('mPrice').value) || 0;
+    var c2 = parseFloat(document.getElementById('mComm').value) || 0;
+    document.getElementById('mTotal').textContent = '$' + (s2 * p2 + c2).toFixed(2);
+  };
+  document.getElementById('mShares').addEventListener('input', updTotal);
+  document.getElementById('mPrice').addEventListener('input', updTotal);
+  document.getElementById('mComm').addEventListener('input', updTotal);
+}
+
+function closeBuyModal() { var o = document.getElementById('buyOverlay'); if (o) o.remove(); }
+
+function confirmBuy(sym, nom, sector, support) {
+  var sh = parseFloat(document.getElementById('mShares').value) || 0;
+  var bp = parseFloat(document.getElementById('mPrice').value) || 0;
+  var comm = parseFloat(document.getElementById('mComm').value) || 0;
+  if (sh <= 0 || bp <= 0) return;
+
+  var pf = getPortfolio();
+  if (pf.some(function(p) { return p.sym === sym; })) { closeBuyModal(); return; }
+
+  var inv = +(sh * bp).toFixed(2);
+  // Calcular data de venda (5 business days)
+  var sellDate = addBdays(new Date(), 5);
+
+  pf.push({
+    sym: sym, nom: nom || sym, sector: sector || '',
+    entry_price: bp, support: support, shares: sh,
+    invested: inv, comm: comm,
+    date: todayStr(),
+    sell_date: sellDate
+  });
+  savePortfolio(pf);
+
+  // Historial
+  var h = getMyHistory();
+  h.push({ type: 'BUY', sym: sym, nom: nom, shares: sh, price: bp, comm: comm, total: +(inv + comm).toFixed(2), date: todayStr() });
+  saveMyHistory(h);
+
+  closeBuyModal();
+  renderPortfolio();
+  renderMyHistory();
+  if (DATA) renderSignals(DATA.signals || []);
+  toast('✅ ' + sym + ' comprada — ' + sh + ' acc @ $' + bp);
+}
+
+function showSellModal(sym) {
+  var pf = getPortfolio();
+  var pos = null;
+  for (var i = 0; i < pf.length; i++) { if (pf[i].sym === sym) { pos = pf[i]; break; } }
+  if (!pos) return;
+
+  var o = document.createElement('div');
+  o.className = 'modal-overlay';
+  o.id = 'sellOverlay';
+  o.innerHTML = '<div class="modal"><h3>VENDRE ' + sym + '</h3>' +
+    '<div style="font-size:.75rem;color:var(--tx2);margin-bottom:12px">' + (pos.nom || sym) + '</div>' +
+    '<div class="modal-row"><span>Accions</span><span>' + pos.shares + '</span></div>' +
+    '<div class="modal-row"><span>Preu compra</span><span>$' + pos.entry_price + '</span></div>' +
+    '<label>Preu venda ($)</label><input id="mSellPrice" type="number" step="0.01" value="0">' +
+    '<label>Comissió ($)</label><input id="mSellComm" type="number" step="0.01" value="0">' +
+    '<div class="modal-actions">' +
+      '<button class="btn-cancel btn" onclick="closeSellModal()">Cancel·lar</button>' +
+      '<button class="btn-confirm btn" onclick="confirmSell(\'' + esc(sym) + '\')">Confirmar Venda</button>' +
+    '</div></div>';
+  document.body.appendChild(o);
+}
+
+function closeSellModal() { var o = document.getElementById('sellOverlay'); if (o) o.remove(); }
+
+function confirmSell(sym) {
+  var sp = parseFloat(document.getElementById('mSellPrice').value) || 0;
+  var sc = parseFloat(document.getElementById('mSellComm').value) || 0;
+  var pf = getPortfolio();
+  var pos = null; var idx = -1;
+  for (var i = 0; i < pf.length; i++) { if (pf[i].sym === sym) { pos = pf[i]; idx = i; break; } }
+  if (!pos) { closeSellModal(); return; }
+
+  var profit = +((sp - pos.entry_price) * pos.shares - (pos.comm || 0) - sc).toFixed(2);
+  var plPct = +((sp / pos.entry_price - 1) * 100).toFixed(2);
+
+  var h = getMyHistory();
+  h.push({
+    type: 'SELL', sym: sym, nom: pos.nom, shares: pos.shares,
+    buy_price: pos.entry_price, sell_price: sp,
+    comm_buy: pos.comm || 0, comm_sell: sc,
+    profit: profit, pl_pct: plPct,
+    date_buy: pos.date, date_sell: todayStr(),
+    days_held: daysBetween(pos.date, todayStr())
+  });
+  saveMyHistory(h);
+
+  pf.splice(idx, 1);
+  savePortfolio(pf);
+
+  closeSellModal();
+  renderPortfolio();
+  renderMyHistory();
+  if (DATA) renderSignals(DATA.signals || []);
+  toast((plPct >= 0 ? '📈 ' : '📉 ') + sym + ' venuda — ' + (plPct >= 0 ? '+' : '') + plPct + '%');
+}
+
+// ROTA — vendre actual + comprar nova
+function showRotaModal(newSym, newPrice, newNom, newSector) {
+  var pf = getPortfolio();
+  if (!pf.length) return;
+  var current = pf[0];
+
+  var o = document.createElement('div');
+  o.className = 'modal-overlay';
+  o.id = 'rotaOverlay';
+  o.innerHTML = '<div class="modal"><h3>⇄ ROTAR POSICIÓ</h3>' +
+    '<div style="font-size:.78rem;color:var(--tx2);margin-bottom:12px">Vendre ' + current.sym + ' → Comprar ' + newSym + '</div>' +
+    '<div style="background:var(--bg3);padding:10px;border-radius:8px;margin-bottom:10px;">' +
+      '<div class="modal-row"><span style="color:var(--red)">VENDRE</span><span style="font-weight:700">' + current.sym + ' (' + current.shares + ' acc)</span></div>' +
+      '<label>Preu venda ($)</label><input id="mRotaSellPrice" type="number" step="0.01" value="0">' +
+    '</div>' +
+    '<div style="background:var(--bg3);padding:10px;border-radius:8px;">' +
+      '<div class="modal-row"><span style="color:var(--green)">COMPRAR</span><span style="font-weight:700">' + newSym + '</span></div>' +
+      '<div class="modal-row"><span>Preu</span><span>$' + newPrice.toFixed(2) + '</span></div>' +
+    '</div>' +
+    '<label>Comissió total ($)</label><input id="mRotaComm" type="number" step="0.01" value="0">' +
+    '<div class="modal-actions">' +
+      '<button class="btn-cancel btn" onclick="closeRotaModal()">Cancel·lar</button>' +
+      '<button class="btn-confirm btn" onclick="confirmRota(\'' + esc(current.sym) + '\',\'' + esc(newSym) + '\',' + newPrice + ',\'' + esc(newNom) + '\',\'' + esc(newSector) + '\')">Confirmar Rotació</button>' +
+    '</div></div>';
+  document.body.appendChild(o);
+}
+
+function closeRotaModal() { var o = document.getElementById('rotaOverlay'); if (o) o.remove(); }
+
+function confirmRota(oldSym, newSym, newPrice, newNom, newSector) {
+  var sellPrice = parseFloat(document.getElementById('mRotaSellPrice').value) || 0;
+  var comm = parseFloat(document.getElementById('mRotaComm').value) || 0;
+
+  var pf = getPortfolio();
+  var old = null;
+  for (var i = 0; i < pf.length; i++) { if (pf[i].sym === oldSym) { old = pf[i]; break; } }
+  if (!old) { closeRotaModal(); return; }
+
+  // Registrar venda
+  var plPct = +((sellPrice / old.entry_price - 1) * 100).toFixed(2);
+  var profit = +((sellPrice - old.entry_price) * old.shares - comm / 2).toFixed(2);
+  var h = getMyHistory();
+  h.push({
+    type: 'SELL', sym: oldSym, nom: old.nom, shares: old.shares,
+    buy_price: old.entry_price, sell_price: sellPrice,
+    profit: profit, pl_pct: plPct,
+    date_buy: old.date, date_sell: todayStr(),
+    days_held: daysBetween(old.date, todayStr())
+  });
+
+  // Calcular noves accions amb el capital
+  var proceeds = old.shares * sellPrice - comm / 2;
+  var newShares = Math.floor(proceeds / newPrice);
+  var sellDate = addBdays(new Date(), 5);
+
+  // Registrar compra
+  h.push({
+    type: 'BUY', sym: newSym, nom: newNom, shares: newShares,
+    price: newPrice, comm: comm / 2, total: +(newShares * newPrice).toFixed(2),
+    date: todayStr()
+  });
+  saveMyHistory(h);
+
+  // Actualitzar portfolio
+  pf = [{ sym: newSym, nom: newNom || newSym, sector: newSector || '', entry_price: newPrice, shares: newShares, invested: +(newShares * newPrice).toFixed(2), comm: comm / 2, date: todayStr(), sell_date: sellDate }];
+  savePortfolio(pf);
+
+  closeRotaModal();
+  renderPortfolio();
+  renderMyHistory();
+  if (DATA) renderSignals(DATA.signals || []);
+  toast('⇄ Rotació: ' + oldSym + ' → ' + newSym + ' (' + newShares + ' acc)');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER PORTFOLIO
+// ══════════════════════════════════════════════════════════════
+function renderPortfolio() {
+  var pf = getPortfolio();
+  document.getElementById('portCount').textContent = pf.length;
+  document.getElementById('portCountTab').textContent = pf.length ? '(' + pf.length + ')' : '';
+
+  var div = document.getElementById('portGrid');
+  if (!pf.length) {
+    div.innerHTML = '<div class="empty">Cap posició — clica COMPRAR a Senyals</div>';
+    return;
+  }
+
+  var today = new Date();
+  div.innerHTML = pf.map(function(p) {
+    var days = daysBetween(p.date, todayStr());
+    var bdays = countBdays(p.date, todayStr());
+    var ready = bdays >= 5;
+    var pctHeld = Math.min(100, (bdays / 5) * 100);
+
+    return '<div class="port-item">' +
+      '<div style="min-width:55px">' +
+        '<div class="sym-name" style="font-size:.78rem;font-weight:700;color:var(--acc);font-family:var(--mono)">' + p.sym + '</div>' +
+        '<div style="font-size:.6rem;color:var(--tx3)">' + p.date + '</div>' +
+      '</div>' +
+      '<div class="port-details">' +
+        '<span>' + p.shares + ' acc @ $' + p.entry_price + '</span>' +
+        '<span>= $' + p.invested + '</span>' +
+        '<span>' + bdays + '/5 dies</span>' +
+        (ready ? '<span class="tag" style="background:var(--yellow);color:#000;font-weight:700">⏰ VENDRE!</span>' :
+                 '<span class="tag tag-ok">Hold ' + (5 - bdays) + 'd</span>') +
+      '</div>' +
+      '<div style="display:flex;gap:4px;">' +
+        '<button class="btn-sell" onclick="showSellModal(\'' + esc(p.sym) + '\')">VENDRE</button>' +
+        '<button onclick="removeFromPortfolio(\'' + esc(p.sym) + '\')" style="background:none;border:none;cursor:pointer;font-size:1em;padding:2px 6px" title="Eliminar">❌</button>' +
+      '</div>' +
+    '</div>' +
+    '<div style="padding:0 10px 6px"><div class="hold-bar"><div class="hold-fill" style="width:' + pctHeld + '%;background:' + (ready ? 'var(--yellow)' : 'var(--green)') + '"></div></div></div>';
+  }).join('');
+}
+
+function removeFromPortfolio(sym) {
+  if (!confirm('Eliminar ' + sym + ' del portfoli?')) return;
+  var pf = getPortfolio().filter(function(p) { return p.sym !== sym; });
+  savePortfolio(pf);
+  renderPortfolio();
+  if (DATA) renderSignals(DATA.signals || []);
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER MY HISTORY
+// ══════════════════════════════════════════════════════════════
+function renderMyHistory() {
+  var h = getMyHistory();
+  document.getElementById('tradeCount').textContent = h.length;
+  var div = document.getElementById('tradeGrid');
+
+  if (!h.length) {
+    div.innerHTML = '<div class="empty">Cap trade registrat</div>';
+    return;
+  }
+
+  // Stats
+  var sells = h.filter(function(t) { return t.type === 'SELL'; });
+  var stats = '';
+  if (sells.length > 0) {
+    var wins = sells.filter(function(t) { return (t.pl_pct || 0) >= 0; });
+    var totalProfit = sells.reduce(function(s, t) { return s + (t.profit || 0); }, 0);
+    stats = '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;padding:8px;background:var(--bg3);border-radius:8px;font-size:.72rem;font-family:var(--mono)">' +
+      '<span>Trades: ' + sells.length + '</span>' +
+      '<span>Win rate: ' + (sells.length ? (wins.length / sells.length * 100).toFixed(0) : 0) + '%</span>' +
+      '<span class="' + (totalProfit >= 0 ? 'pos' : 'neg') + '">P/L: $' + totalProfit.toFixed(2) + '</span>' +
+    '</div>';
+  }
+
+  var rows = h.slice().reverse().map(function(t) {
+    if (t.type === 'BUY') {
+      return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--brd);font-size:.72rem;font-family:var(--mono)">' +
+        '<span class="tag tag-ok" style="min-width:40px;text-align:center">BUY</span>' +
+        '<span style="min-width:50px;font-weight:600;color:var(--acc)">' + t.sym + '</span>' +
+        '<span>' + t.shares + ' acc</span>' +
+        '<span>@ $' + t.price + '</span>' +
+        '<span style="color:var(--tx3)">' + t.date + '</span></div>';
+    }
+    if (t.type === 'SELL') {
+      return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--brd);font-size:.72rem;font-family:var(--mono)">' +
+        '<span class="tag" style="background:rgba(248,113,113,.12);color:var(--red);min-width:40px;text-align:center">SELL</span>' +
+        '<span style="min-width:50px;font-weight:600;color:var(--acc)">' + t.sym + '</span>' +
+        '<span>' + t.shares + ' acc</span>' +
+        '<span>@ $' + t.sell_price + '</span>' +
+        '<span class="' + ((t.pl_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + ((t.pl_pct || 0) >= 0 ? '+' : '') + (t.pl_pct || 0).toFixed(2) + '% ($' + (t.profit || 0).toFixed(2) + ')</span>' +
+        '<span style="color:var(--tx3)">' + t.date_sell + '</span></div>';
+    }
+    return '';
+  });
+
+  div.innerHTML = stats + rows.join('');
+}
+
+function clearMyHistory() {
+  if (!confirm('Esborrar tot l\'historial de trades?')) return;
+  saveMyHistory([]);
+  renderMyHistory();
+  toast('Historial esborrat');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER MODEL METRICS & HISTORY
+// ══════════════════════════════════════════════════════════════
+function renderModelMetrics(m) {
+  var div = document.getElementById('modelMetrics');
+  if (!m || !m.total_trades) {
+    div.innerHTML = '<div class="empty">Sense dades del model</div>';
+    return;
+  }
+
+  div.innerHTML =
+    '<div class="metric"><span class="label">Trades</span><span class="val">' + m.total_trades + '</span></div>' +
+    '<div class="metric"><span class="label">Win Rate</span><span class="val ' + (m.win_rate >= 50 ? 'green' : 'red') + '">' + m.win_rate + '%</span></div>' +
+    '<div class="metric"><span class="label">Avg P/L</span><span class="val">' + fmtPL(m.avg_pl) + '</span></div>' +
+    '<div class="metric"><span class="label">Avg Win</span><span class="val green">+' + (m.avg_win || 0).toFixed(2) + '%</span></div>' +
+    '<div class="metric"><span class="label">Avg Loss</span><span class="val red">' + (m.avg_loss || 0).toFixed(2) + '%</span></div>' +
+    '<div class="metric"><span class="label">Millor</span><span class="val green">+' + (m.best || 0).toFixed(2) + '%</span></div>' +
+    '<div class="metric"><span class="label">Pitjor</span><span class="val red">' + (m.worst || 0).toFixed(2) + '%</span></div>';
+}
+
+function renderModelHistory(history) {
+  var tbody = document.getElementById('modelHistBody');
+  if (!history.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">Cap trade del model</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = history.slice().reverse().map(function(t) {
+    var cls = (t.pl_pct || 0) >= 0 ? 'pos' : 'neg';
+    return '<tr>' +
+      '<td class="sym">' + t.sym + '</td>' +
+      '<td>' + t.entry_date + '</td>' +
+      '<td>' + t.exit_date + '</td>' +
+      '<td>$' + t.entry_price + '</td>' +
+      '<td>$' + t.exit_price + '</td>' +
+      '<td class="' + cls + '">' + ((t.pl_pct || 0) >= 0 ? '+' : '') + (t.pl_pct || 0).toFixed(2) + '%</td>' +
+      '<td>' + (t.days_held || 0) + 'd</td></tr>';
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RUN SCREENER (GitHub Actions dispatch)
+// ══════════════════════════════════════════════════════════════
+async function runScreener() {
+  var token = localStorage.getItem(GH_TOKEN_KEY);
+  if (!token) {
+    token = prompt("GitHub Personal Access Token:\n\nCrea'l a: github.com/settings/tokens\nPermisos: repo o actions:write");
+    if (!token) return;
+    localStorage.setItem(GH_TOKEN_KEY, token);
+  }
+
+  var btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Llançant…';
+
+  try {
+    var r = await fetch('https://api.github.com/repos/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW + '/dispatches', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' })
+    });
+
+    if (r.status === 204) {
+      toast('✅ Suport 60d llançat!');
+      btn.innerHTML = '<span class="spinner"></span> Executant…';
+
+      // Poll for completion
+      var polls = 0;
+      var poll = setInterval(async function() {
+        polls++;
+        if (polls > 40) {
+          clearInterval(poll);
+          btn.disabled = false;
+          btn.innerHTML = '▶ Executar screener';
+          toast('⏱️ Temps exhaurit — refresca manualment');
+          return;
+        }
+        try {
+          var cr = await fetch('https://api.github.com/repos/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW + '/runs?per_page=1', {
+            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github.v3+json' }
+          });
+          var cd = await cr.json();
+          if (cd.workflow_runs && cd.workflow_runs[0]) {
+            var run = cd.workflow_runs[0];
+            if (run.status === 'completed') {
+              clearInterval(poll);
+              if (run.conclusion === 'success') {
+                btn.innerHTML = '<span class="spinner"></span> Desplegant…';
+                toast('✅ Workflow completat! Esperant desplegament…');
+                // Wait for deployment
+                (function _w(og, n) {
+                  setTimeout(async function() {
+                    try {
+                      var r2 = await fetch('data/suport60_latest.json?t=' + Date.now());
+                      if (!r2.ok) { if (n < 18) _w(og, n + 1); return; }
+                      var d2 = await r2.json();
+                      if (d2.generatedAt && d2.generatedAt !== og) {
+                        DATA = d2;
+                        renderAll(d2);
+                        toast('✅ Dades actualitzades!');
+                        btn.disabled = false;
+                        btn.innerHTML = '▶ Executar screener';
+                      } else if (n < 18) {
+                        _w(og, n + 1);
+                      } else {
+                        toast('⏱️ Refresca manualment en 1 min');
+                        btn.disabled = false;
+                        btn.innerHTML = '▶ Executar screener';
+                      }
+                    } catch (e) { if (n < 18) _w(og, n + 1); }
+                  }, 10000);
+                })(DATA ? DATA.generatedAt : null, 0);
+              } else {
+                btn.disabled = false;
+                btn.innerHTML = '▶ Executar screener';
+                toast('❌ Error: ' + run.conclusion, 'err');
+              }
+            }
+          }
+        } catch (e) {}
+      }, 15000);
+
+    } else if (r.status === 401 || r.status === 403) {
+      localStorage.removeItem(GH_TOKEN_KEY);
+      toast('❌ Token invàlid — torna-ho a provar', 'err');
+      btn.disabled = false;
+      btn.innerHTML = '▶ Executar screener';
+    } else {
+      toast('❌ Error HTTP ' + r.status, 'err');
+      btn.disabled = false;
+      btn.innerHTML = '▶ Executar screener';
+    }
+  } catch (e) {
+    toast('❌ Error: ' + e.message, 'err');
+    btn.disabled = false;
+    btn.innerHTML = '▶ Executar screener';
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// DATE HELPERS
+// ══════════════════════════════════════════════════════════════
+function addBdays(date, n) {
+  var d = new Date(date);
+  var added = 0;
+  while (added < n) {
+    d.setDate(d.getDate() + 1);
+    var dow = d.getDay();
+    if (dow !== 0 && dow !== 6) added++;
+  }
+  return d.toISOString().split('T')[0];
+}
+
+function countBdays(startStr, endStr) {
+  var s = new Date(startStr);
+  var e = new Date(endStr);
+  var count = 0;
+  var d = new Date(s);
+  while (d < e) {
+    d.setDate(d.getDate() + 1);
+    var dow = d.getDay();
+    if (dow !== 0 && dow !== 6) count++;
+  }
+  return count;
+}
+
+function daysBetween(d1, d2) {
+  return Math.floor((new Date(d2) - new Date(d1)) / (1000 * 60 * 60 * 24));
+}
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+loadConfig();
+loadData();
+renderPortfolio();
+renderMyHistory();
+</script>
+</body>
+</html>
