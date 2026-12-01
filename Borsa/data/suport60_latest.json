@@ -1,0 +1,511 @@
+{
+  "generatedAt": "2026-12-01T10:20:45",
+  "date": "2026-12-01",
+  "params": {
+    "support_window": 60,
+    "support_threshold": 0.05,
+    "hold_days": 5,
+    "num_pos": 1,
+    "commission": 0.00035,
+    "sma_period": 50,
+    "min_price": 5.0,
+    "near_threshold": 0.08,
+    "universe_size": 137
+  },
+  "market": {
+    "total_stocks": 135,
+    "above_sma50": 86,
+    "pct_above_sma50": 63.7
+  },
+  "model_position": {
+    "sym": "VLO",
+    "nom": "Valero",
+    "sector": "Energy",
+    "entry_price": 324.67,
+    "entry_date": "2026-11-24",
+    "current_price": 339.65,
+    "pl_pct": 4.61,
+    "support": 328.2,
+    "bdays_held": 4,
+    "hold_days": 5,
+    "ready_to_sell": false,
+    "sell_date": "2026-12-01"
+  },
+  "signals": [
+    {
+      "sym": "MSFT",
+      "nom": "Microsoft",
+      "sector": "Technology",
+      "price": 487.2,
+      "support": 484.52,
+      "distance_pct": 0.55,
+      "sma50": 518.45,
+      "above_sma50": false
+    },
+    {
+      "sym": "DLR",
+      "nom": "Digital Realty",
+      "sector": "Real Estate",
+      "price": 164.08,
+      "support": 162.46,
+      "distance_pct": 1.0,
+      "sma50": 176.78,
+      "above_sma50": false
+    },
+    {
+      "sym": "PM",
+      "nom": "Philip Morris",
+      "sector": "Consumer Staples",
+      "price": 182.96,
+      "support": 180.98,
+      "distance_pct": 1.1,
+      "sma50": 195.64,
+      "above_sma50": false
+    },
+    {
+      "sym": "INTU",
+      "nom": "Intuit",
+      "sector": "Technology",
+      "price": 270.54,
+      "support": 266.79,
+      "distance_pct": 1.41,
+      "sma50": 311.87,
+      "above_sma50": false
+    },
+    {
+      "sym": "ROST",
+      "nom": "Ross Stores",
+      "sector": "Consumer Disc.",
+      "price": 216.51,
+      "support": 213.46,
+      "distance_pct": 1.43,
+      "sma50": 230.3,
+      "above_sma50": false
+    },
+    {
+      "sym": "CEG",
+      "nom": "Constellation Energy",
+      "sector": "Utilities",
+      "price": 239.7,
+      "support": 235.28,
+      "distance_pct": 1.88,
+      "sma50": 264.05,
+      "above_sma50": false
+    },
+    {
+      "sym": "XOM",
+      "nom": "Exxon Mobil",
+      "sector": "Energy",
+      "price": 161.5,
+      "support": 156.9,
+      "distance_pct": 2.93,
+      "sma50": 167.89,
+      "above_sma50": false
+    },
+    {
+      "sym": "BAC",
+      "nom": "Bank of America",
+      "sector": "Financials",
+      "price": 48.64,
+      "support": 47.04,
+      "distance_pct": 3.4,
+      "sma50": 51.69,
+      "above_sma50": false
+    },
+    {
+      "sym": "PLD",
+      "nom": "Prologis",
+      "sector": "Real Estate",
+      "price": 126.68,
+      "support": 122.5,
+      "distance_pct": 3.41,
+      "sma50": 128.67,
+      "above_sma50": false
+    },
+    {
+      "sym": "BKNG",
+      "nom": "Booking",
+      "sector": "Consumer Disc.",
+      "price": 149.9,
+      "support": 144.91,
+      "distance_pct": 3.44,
+      "sma50": 157.61,
+      "above_sma50": false
+    },
+    {
+      "sym": "NOW",
+      "nom": "ServiceNow",
+      "sector": "Technology",
+      "price": 90.68,
+      "support": 87.61,
+      "distance_pct": 3.5,
+      "sma50": 123.1,
+      "above_sma50": false
+    },
+    {
+      "sym": "WFC",
+      "nom": "Wells Fargo",
+      "sector": "Financials",
+      "price": 81.39,
+      "support": 78.62,
+      "distance_pct": 3.52,
+      "sma50": 82.43,
+      "above_sma50": false
+    },
+    {
+      "sym": "SRE",
+      "nom": "Sempra",
+      "sector": "Utilities",
+      "price": 78.86,
+      "support": 76.16,
+      "distance_pct": 3.55,
+      "sma50": 80.47,
+      "above_sma50": false
+    },
+    {
+      "sym": "EQIX",
+      "nom": "Equinix",
+      "sector": "Real Estate",
+      "price": 983.3,
+      "support": 947.87,
+      "distance_pct": 3.74,
+      "sma50": 1010.42,
+      "above_sma50": false
+    },
+    {
+      "sym": "JPM",
+      "nom": "JPMorgan",
+      "sector": "Financials",
+      "price": 322.31,
+      "support": 310.53,
+      "distance_pct": 3.79,
+      "sma50": 333.89,
+      "above_sma50": false
+    },
+    {
+      "sym": "MS",
+      "nom": "Morgan Stanley",
+      "sector": "Financials",
+      "price": 172.13,
+      "support": 165.67,
+      "distance_pct": 3.9,
+      "sma50": 184.96,
+      "above_sma50": false
+    },
+    {
+      "sym": "ADBE",
+      "nom": "Adobe",
+      "sector": "Technology",
+      "price": 226.43,
+      "support": 217.71,
+      "distance_pct": 4.01,
+      "sma50": 241.23,
+      "above_sma50": false
+    },
+    {
+      "sym": "PSX",
+      "nom": "Phillips 66",
+      "sector": "Energy",
+      "price": 245.92,
+      "support": 236.08,
+      "distance_pct": 4.17,
+      "sma50": 264.08,
+      "above_sma50": false
+    },
+    {
+      "sym": "OXY",
+      "nom": "Occidental",
+      "sector": "Energy",
+      "price": 55.13,
+      "support": 52.7,
+      "distance_pct": 4.61,
+      "sma50": 58.5,
+      "above_sma50": false
+    },
+    {
+      "sym": "AXP",
+      "nom": "American Express",
+      "sector": "Financials",
+      "price": 315.85,
+      "support": 301.03,
+      "distance_pct": 4.92,
+      "sma50": 313.56,
+      "above_sma50": true
+    }
+  ],
+  "near_signals": [
+    {
+      "sym": "GS",
+      "nom": "Goldman Sachs",
+      "sector": "Financials",
+      "price": 830.53,
+      "support": 790.69,
+      "distance_pct": 5.04,
+      "sma50": 889.99,
+      "above_sma50": false
+    },
+    {
+      "sym": "VLO",
+      "nom": "Valero",
+      "sector": "Energy",
+      "price": 339.65,
+      "support": 323.0,
+      "distance_pct": 5.15,
+      "sma50": 388.02,
+      "above_sma50": false
+    },
+    {
+      "sym": "CVX",
+      "nom": "Chevron",
+      "sector": "Energy",
+      "price": 211.99,
+      "support": 200.74,
+      "distance_pct": 5.6,
+      "sma50": 213.64,
+      "above_sma50": false
+    },
+    {
+      "sym": "AMD",
+      "nom": "AMD",
+      "sector": "Technology",
+      "price": 427.78,
+      "support": 404.4,
+      "distance_pct": 5.78,
+      "sma50": 543.3,
+      "above_sma50": false
+    },
+    {
+      "sym": "PFE",
+      "nom": "Pfizer",
+      "sector": "Healthcare",
+      "price": 28.59,
+      "support": 27.02,
+      "distance_pct": 5.83,
+      "sma50": 28.6,
+      "above_sma50": false
+    },
+    {
+      "sym": "ETN",
+      "nom": "Eaton",
+      "sector": "Industrials",
+      "price": 330.46,
+      "support": 311.33,
+      "distance_pct": 6.14,
+      "sma50": 384.11,
+      "above_sma50": false
+    },
+    {
+      "sym": "NSC",
+      "nom": "Norfolk Southern",
+      "sector": "Industrials",
+      "price": 326.92,
+      "support": 307.73,
+      "distance_pct": 6.23,
+      "sma50": 323.24,
+      "above_sma50": true
+    },
+    {
+      "sym": "HAL",
+      "nom": "Halliburton",
+      "sector": "Energy",
+      "price": 32.44,
+      "support": 30.53,
+      "distance_pct": 6.26,
+      "sma50": 32.87,
+      "above_sma50": false
+    },
+    {
+      "sym": "VRTX",
+      "nom": "Vertex",
+      "sector": "Healthcare",
+      "price": 517.73,
+      "support": 485.22,
+      "distance_pct": 6.7,
+      "sma50": 525.66,
+      "above_sma50": false
+    },
+    {
+      "sym": "SCHW",
+      "nom": "Charles Schwab",
+      "sector": "Financials",
+      "price": 93.82,
+      "support": 87.74,
+      "distance_pct": 6.93,
+      "sma50": 93.76,
+      "above_sma50": true
+    },
+    {
+      "sym": "MRK",
+      "nom": "Merck",
+      "sector": "Healthcare",
+      "price": 142.16,
+      "support": 132.81,
+      "distance_pct": 7.04,
+      "sma50": 144.74,
+      "above_sma50": false
+    },
+    {
+      "sym": "CRM",
+      "nom": "Salesforce",
+      "sector": "Technology",
+      "price": 193.56,
+      "support": 180.62,
+      "distance_pct": 7.16,
+      "sma50": 224.11,
+      "above_sma50": false
+    },
+    {
+      "sym": "MPC",
+      "nom": "Marathon Petroleum",
+      "sector": "Energy",
+      "price": 371.64,
+      "support": 346.27,
+      "distance_pct": 7.33,
+      "sma50": 416.04,
+      "above_sma50": false
+    },
+    {
+      "sym": "UNH",
+      "nom": "UnitedHealth",
+      "sector": "Healthcare",
+      "price": 355.13,
+      "support": 330.48,
+      "distance_pct": 7.46,
+      "sma50": 385.58,
+      "above_sma50": false
+    },
+    {
+      "sym": "AMZN",
+      "nom": "Amazon",
+      "sector": "Consumer Disc.",
+      "price": 258.74,
+      "support": 240.35,
+      "distance_pct": 7.65,
+      "sma50": 255.27,
+      "above_sma50": true
+    },
+    {
+      "sym": "SLB",
+      "nom": "Schlumberger",
+      "sector": "Energy",
+      "price": 49.42,
+      "support": 45.89,
+      "distance_pct": 7.69,
+      "sma50": 50.18,
+      "above_sma50": false
+    },
+    {
+      "sym": "BSX",
+      "nom": "Boston Scientific",
+      "sector": "Healthcare",
+      "price": 44.8,
+      "support": 41.58,
+      "distance_pct": 7.74,
+      "sma50": 43.88,
+      "above_sma50": true
+    },
+    {
+      "sym": "MET",
+      "nom": "MetLife",
+      "sector": "Financials",
+      "price": 100.86,
+      "support": 93.61,
+      "distance_pct": 7.75,
+      "sma50": 98.89,
+      "above_sma50": true
+    }
+  ],
+  "model_history": [
+    {
+      "sym": "BAC",
+      "nom": "Bank of America",
+      "entry_date": "2026-09-29",
+      "exit_date": "2026-10-06",
+      "entry_price": 54.96,
+      "exit_price": 54.09,
+      "pl_pct": -1.65,
+      "days_held": 7
+    },
+    {
+      "sym": "RTX",
+      "nom": "RTX",
+      "entry_date": "2026-10-06",
+      "exit_date": "2026-10-13",
+      "entry_price": 182.6,
+      "exit_price": 182.33,
+      "pl_pct": -0.22,
+      "days_held": 7
+    },
+    {
+      "sym": "BMY",
+      "nom": "Bristol-Myers",
+      "entry_date": "2026-10-13",
+      "exit_date": "2026-10-20",
+      "entry_price": 56.67,
+      "exit_price": 61.68,
+      "pl_pct": 8.77,
+      "days_held": 7
+    },
+    {
+      "sym": "GE",
+      "nom": "GE Aerospace",
+      "entry_date": "2026-10-20",
+      "exit_date": "2026-10-27",
+      "entry_price": 299.87,
+      "exit_price": 297.66,
+      "pl_pct": -0.81,
+      "days_held": 7
+    },
+    {
+      "sym": "NFLX",
+      "nom": "Netflix",
+      "entry_date": "2026-10-27",
+      "exit_date": "2026-11-03",
+      "entry_price": 62.52,
+      "exit_price": 63.42,
+      "pl_pct": 1.37,
+      "days_held": 7
+    },
+    {
+      "sym": "FCX",
+      "nom": "Freeport-McMoRan",
+      "entry_date": "2026-11-03",
+      "exit_date": "2026-11-10",
+      "entry_price": 61.77,
+      "exit_price": 60.31,
+      "pl_pct": -2.43,
+      "days_held": 7
+    },
+    {
+      "sym": "NVDA",
+      "nom": "NVIDIA",
+      "entry_date": "2026-11-10",
+      "exit_date": "2026-11-17",
+      "entry_price": 168.89,
+      "exit_price": 155.46,
+      "pl_pct": -8.02,
+      "days_held": 7
+    },
+    {
+      "sym": "NOW",
+      "nom": "ServiceNow",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 92.9,
+      "exit_price": 91.74,
+      "pl_pct": -1.32,
+      "days_held": 7
+    }
+  ],
+  "model_metrics": {
+    "total_trades": 8,
+    "win_rate": 25.0,
+    "avg_pl": -0.54,
+    "avg_win": 5.07,
+    "avg_loss": -2.41,
+    "best": 8.77,
+    "worst": -8.02
+  },
+  "signals_total": 20,
+  "near_total": 18
+}
