@@ -391,45 +391,8 @@ async function getData(ticker) {
   var tdKey = null;
   try { tdKey = localStorage.getItem('td_key'); } catch(e) {}
 
-  /* Try TwelveData first if API key is configured */
-  if (tdKey) {
-    try {
-      var url = 'https://api.twelvedata.com/time_series?symbol='
-        + encodeURIComponent(ticker)
-        + '&interval=1day&outputsize=252&apikey='
-        + encodeURIComponent(tdKey);
-      var ctrl = new AbortController();
-      var tid = setTimeout(function(){ ctrl.abort(); }, 15000);
-      var r = await fetch(url, { signal: ctrl.signal });
-      clearTimeout(tid);
-      if (r.ok) {
-        var json = await r.json();
-        if (json.status === 'ok' && json.values && json.values.length > 0) {
-          /* TwelveData returns newest-first; reverse to oldest-first */
-          var vals = json.values.slice().reverse();
-          var highs = [], lows = [], closes = [];
-          for (var i = 0; i < vals.length; i++) {
-            highs.push(parseFloat(vals[i].high));
-            lows.push(parseFloat(vals[i].low));
-            closes.push(parseFloat(vals[i].close));
-          }
-          return { highs: highs, lows: lows, closes: closes, companyName: '', source: 'twelvedata' };
-        }
-        if (json.code === 401 || json.code === 403) {
-          throw new Error('API key invàlida. Revisa-la a ⚙ API.');
-        }
-        if (json.code === 429) {
-          throw new Error("Límit diari assolit (800/dia). Torna demà o treu la clau per usar Yahoo proxy.");
-        }
-        /* Other TwelveData error (e.g. unknown symbol) — fall through to Yahoo */
-      }
-    } catch(e) {
-      /* Re-throw auth/rate errors, swallow network errors to try Yahoo */
-      if (e.message && (e.message.indexOf('invàlida') >= 0 || e.message.indexOf('mit') >= 0)) throw e;
-    }
-  }
-
-  /* Fallback: Yahoo Finance via CORS proxies */
+  /* Yahoo Finance PRIMER — té adjclose (dividend-adjusted) com auto_adjust=True de yfinance.
+     Això és essencial perquè els senyals coincideixin amb Config E. */
   try {
     var yahooUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/'
       + encodeURIComponent(ticker) + '?interval=1d&range=2y';
@@ -462,14 +425,47 @@ async function getData(ticker) {
       }
     }
     return { highs: yHighs, lows: yLows, closes: yCloses, companyName: cName, source: 'yahoo' };
-  } catch(e) {
-    var hasTdKey = false;
-    try { hasTdKey = !!localStorage.getItem('td_key'); } catch(ex) {}
-    if (!hasTdKey) {
-      throw new Error("No s'han pogut obtenir dades. Configura una API key gratuïta a ⚙ API (botó dalt) per usar TwelveData.");
-    }
-    throw e;
+  } catch(yahooErr) {
+    /* Yahoo ha fallat — intentem TwelveData com a fallback */
   }
+
+  /* Fallback: TwelveData (sense dividend adjustment, però millor que res) */
+  if (tdKey) {
+    try {
+      var url = 'https://api.twelvedata.com/time_series?symbol='
+        + encodeURIComponent(ticker)
+        + '&interval=1day&outputsize=400&apikey='
+        + encodeURIComponent(tdKey);
+      var ctrl = new AbortController();
+      var tid = setTimeout(function(){ ctrl.abort(); }, 15000);
+      var r = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (r.ok) {
+        var json = await r.json();
+        if (json.status === 'ok' && json.values && json.values.length > 0) {
+          /* TwelveData returns newest-first; reverse to oldest-first */
+          var vals = json.values.slice().reverse();
+          var highs = [], lows = [], closes = [];
+          for (var i = 0; i < vals.length; i++) {
+            highs.push(parseFloat(vals[i].high));
+            lows.push(parseFloat(vals[i].low));
+            closes.push(parseFloat(vals[i].close));
+          }
+          return { highs: highs, lows: lows, closes: closes, companyName: '', source: 'twelvedata' };
+        }
+        if (json.code === 401 || json.code === 403) {
+          throw new Error('API key invàlida. Revisa-la a ⚙ API.');
+        }
+        if (json.code === 429) {
+          throw new Error("Límit diari assolit (800/dia). Torna demà o treu la clau per usar Yahoo proxy.");
+        }
+      }
+    } catch(e) {
+      if (e.message && (e.message.indexOf('invàlida') >= 0 || e.message.indexOf('mit') >= 0)) throw e;
+    }
+  }
+
+  throw new Error("No s'han pogut obtenir dades." + (!tdKey ? " Configura una API key gratuïta a ⚙ API (botó dalt) per usar TwelveData com a fallback." : ""));
 }
 
 async function calcular() {
