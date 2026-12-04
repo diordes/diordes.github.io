@@ -581,10 +581,10 @@ async function calcular() {
     /* Carregar Config E per saber si tenim dades autoritatives */
     var ceSignal = configECache ? configECache[ticker] : null;
 
-    /* Trailing stop: Config E ATR (dividend-adjusted) si disponible, sinó local */
+    /* Trailing stop: Config E stop_loss (autoritatiu) si disponible, sinó local */
     var price = closes[closes.length - 1];
     var atr20 = ceSignal ? ceSignal.atr20 : atr(highs, lows, closes, 20);
-    var ldc = price - (mult * atr20);
+    var ldc = ceSignal ? ceSignal.stop_loss : price - (mult * atr20);
     var dist = ((price - ldc) / price * 100);
     var signalSource, aboveSma, smaRising, pullbackPct, atrOk, atrRatio, sma200val;
     var meetsNow, metRecently = false, daysAgo = null;
