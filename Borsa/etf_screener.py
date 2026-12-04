@@ -89,7 +89,6 @@ def fetch_fred_csv(series_id, retries=3):
                 time.sleep(2)
     return None
 
-
 # ═══════════════════════════════════════════════════════
 # MOMENTUM CALCULATION
 # ═══════════════════════════════════════════════════════
@@ -109,7 +108,6 @@ def compute_momentum(prices, months):
         return None
     return round(((today_price / past_price) - 1) * 100, 2)
 
-
 def main():
     print("=" * 60)
     print("ETF MOMENTUM SCREENER")
@@ -127,6 +125,34 @@ def main():
         sys.exit(1)
 
     close = data["Close"] if "Close" in data.columns.get_level_values(0) else data
+
+    # ── 1b. Retry failed tickers individually ──
+    # yfinance batch download can fail for some tickers (e.g. SQLite 'database is locked')
+    # Retry missing ones individually with no cache
+    missing_tickers = [t for t in tickers if t not in close.columns]
+    if missing_tickers:
+        print(f"  ⚠️ Tickers no descarregats en batch: {missing_tickers}")
+        import time
+        for t in missing_tickers:
+            for attempt in range(3):
+                try:
+                    print(f"  🔄 Reintentant {t} individualment (intent {attempt+1}/3)...")
+                    time.sleep(2)  # Small delay to avoid conflicts
+                    single = yf.download(t, start=start, auto_adjust=True, progress=False)
+                    if not single.empty:
+                        single_close = single["Close"] if "Close" in single.columns else single
+                        if isinstance(single_close, pd.DataFrame):
+                            single_close = single_close.iloc[:, 0]
+                        close[t] = single_close
+                        print(f"  ✅ {t} descarregat OK ({len(single_close)} dades)")
+                        break
+                    else:
+                        print(f"  ⚠️ {t} intent {attempt+1}: dades buides")
+                except Exception as e:
+                    print(f"  ⚠️ {t} intent {attempt+1}: {e}")
+                    if attempt < 2:
+                        time.sleep(3)
+
     last_date = close.index[-1].strftime("%Y-%m-%d")
     print(f"  ✅ Dades fins: {last_date}")
 
@@ -329,7 +355,6 @@ def main():
     print(f"   Data: {last_date}")
     print(f"   Top 3: {top3}")
     print(f"   Fase: {fase} / Mode: {mode}")
-
 
 if __name__ == "__main__":
     main()
