@@ -429,27 +429,74 @@ async function getData(ticker) {
     /* Yahoo ha fallat — intentem TwelveData com a fallback */
   }
 
-  /* Fallback: TwelveData (sense dividend adjustment, però millor que res) */
+  /* Fallback: TwelveData AMB dividend adjustment via API de dividends */
   if (tdKey) {
     try {
-      var url = 'https://api.twelvedata.com/time_series?symbol='
-        + encodeURIComponent(ticker)
-        + '&interval=1day&outputsize=400&apikey='
-        + encodeURIComponent(tdKey);
-      var ctrl = new AbortController();
-      var tid = setTimeout(function(){ ctrl.abort(); }, 15000);
-      var r = await fetch(url, { signal: ctrl.signal });
-      clearTimeout(tid);
-      if (r.ok) {
-        var json = await r.json();
+      var encTicker = encodeURIComponent(ticker);
+      var encKey = encodeURIComponent(tdKey);
+      /* Fetch time_series i dividends en paral·lel */
+      var tsUrl = 'https://api.twelvedata.com/time_series?symbol=' + encTicker
+        + '&interval=1day&outputsize=400&apikey=' + encKey;
+      var divUrl = 'https://api.twelvedata.com/dividends?symbol=' + encTicker
+        + '&range=2y&apikey=' + encKey;
+      var ctrl1 = new AbortController();
+      var ctrl2 = new AbortController();
+      var tid1 = setTimeout(function(){ ctrl1.abort(); }, 15000);
+      var tid2 = setTimeout(function(){ ctrl2.abort(); }, 15000);
+      var [tsResp, divResp] = await Promise.all([
+        fetch(tsUrl, { signal: ctrl1.signal }),
+        fetch(divUrl, { signal: ctrl2.signal }).catch(function() { return null; })
+      ]);
+      clearTimeout(tid1);
+      clearTimeout(tid2);
+      if (tsResp.ok) {
+        var json = await tsResp.json();
         if (json.status === 'ok' && json.values && json.values.length > 0) {
           /* TwelveData returns newest-first; reverse to oldest-first */
           var vals = json.values.slice().reverse();
-          var highs = [], lows = [], closes = [];
+          var dates = [], highs = [], lows = [], closes = [];
           for (var i = 0; i < vals.length; i++) {
+            dates.push(vals[i].datetime);
             highs.push(parseFloat(vals[i].high));
             lows.push(parseFloat(vals[i].low));
             closes.push(parseFloat(vals[i].close));
+          }
+          /* Ajust de dividends (backward cumulative, com auto_adjust=True de yfinance).
+             En cada ex-date, els preus anteriors s'ajusten a la baixa per la quantitat
+             proporcional del dividend. L'últim dia queda sense canvi (factor=1). */
+          var divMap = {};
+          if (divResp && divResp.ok) {
+            try {
+              var divJson = await divResp.json();
+              if (divJson.dividends && divJson.dividends.length > 0) {
+                for (var di = 0; di < divJson.dividends.length; di++) {
+                  var dd = divJson.dividends[di];
+                  var exDate = dd.ex_date || dd.payment_date || dd.date;
+                  var amt = parseFloat(dd.amount);
+                  if (exDate && amt > 0) divMap[exDate] = amt;
+                }
+              }
+            } catch(ex) {}
+          }
+          if (Object.keys(divMap).length > 0) {
+            /* Pas 1: Calcular factors acumulats anant del final al principi.
+               Quan dates[i] és un ex-date, el close del dia anterior (i-1, raw)
+               tenia el dividend inclòs. Factor = 1 - div/close[i-1]. */
+            var factors = new Array(dates.length);
+            var cumFactor = 1.0;
+            for (var ai = dates.length - 1; ai >= 0; ai--) {
+              factors[ai] = cumFactor;
+              var dAmt = divMap[dates[ai]];
+              if (dAmt && ai > 0 && closes[ai - 1] > dAmt) {
+                cumFactor *= (closes[ai - 1] - dAmt) / closes[ai - 1];
+              }
+            }
+            /* Pas 2: Aplicar factors a tots els preus */
+            for (var ai = 0; ai < dates.length; ai++) {
+              highs[ai] *= factors[ai];
+              lows[ai] *= factors[ai];
+              closes[ai] *= factors[ai];
+            }
           }
           return { highs: highs, lows: lows, closes: closes, companyName: '', source: 'twelvedata' };
         }
