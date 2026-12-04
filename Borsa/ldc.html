@@ -578,14 +578,14 @@ async function calcular() {
     if (!companyName && d.companyName) companyName = d.companyName;
     if (closes.length < 220) throw new Error('Dades insuficients (cal 220+ dies)');
 
-    /* Trailing stop (sempre des de dades recents — no cal dividend adj per ATR curt) */
+    /* Carregar Config E per saber si tenim dades autoritatives */
+    var ceSignal = configECache ? configECache[ticker] : null;
+
+    /* Trailing stop: Config E ATR (dividend-adjusted) si disponible, sinó local */
     var price = closes[closes.length - 1];
-    var atr20 = atr(highs, lows, closes, 20);
+    var atr20 = ceSignal ? ceSignal.atr20 : atr(highs, lows, closes, 20);
     var ldc = price - (mult * atr20);
     var dist = ((price - ldc) / price * 100);
-
-    /* Entry conditions: Config E (autoritatiu, dividend-adjusted) o calculat localment */
-    var ceSignal = configECache ? configECache[ticker] : null;
     var signalSource, aboveSma, smaRising, pullbackPct, atrOk, atrRatio, sma200val;
     var meetsNow, metRecently = false, daysAgo = null;
 
