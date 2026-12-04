@@ -127,6 +127,7 @@ button:disabled{opacity:.5;cursor:not-allowed;}
     <div class="metric"><span class="label">SMA200 inclinaci&oacute;</span><span class="val" id="rSlope">&mdash;</span></div>
     <div class="metric"><span class="label">Pullback (20d)</span><span class="val" id="rPull">&mdash;</span></div>
     <div class="metric"><span class="label">ATR filter</span><span class="val" id="rAtrF">&mdash;</span></div>
+    <div class="metric" id="signalSourceRow" style="display:none;"><span class="label">Font senyals</span><span class="val" id="rSource">&mdash;</span></div>
 
     <div id="statusBadge"></div>
     <p class="note" id="recentNote"></p>
@@ -307,6 +308,41 @@ function addToHistory(data) {
   if (ldcHist.length > 50) ldcHist.pop();
   saveHistory();
   renderHistory();
+}
+
+/* ---- Config E signal data (authoritative, dividend-adjusted) ---- */
+var configECache = null;
+var configELoading = false;
+var configEDate = '';
+
+async function loadConfigE() {
+  if (configECache !== null) return;
+  if (configELoading) {
+    while (configELoading) await new Promise(function(r){ setTimeout(r, 100); });
+    return;
+  }
+  configELoading = true;
+  try {
+    var ctrl = new AbortController();
+    var tid = setTimeout(function(){ ctrl.abort(); }, 10000);
+    var resp = await fetch('https://diordes.github.io/Borsa/data/confige_latest.json', { signal: ctrl.signal });
+    clearTimeout(tid);
+    if (resp.ok) {
+      var data = await resp.json();
+      configECache = {};
+      configEDate = data.date || '';
+      if (data.signals && data.signals.length > 0) {
+        for (var ci = 0; ci < data.signals.length; ci++) {
+          configECache[data.signals[ci].sym] = data.signals[ci];
+        }
+      }
+    } else {
+      configECache = {};
+    }
+  } catch(e) {
+    configECache = {};
+  }
+  configELoading = false;
 }
 
 /* ---- Calculations ---- */
@@ -531,61 +567,85 @@ async function calcular() {
   btn.innerHTML = '<span class="spinner"></span> Analitzant...';
 
   try {
+    /* Carregar Config E i dades de preu en paral·lel */
+    var cePromise = loadConfigE();
     var d = await getData(ticker);
+    await cePromise;
+
     var highs = d.highs;
     var lows = d.lows;
     var closes = d.closes;
     if (!companyName && d.companyName) companyName = d.companyName;
     if (closes.length < 220) throw new Error('Dades insuficients (cal 220+ dies)');
 
+    /* Trailing stop (sempre des de dades recents — no cal dividend adj per ATR curt) */
     var price = closes[closes.length - 1];
     var atr20 = atr(highs, lows, closes, 20);
-    // ATR ratio: Config E (ATR actual / mitjana ATR 50 dies)
-    var atrAll = [];
-    for (var j = 20; j < closes.length; j++) {
-      var _s = 0;
-      for (var _i = j - 19; _i <= j; _i++) {
-        _s += Math.max(highs[_i]-lows[_i], Math.abs(highs[_i]-closes[_i-1]), Math.abs(lows[_i]-closes[_i-1]));
-      }
-      atrAll.push(_s / 20);
-    }
-    var atrMa50 = atr20;
-    if (atrAll.length >= 50) {
-      atrMa50 = atrAll.slice(-50).reduce(function(a,b){return a+b;}, 0) / 50;
-    }
-    var atrRatio = atr20 / atrMa50;
-    var sma200 = sma(closes, 200);
-    var sma200_prev = sma(closes.slice(0, -20), 200);
-    var recentHigh20 = Math.max.apply(null, closes.slice(-20));
     var ldc = price - (mult * atr20);
     var dist = ((price - ldc) / price * 100);
 
-    var aboveSma = price > sma200;
-    var smaRising = sma200 > sma200_prev;
-    var pullback = ((recentHigh20 - price) / recentHigh20 * 100);
-    var atrOk = atrRatio < 1.5;
-    var meetsNow = aboveSma && smaRising && pullback >= 1 && atrOk;
+    /* Entry conditions: Config E (autoritatiu, dividend-adjusted) o calculat localment */
+    var ceSignal = configECache ? configECache[ticker] : null;
+    var signalSource, aboveSma, smaRising, pullbackPct, atrOk, atrRatio, sma200val;
+    var meetsNow, metRecently = false, daysAgo = null;
 
-    var metRecently = false, daysAgo = null;
-    for (var d = 1; d <= 10; d++) {
-      var idx = closes.length - 1 - d;
-      if (idx < 200) break;
-      var p = closes[idx];
-      var s200 = sma(closes.slice(0, idx+1), 200);
-      var s200p = sma(closes.slice(0, idx-19), 200);
-      var rh = Math.max.apply(null, closes.slice(Math.max(0, idx-19), idx+1));
-      var pb = ((rh - p) / rh * 100);
-      var a = atr(highs.slice(0, idx+1), lows.slice(0, idx+1), closes.slice(0, idx+1), 20);
-      var atrIdx = idx - 20;
+    if (ceSignal) {
+      /* Dades de Config E: exactament iguals al backtest (auto_adjust=True) */
+      aboveSma = ceSignal.above_sma;
+      smaRising = ceSignal.sma_rising;
+      pullbackPct = ceSignal.pullback_pct;
+      atrOk = ceSignal.vol_ok;
+      atrRatio = ceSignal.atr_vol_ratio;
+      sma200val = ceSignal.sma200;
+      meetsNow = aboveSma && smaRising && ceSignal.pullback_ok && atrOk;
+      signalSource = 'Config E' + (configEDate ? ' (' + configEDate + ')' : '');
+    } else {
+      /* Calculat des de dades crues (pot diferir per accions amb dividends alts) */
+      var atrAll = [];
+      for (var j = 20; j < closes.length; j++) {
+        var _s = 0;
+        for (var _i = j - 19; _i <= j; _i++) {
+          _s += Math.max(highs[_i]-lows[_i], Math.abs(highs[_i]-closes[_i-1]), Math.abs(lows[_i]-closes[_i-1]));
+        }
+        atrAll.push(_s / 20);
+      }
+      var atrMa50 = atr20;
+      if (atrAll.length >= 50) {
+        atrMa50 = atrAll.slice(-50).reduce(function(a,b){return a+b;}, 0) / 50;
+      }
+      atrRatio = atr20 / atrMa50;
+      sma200val = sma(closes, 200);
+      var sma200_prev = sma(closes.slice(0, -20), 200);
+      var recentHigh20 = Math.max.apply(null, closes.slice(-20));
+
+      aboveSma = price > sma200val;
+      smaRising = sma200val > sma200_prev;
+      pullbackPct = ((recentHigh20 - price) / recentHigh20 * 100);
+      atrOk = atrRatio < 1.5;
+      meetsNow = aboveSma && smaRising && pullbackPct >= 1 && atrOk;
+
+      for (var dBack = 1; dBack <= 10; dBack++) {
+        var idx = closes.length - 1 - dBack;
+        if (idx < 200) break;
+        var p = closes[idx];
+        var s200 = sma(closes.slice(0, idx+1), 200);
+        var s200p = sma(closes.slice(0, idx-19), 200);
+        var rh = Math.max.apply(null, closes.slice(Math.max(0, idx-19), idx+1));
+        var pb = ((rh - p) / rh * 100);
+        var a = atr(highs.slice(0, idx+1), lows.slice(0, idx+1), closes.slice(0, idx+1), 20);
+        var atrIdx = idx - 20;
         var atrMa50H = a;
         if (atrIdx >= 49 && atrAll.length > atrIdx) {
           atrMa50H = atrAll.slice(atrIdx - 49, atrIdx + 1).reduce(function(x,y){return x+y;}, 0) / 50;
         }
         if (p > s200 && s200 > s200p && pb >= 1 && (a / atrMa50H) < 1.5) {
-        metRecently = true; daysAgo = d; break;
+          metRecently = true; daysAgo = dBack; break;
+        }
       }
+      signalSource = 'Calculat (' + d.source + ')';
     }
 
+    /* Display results */
     var titleEl = document.getElementById('resultTitle');
     titleEl.textContent = ticker + (companyName ? ' — ' + companyName : '') + ' — Trailing Stop (LdC)';
 
@@ -595,14 +655,18 @@ async function calcular() {
     document.getElementById('rDist').textContent = dist.toFixed(1) + '%' + (dist < 0 ? ' — Sota LdC!' : '');
     document.getElementById('rDist').className = 'val ' + (dist < 0 ? 'red' : dist > 6 ? 'green' : 'yellow');
 
-    document.getElementById('rSma').textContent = aboveSma ? 'Per sobre' : 'Per sota';
+    document.getElementById('rSma').textContent = (aboveSma ? 'Per sobre' : 'Per sota') + ' (' + sma200val.toFixed(2) + ')';
     document.getElementById('rSma').className = 'val ' + (aboveSma ? 'green' : 'red');
     document.getElementById('rSlope').textContent = smaRising ? "A l'alça" : 'A la baixa / plana';
     document.getElementById('rSlope').className = 'val ' + (smaRising ? 'green' : 'red');
-    document.getElementById('rPull').textContent = pullback.toFixed(1) + '%';
-    document.getElementById('rPull').className = 'val ' + (pullback >= 1 ? 'green' : 'yellow');
+    document.getElementById('rPull').textContent = pullbackPct.toFixed(1) + '%';
+    document.getElementById('rPull').className = 'val ' + (pullbackPct >= 1 ? 'green' : 'yellow');
     document.getElementById('rAtrF').textContent = atrRatio.toFixed(2) + (atrOk ? ' OK' : ' Alta');
     document.getElementById('rAtrF').className = 'val ' + (atrOk ? 'green' : 'red');
+
+    document.getElementById('signalSourceRow').style.display = '';
+    document.getElementById('rSource').textContent = signalSource;
+    document.getElementById('rSource').className = 'val ' + (ceSignal ? 'green' : 'yellow');
 
     var badge = document.getElementById('statusBadge');
     if (dist < 0) badge.innerHTML = '<div class="badge no">Preu SOTA el LdC — zona de sortida</div>';
@@ -624,11 +688,12 @@ async function calcular() {
       dist: dist.toFixed(1),
       aboveSma: aboveSma,
       smaRising: smaRising,
-      pullback: pullback.toFixed(1),
+      pullback: pullbackPct.toFixed(1),
       atrOk: atrOk,
       meetsNow: meetsNow,
       metRecently: metRecently,
-      daysAgo: daysAgo
+      daysAgo: daysAgo,
+      source: ceSignal ? 'CE' : d.source
     });
 
     document.getElementById('ticker').removeAttribute('data-company');
