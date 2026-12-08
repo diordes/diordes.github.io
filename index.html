@@ -180,8 +180,7 @@
         <button class="admin-btn" onclick="changeKeys()">📧 Envia'm les noves claus per email</button>
         <div class="msg" id="admin-msg"></div>
         <p class="admin-info">
-            S'obrirà el teu correu amb les noves claus i els hashos.<br>
-            Envia'l a tu mateix com a recordatori.<br>
+            S'enviarà a diorde@gmail.com amb les claus i els hashos.<br>
             Després actualitza els hashos a l'index.html del repo.
         </p>
     </div>
@@ -259,7 +258,7 @@ document.getElementById('puk-input').addEventListener('keydown', e => { if (e.ke
 function rememberPuk() {
     const subject = encodeURIComponent('🔑 PIN/PUK diordes.github.io');
     const body = encodeURIComponent('Busco el meu PUK. Reenviar-me el correu original amb les claus.');
-    window.open('mailto:?subject=' + subject + '&body=' + body);
+    window.open('mailto:diorde@gmail.com?subject=' + subject + '&body=' + body);
     setMsg('email-msg', 'S\'ha obert el correu — busca un email anterior amb aquest assumpte.', 'info');
 }
 
@@ -283,8 +282,8 @@ async function changeKeys() {
     body += '---\nEdita index.html: https://github.com/diordes/diordes.github.io/edit/main/index.html\n';
 
     const subject = encodeURIComponent('🔑 PIN/PUK diordes.github.io');
-    window.open('mailto:?subject=' + subject + '&body=' + encodeURIComponent(body));
-    setMsg('admin-msg', '✅ S\'ha obert el correu. Envia\'l a tu mateix!', 'ok');
+    window.open('mailto:diorde@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(body));
+    setMsg('admin-msg', '✅ S\'ha obert el correu a diorde@gmail.com', 'ok');
 }
 
 function showContent() {
