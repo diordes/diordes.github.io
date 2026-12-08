@@ -33,6 +33,14 @@
     {
       "nom": "tremp",
       "ccaa": "Cataluña"
+    },
+    {
+      "nom": "alcampell",
+      "ccaa": "Aragón"
+    },
+    {
+      "nom": "martorell",
+      "ccaa": "Cataluña"
     }
   ],
   "zones": {
