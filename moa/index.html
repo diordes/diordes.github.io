@@ -169,6 +169,25 @@ main {
 #sendBtn:hover { opacity: 0.9; }
 #sendBtn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+/* COPY BUTTON */
+.msg-wrapper { position: relative; }
+.copy-btn {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--dim);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.msg-wrapper:hover .copy-btn { opacity: 1; }
+.copy-btn.copied { color: var(--green); }
+
 /* SETTINGS */
 .settings-toggle {
   position: fixed;
@@ -349,10 +368,26 @@ const input = document.getElementById('input');
 const sendBtn = document.getElementById('sendBtn');
 
 function addMsg(text, type) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'msg-wrapper';
+  wrapper.style.alignSelf = type === 'user' ? 'flex-end' : 'flex-start';
+  wrapper.style.maxWidth = type === 'user' ? '85%' : '95%';
   const div = document.createElement('div');
   div.className = 'msg msg-' + type;
+  div.style.maxWidth = '100%';
   div.textContent = text;
-  chat.appendChild(div);
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'copy-btn';
+  copyBtn.textContent = 'Copiar';
+  copyBtn.onclick = () => {
+    navigator.clipboard.writeText(text);
+    copyBtn.textContent = 'Copiat!';
+    copyBtn.classList.add('copied');
+    setTimeout(() => { copyBtn.textContent = 'Copiar'; copyBtn.classList.remove('copied'); }, 1500);
+  };
+  wrapper.appendChild(div);
+  wrapper.appendChild(copyBtn);
+  chat.appendChild(wrapper);
   chat.scrollTop = chat.scrollHeight;
   return div;
 }
