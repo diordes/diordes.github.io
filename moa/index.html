@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoA â IAs Pensant Juntes</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3a;
+  --text: #e4e4f0;
+  --dim: #8888a0;
+  --accent: #6366f1;
+  --accent2: #8b5cf6;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  padding: 1.5rem 1.5rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+h1 {
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+.tagline { color: var(--dim); font-size: 0.9rem; margin-top: 0.3rem; }
+
+/* MAIN */
+main {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* CHAT AREA */
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-bottom: 1rem;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.msg-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.msg-system {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  max-width: 95%;
+}
+
+/* PROGRESS */
+.progress-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  align-self: flex-start;
+  max-width: 95%;
+}
+.progress-title {
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.progress-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+.progress-item.done { color: var(--text); }
+.progress-item .check { color: var(--green); }
+.spinner-sm {
+  width: 14px; height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.meta-line {
+  font-size: 0.8rem;
+  color: var(--dim);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* INPUT */
+.input-area {
+  display: flex;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+#input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: none;
+  min-height: 50px;
+  max-height: 150px;
+}
+#input:focus { outline: none; border-color: var(--accent); }
+#input::placeholder { color: var(--dim); }
+#sendBtn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0 1.4rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+#sendBtn:hover { opacity: 0.9; }
+#sendBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* SETTINGS */
+.settings-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--dim);
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.settings-panel {
+  display: none;
+  position: fixed;
+  top: 3.5rem;
+  right: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  z-index: 10;
+  width: 320px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.settings-panel.open { display: block; }
+.settings-panel h3 {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.8rem;
+}
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+}
+.setting-row input[type="text"] {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  width: 180px;
+}
+.setting-status { font-size: 0.75rem; }
+.connected { color: var(--green); }
+.missing { color: var(--dim); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header { padding: 1rem; }
+  h1 { font-size: 1.4rem; }
+  main { padding: 0.8rem; }
+  .msg { max-width: 95%; }
+  .settings-panel { width: calc(100% - 2rem); right: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MoA â IAs Pensant Juntes</h1>
+  <p class="tagline">Multiples IAs colÂ·laboren per donar-te la millor resposta possible</p>
+</header>
+
+<button class="settings-toggle" onclick="toggleSettings()">â</button>
+<div class="settings-panel" id="settingsPanel">
+  <h3>API Keys</h3>
+  <div class="setting-row">
+    <span>Groq <span class="setting-status missing" id="s-groq">â</span></span>
+    <input type="text" id="key-groq" placeholder="gsk_..." onchange="saveKeys()">
+  </div>
+  <div class="setting-row">
+    <span>Gemini <span class="setting-status missing" id="s-gemini">â</span></span>
+    <input type="text" id="key-gemini" placeholder="A..." onchange="saveKeys()">
+  </div>
+  <div class="setting-row">
+    <span>Claude <span class="setting-status missing" id="s-claude">â</span></span>
+    <input type="text" id="key-claude" placeholder="sk-ant-..." onchange="saveKeys()">
+  </div>
+  <div class="setting-row">
+    <span>Grok <span class="setting-status missing" id="s-xai">â</span></span>
+    <input type="text" id="key-xai" placeholder="xai-..." onchange="saveKeys()">
+  </div>
+  <div class="setting-row">
+    <span>OpenAI <span class="setting-status missing" id="s-openai">â</span></span>
+    <input type="text" id="key-openai" placeholder="sk-..." onchange="saveKeys()">
+  </div>
+  <p style="font-size:0.75rem; color:var(--dim); margin-top:0.8rem;">
+    Les claus es guarden nomes al teu navegador. Mai surten del teu dispositiu cap al nostre servidor â van directament a cada API.
+  </p>
+</div>
+
+<main>
+  <div id="chat">
+    <div class="msg msg-system">
+      Hola! Soc MoA â un equip de fins a 12 IAs que pensen juntes per donar-te la millor resposta possible.
+
+Escriu la teva pregunta i les IAs colÂ·laboraran per respondre-la.
+
+â Configura les teves API keys al boto de dalt a la dreta.</div>
+  </div>
+  <div class="input-area">
+    <textarea id="input" placeholder="Escriu la teva pregunta..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();enviar()}"></textarea>
+    <button id="sendBtn" onclick="enviar()">â¤</button>
+  </div>
+</main>
+
+<script>
+// ============================================================
+// BACKEND URL â canvia-ho quan despleguis a Vercel
+// ============================================================
+const BACKEND_URL = "https://moa-backend.vercel.app";
+// Per provar en local: const BACKEND_URL = "http://localhost:3000";
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function toggleSettings() {
+  document.getElementById('settingsPanel').classList.toggle('open');
+}
+
+function saveKeys() {
+  const keys = {
+    groq: document.getElementById('key-groq').value,
+    gemini: document.getElementById('key-gemini').value,
+    claude: document.getElementById('key-claude').value,
+    xai: document.getElementById('key-xai').value,
+    openai: document.getElementById('key-openai').value,
+  };
+  localStorage.setItem('moa-keys', JSON.stringify(keys));
+  updateStatus();
+}
+
+function loadKeys() {
+  try {
+    const keys = JSON.parse(localStorage.getItem('moa-keys') || '{}');
+    if (keys.groq) document.getElementById('key-groq').value = keys.groq;
+    if (keys.gemini) document.getElementById('key-gemini').value = keys.gemini;
+    if (keys.claude) document.getElementById('key-claude').value = keys.claude;
+    if (keys.xai) document.getElementById('key-xai').value = keys.xai;
+    if (keys.openai) document.getElementById('key-openai').value = keys.openai;
+    updateStatus();
+  } catch(e) {}
+}
+
+function updateStatus() {
+  const providers = ['groq', 'gemini', 'claude', 'xai', 'openai'];
+  providers.forEach(p => {
+    const val = document.getElementById('key-' + p).value;
+    const el = document.getElementById('s-' + p);
+    if (val) { el.className = 'setting-status connected'; }
+    else { el.className = 'setting-status missing'; }
+  });
+}
+
+function getKeys() {
+  try { return JSON.parse(localStorage.getItem('moa-keys') || '{}'); }
+  catch(e) { return {}; }
+}
+
+// ============================================================
+// CHAT
+// ============================================================
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('sendBtn');
+
+function addMsg(text, type) {
+  const div = document.createElement('div');
+  div.className = 'msg msg-' + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+function addProgress() {
+  const div = document.createElement('div');
+  div.className = 'progress-box';
+  div.innerHTML = '<div class="progress-title">IAs pensant...</div><div id="progress-items"></div>';
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+function updateProgress(box, items) {
+  const container = box.querySelector('#progress-items');
+  container.innerHTML = items.map(item => {
+    if (item.status === 'done') {
+      return `<div class="progress-item done"><span class="check">â</span> ${item.icon} ${item.name} (${item.time}s)</div>`;
+    } else if (item.status === 'working') {
+      return `<div class="progress-item"><div class="spinner-sm"></div> ${item.icon} ${item.name}...</div>`;
+    } else {
+      return `<div class="progress-item">â ${item.icon} ${item.name}</div>`;
+    }
+  }).join('');
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addMeta(box, text) {
+  const meta = document.createElement('div');
+  meta.className = 'meta-line';
+  meta.textContent = text;
+  box.appendChild(meta);
+}
+
+async function enviar() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  const keys = getKeys();
+  if (!keys.groq && !keys.gemini && !keys.claude) {
+    addMsg('Configura almenys una API key al â de dalt a la dreta.', 'system');
+    return;
+  }
+
+  sendBtn.disabled = true;
+  input.value = '';
+
+  addMsg(text, 'user');
+
+  const progressBox = addProgress();
+
+  try {
+    const response = await fetch(BACKEND_URL + '/api/moa', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: text, keys: keys }),
+    });
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let finalResponse = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        try {
+          const data = JSON.parse(line.slice(6));
+
+          if (data.type === 'progress') {
+            updateProgress(progressBox, data.items);
+          } else if (data.type === 'meta') {
+            addMeta(progressBox, data.text);
+          } else if (data.type === 'result') {
+            finalResponse = data.response;
+          } else if (data.type === 'error') {
+            finalResponse = 'Error: ' + data.message;
+          }
+        } catch(e) {}
+      }
+    }
+
+    if (finalResponse) {
+      addMsg(finalResponse, 'system');
+    }
+  } catch(e) {
+    addMsg('Error de connexio: ' + e.message + '\n\nAssegura\'t que el backend esta desplegat a Vercel.', 'system');
+  }
+
+  sendBtn.disabled = false;
+  input.focus();
+}
+
+// Auto-resize textarea
+input.addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+});
+
+// Init
+loadKeys();
+</script>
+</body>
+</html>
