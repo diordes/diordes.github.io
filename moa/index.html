@@ -366,6 +366,7 @@ function getKeys() {
 const chat = document.getElementById('chat');
 const input = document.getElementById('input');
 const sendBtn = document.getElementById('sendBtn');
+let chatHistory = [];
 
 function addMsg(text, type) {
   const wrapper = document.createElement('div');
@@ -443,7 +444,7 @@ async function enviar() {
     const response = await fetch(BACKEND_URL + '/api/moa', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: text, keys: keys }),
+      body: JSON.stringify({ prompt: text, keys: keys, history: chatHistory.slice(-6) }),
     });
 
     const reader = response.body.getReader();
@@ -479,6 +480,7 @@ async function enviar() {
 
     if (finalResponse) {
       addMsg(finalResponse, 'system');
+      chatHistory.push({ user: text, assistant: finalResponse });
     }
   } catch(e) {
     addMsg('Error de connexio: ' + e.message + '\n\nAssegura\'t que el backend esta desplegat a Vercel.', 'system');
