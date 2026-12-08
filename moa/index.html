@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoA â IAs Pensant Juntes</title>
+<title>MoA — IAs Pensant Juntes</title>
 <style>
 :root {
   --bg: #0a0a0f;
@@ -241,56 +241,56 @@ main {
 <body>
 
 <header>
-  <h1>MoA â IAs Pensant Juntes</h1>
-  <p class="tagline">Multiples IAs colÂ·laboren per donar-te la millor resposta possible</p>
+  <h1>MoA — IAs Pensant Juntes</h1>
+  <p class="tagline">Multiples IAs col·laboren per donar-te la millor resposta possible</p>
 </header>
 
-<button class="settings-toggle" onclick="toggleSettings()">â</button>
+<button class="settings-toggle" onclick="toggleSettings()">⚙</button>
 <div class="settings-panel" id="settingsPanel">
   <h3>API Keys</h3>
   <div class="setting-row">
-    <span>Groq <span class="setting-status missing" id="s-groq">â</span></span>
+    <span>Groq <span class="setting-status missing" id="s-groq">●</span></span>
     <input type="text" id="key-groq" placeholder="gsk_..." onchange="saveKeys()">
   </div>
   <div class="setting-row">
-    <span>Gemini <span class="setting-status missing" id="s-gemini">â</span></span>
+    <span>Gemini <span class="setting-status missing" id="s-gemini">●</span></span>
     <input type="text" id="key-gemini" placeholder="A..." onchange="saveKeys()">
   </div>
   <div class="setting-row">
-    <span>Claude <span class="setting-status missing" id="s-claude">â</span></span>
+    <span>Claude <span class="setting-status missing" id="s-claude">●</span></span>
     <input type="text" id="key-claude" placeholder="sk-ant-..." onchange="saveKeys()">
   </div>
   <div class="setting-row">
-    <span>Grok <span class="setting-status missing" id="s-xai">â</span></span>
+    <span>Grok <span class="setting-status missing" id="s-xai">●</span></span>
     <input type="text" id="key-xai" placeholder="xai-..." onchange="saveKeys()">
   </div>
   <div class="setting-row">
-    <span>OpenAI <span class="setting-status missing" id="s-openai">â</span></span>
+    <span>OpenAI <span class="setting-status missing" id="s-openai">●</span></span>
     <input type="text" id="key-openai" placeholder="sk-..." onchange="saveKeys()">
   </div>
   <p style="font-size:0.75rem; color:var(--dim); margin-top:0.8rem;">
-    Les claus es guarden nomes al teu navegador. Mai surten del teu dispositiu cap al nostre servidor â van directament a cada API.
+    Les claus es guarden nomes al teu navegador. Mai surten del teu dispositiu cap al nostre servidor — van directament a cada API.
   </p>
 </div>
 
 <main>
   <div id="chat">
     <div class="msg msg-system">
-      Hola! Soc MoA â un equip de fins a 12 IAs que pensen juntes per donar-te la millor resposta possible.
+      Hola! Soc MoA — un equip de fins a 12 IAs que pensen juntes per donar-te la millor resposta possible.
 
-Escriu la teva pregunta i les IAs colÂ·laboraran per respondre-la.
+Escriu la teva pregunta i les IAs col·laboraran per respondre-la.
 
-â Configura les teves API keys al boto de dalt a la dreta.</div>
+⚙ Configura les teves API keys al boto de dalt a la dreta.</div>
   </div>
   <div class="input-area">
     <textarea id="input" placeholder="Escriu la teva pregunta..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();enviar()}"></textarea>
-    <button id="sendBtn" onclick="enviar()">â¤</button>
+    <button id="sendBtn" onclick="enviar()">➤</button>
   </div>
 </main>
 
 <script>
 // ============================================================
-// BACKEND URL â canvia-ho quan despleguis a Vercel
+// BACKEND URL — canvia-ho quan despleguis a Vercel
 // ============================================================
 const BACKEND_URL = "https://moa-backend.vercel.app";
 // Per provar en local: const BACKEND_URL = "http://localhost:3000";
@@ -370,11 +370,11 @@ function updateProgress(box, items) {
   const container = box.querySelector('#progress-items');
   container.innerHTML = items.map(item => {
     if (item.status === 'done') {
-      return `<div class="progress-item done"><span class="check">â</span> ${item.icon} ${item.name} (${item.time}s)</div>`;
+      return `<div class="progress-item done"><span class="check">✓</span> ${item.icon} ${item.name} (${item.time}s)</div>`;
     } else if (item.status === 'working') {
       return `<div class="progress-item"><div class="spinner-sm"></div> ${item.icon} ${item.name}...</div>`;
     } else {
-      return `<div class="progress-item">â ${item.icon} ${item.name}</div>`;
+      return `<div class="progress-item">○ ${item.icon} ${item.name}</div>`;
     }
   }).join('');
   chat.scrollTop = chat.scrollHeight;
@@ -393,7 +393,7 @@ async function enviar() {
 
   const keys = getKeys();
   if (!keys.groq && !keys.gemini && !keys.claude) {
-    addMsg('Configura almenys una API key al â de dalt a la dreta.', 'system');
+    addMsg('Configura almenys una API key al ⚙ de dalt a la dreta.', 'system');
     return;
   }
 
