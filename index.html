@@ -1,144 +1,341 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>diordes — Projectes</title>
-<style>
-:root {
-  --bg: #0f1117;
-  --card: #1a1d27;
-  --border: #2a2d3a;
-  --text: #e4e4e7;
-  --muted: #9ca3af;
-  --blue: #3b82f6;
-  --green: #22c55e;
-  --yellow: #eab308;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-}
-.container { max-width: 560px; width: 100%; }
-h1 {
-  font-size: 1.8em;
-  text-align: center;
-  margin-bottom: 8px;
-  letter-spacing: -0.02em;
-}
-.subtitle {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9em;
-  margin-bottom: 36px;
-}
-.projects { display: flex; flex-direction: column; gap: 14px; }
-a.card {
-  display: block;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 24px;
-  text-decoration: none;
-  color: var(--text);
-  transition: border-color 0.2s, transform 0.15s;
-}
-a.card:hover {
-  border-color: var(--blue);
-  transform: translateY(-2px);
-}
-.card-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 6px;
-}
-.card-icon { font-size: 1.5em; }
-.card-title { font-size: 1.15em; font-weight: 600; }
-.card-desc { color: var(--muted); font-size: 0.85em; }
-.card-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-.tag {
-  font-size: 0.72em;
-  padding: 2px 10px;
-  border-radius: 12px;
-  background: rgba(59, 130, 246, 0.1);
-  color: var(--blue);
-}
-footer {
-  margin-top: 48px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.75em;
-}
-footer a { color: var(--muted); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>diordes — Projectes</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Gate ── */
+        #gate {
+            text-align: center;
+            padding: 2rem;
+            max-width: 360px;
+            width: 100%;
+        }
+        #gate h1 { font-size: 1.4rem; margin-bottom: .3rem; color: #58a6ff; }
+        #gate .subtitle { font-size: .85rem; color: #8b949e; margin-bottom: 2rem; }
+        .pin-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .pin-dots .dot {
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            border: 2px solid #30363d;
+            background: transparent;
+            transition: all .15s;
+        }
+        .pin-dots .dot.filled { background: #58a6ff; border-color: #58a6ff; }
+        .pin-dots .dot.error  { background: #f85149; border-color: #f85149; }
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 260px;
+            margin: 0 auto 1rem;
+        }
+        .keypad button {
+            font-size: 1.4rem; padding: .7rem;
+            border: 1px solid #30363d; border-radius: 10px;
+            background: #161b22; color: #e6edf3;
+            cursor: pointer; transition: background .15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .keypad button:active { background: #30363d; }
+        .keypad button.empty { border: none; background: transparent; cursor: default; }
+        .keypad button.del { font-size: 1rem; }
+        .msg { font-size: .8rem; min-height: 1.2rem; margin-top: .5rem; }
+        .msg.error { color: #f85149; }
+        .msg.info  { color: #8b949e; }
+        .msg.ok    { color: #3fb950; }
+        .attempts { font-size: .75rem; color: #8b949e; margin-top: .3rem; }
+
+        /* ── PUK gate ── */
+        #puk-gate {
+            display: none; text-align: center;
+            padding: 2rem; max-width: 360px; width: 100%;
+        }
+        #puk-gate h1 { font-size: 1.4rem; color: #f0883e; margin-bottom: .3rem; }
+        #puk-gate .subtitle { font-size: .85rem; color: #8b949e; margin-bottom: 1.5rem; }
+        #puk-gate input {
+            width: 100%; padding: .8rem 1rem; font-size: 1rem;
+            border: 1px solid #30363d; border-radius: 8px;
+            background: #161b22; color: #e6edf3;
+            text-align: center; letter-spacing: 3px; margin-bottom: 1rem;
+        }
+        #puk-gate input:focus { outline: none; border-color: #f0883e; }
+        #puk-gate .btn {
+            display: inline-block; padding: .7rem 2rem; font-size: 1rem;
+            border: none; border-radius: 8px; cursor: pointer;
+            text-decoration: none; margin: .3rem;
+        }
+        #puk-gate .btn-primary { background: #f0883e; color: #fff; }
+        #puk-gate .btn-primary:active { background: #d2700e; }
+        #puk-gate .btn-secondary {
+            background: transparent; color: #8b949e;
+            border: 1px solid #30363d; font-size: .85rem;
+            padding: .5rem 1.2rem; margin-top: .8rem;
+        }
+        #puk-gate .btn-secondary:active { background: #161b22; }
+        #puk-gate .msg { margin-top: .8rem; }
+
+        /* ── Content ── */
+        #content {
+            display: none; padding: 2rem;
+            max-width: 600px; width: 100%;
+        }
+        #content h1 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #58a6ff; }
+        .project {
+            display: block; padding: 1rem 1.2rem; margin-bottom: .8rem;
+            background: #161b22; border: 1px solid #30363d;
+            border-radius: 10px; text-decoration: none; color: #e6edf3;
+            transition: border-color .2s;
+        }
+        .project:hover { border-color: #58a6ff; }
+        .project h2 { font-size: 1.1rem; margin-bottom: .3rem; color: #58a6ff; }
+        .project p  { font-size: .85rem; color: #8b949e; }
+        .footer { text-align: center; margin-top: 2rem; font-size: .8rem; }
+        .footer a { color: #8b949e; text-decoration: none; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .shake { animation: shake .4s ease; }
+    </style>
 </head>
 <body>
-<div class="container">
-  <h1>diordes</h1>
-  <p class="subtitle">Projectes</p>
 
-  <div class="projects">
-
-    <a class="card" href="Borsa/">
-      <div class="card-top">
-        <span class="card-icon">📈</span>
-        <span class="card-title">Borsa — Screener Híbrid</span>
-      </div>
-      <p class="card-desc">Screener d'accions amb quatre motors: ETF Momentum, Top 250 compost, SQAR i SMA1300. Dades actualitzades diàriament.</p>
-      <div class="card-tags">
-        <span class="tag">ETF</span>
-        <span class="tag">Momentum</span>
-        <span class="tag">SMA</span>
-        <span class="tag">SQAR</span>
-      </div>
-    </a>
-
-    <a class="card" href="Pisos/">
-      <div class="card-top">
-        <span class="card-icon">🏠</span>
-        <span class="card-title">Pisos — Buscador Semàfor LIB</span>
-      </div>
-      <p class="card-desc">Cercador multi-portal de pisos d'inversió amb anàlisi automàtica (mètode Libertad Inmobiliaria). Idealista, Fotocasa, bancs i més.</p>
-      <div class="card-tags">
-        <span class="tag">Inversió</span>
-        <span class="tag">Immobiliari</span>
-        <span class="tag">Multi-portal</span>
-      </div>
-    </a>
-
-    <a class="card" href="/farmacia-tools/">
-      <div class="card-top">
-        <span class="card-icon">💊</span>
-        <span class="card-title">Farmàcia Tools</span>
-      </div>
-      <p class="card-desc">Eines digitals per a la gestió de farmàcia: devolucions i més.</p>
-      <div class="card-tags">
-        <span class="tag">Farmàcia</span>
-        <span class="tag">Gestió</span>
-        <span class="tag">Devolucions</span>
-      </div>
-    </a>
-
-  </div>
-
-  <footer>
-    <a href="https://github.com/diordes">github.com/diordes</a>
-  </footer>
+<!-- ══ PIN Gate ══ -->
+<div id="gate">
+    <h1>🔒 Accés privat</h1>
+    <p class="subtitle">Introdueix el PIN</p>
+    <div class="pin-dots" id="dots">
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+    </div>
+    <div class="keypad">
+        <button onclick="addDigit('1')">1</button>
+        <button onclick="addDigit('2')">2</button>
+        <button onclick="addDigit('3')">3</button>
+        <button onclick="addDigit('4')">4</button>
+        <button onclick="addDigit('5')">5</button>
+        <button onclick="addDigit('6')">6</button>
+        <button onclick="addDigit('7')">7</button>
+        <button onclick="addDigit('8')">8</button>
+        <button onclick="addDigit('9')">9</button>
+        <button class="empty"></button>
+        <button onclick="addDigit('0')">0</button>
+        <button class="del" onclick="delDigit()">⌫</button>
+    </div>
+    <div class="msg" id="pin-msg"></div>
+    <div class="attempts" id="attempts-msg"></div>
 </div>
+
+<!-- ══ PUK Gate ══ -->
+<div id="puk-gate">
+    <h1>⚠️ PIN bloquejat</h1>
+    <p class="subtitle">Has fallat 3 cops. Introdueix el PUK per desbloquejar.</p>
+    <input type="password" id="puk-input" placeholder="PUK" autocomplete="off">
+    <br>
+    <button class="btn btn-primary" onclick="checkPuk()">Desbloquejar</button>
+    <div class="msg" id="puk-msg"></div>
+    <br>
+    <button class="btn btn-secondary" onclick="sendRecoveryEmail()">
+        📧 He oblidat el PUK — envia'm un email
+    </button>
+    <div class="msg" id="email-msg"></div>
+</div>
+
+<!-- ══ Contingut real ══ -->
+<div id="content">
+    <h1>diordes — Projectes</h1>
+    <a class="project" href="Borsa/">
+        <h2>📈 Borsa</h2>
+        <p>Screener d'accions amb quatre mètodes. Dades actualitzades diàriament.</p>
+    </a>
+    <a class="project" href="Pisos/">
+        <h2>🏠 Pisos</h2>
+        <p>Cercador multiportal de pisos d'inversió amb anàlisi automàtic.</p>
+    </a>
+    <a class="project" href="farmacia-tools/">
+        <h2>💊 Farmàcia Tools</h2>
+        <p>Eines digitals per a la gestió de la farmàcia.</p>
+    </a>
+    <div class="footer">
+        <a href="https://github.com/diordes">github.com/diordes</a>
+    </div>
+</div>
+
+<!-- EmailJS SDK (gratuït, 200 emails/mes) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+// ╔════════════════════════════════════════════════════════════════╗
+// ║  CONFIGURACIÓ                                                 ║
+// ║  1. Canvia PIN_HASH i PUK_HASH amb hash-generator.html       ║
+// ║  2. Configura EmailJS (veure instruccions)                    ║
+// ╚════════════════════════════════════════════════════════════════╝
+const PIN_HASH = '3304db31b14c555bea4791845912671a58a1c73ac055e0f133d83dcac2f1470d';
+const PUK_HASH = '43751b7e3ec704e34e15a5d311659595432cacd43e4bde216a2819d8bac1b2c0';
+
+// EmailJS — crea compte gratuït a emailjs.com i omple:
+const EMAILJS_PUBLIC_KEY  = '';   // Public Key (Account → API Keys)
+const EMAILJS_SERVICE_ID  = '';   // Service ID (Email Services)
+const EMAILJS_TEMPLATE_ID = '';   // Template ID (Email Templates)
+
+const MAX_PIN_ATTEMPTS = 3;
+
+// ── State ──
+let pin = '';
+let attempts = parseInt(localStorage.getItem('diordes_attempts') || '0');
+const dots = document.querySelectorAll('#dots .dot');
+
+// ── Init ──
+(function init() {
+    if (sessionStorage.getItem('diordes_auth') === 'ok') return showContent();
+    if (attempts >= MAX_PIN_ATTEMPTS) return showPukGate();
+    updateAttemptsMsg();
+})();
+
+// ── PIN ──
+function addDigit(d) {
+    if (pin.length >= 4) return;
+    pin += d;
+    updateDots();
+    if (pin.length === 4) setTimeout(checkPin, 150);
+}
+
+function delDigit() {
+    pin = pin.slice(0, -1);
+    updateDots();
+    setMsg('pin-msg', '', '');
+}
+
+function updateDots() {
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('filled', i < pin.length);
+        dot.classList.remove('error');
+    });
+}
+
+async function checkPin() {
+    const hash = await sha256(pin);
+    if (hash === PIN_HASH) {
+        localStorage.setItem('diordes_attempts', '0');
+        sessionStorage.setItem('diordes_auth', 'ok');
+        showContent();
+    } else {
+        attempts++;
+        localStorage.setItem('diordes_attempts', String(attempts));
+        dots.forEach(d => d.classList.add('error'));
+        const dotsEl = document.getElementById('dots');
+        dotsEl.classList.add('shake');
+        setTimeout(() => dotsEl.classList.remove('shake'), 400);
+
+        if (attempts >= MAX_PIN_ATTEMPTS) {
+            setMsg('pin-msg', 'PIN bloquejat.', 'error');
+            setTimeout(showPukGate, 800);
+        } else {
+            const left = MAX_PIN_ATTEMPTS - attempts;
+            setMsg('pin-msg', `PIN incorrecte. ${left} intent${left === 1 ? '' : 's'}.`, 'error');
+        }
+        pin = '';
+        setTimeout(updateDots, 600);
+        updateAttemptsMsg();
+    }
+}
+
+// ── PUK ──
+async function checkPuk() {
+    const val = document.getElementById('puk-input').value.trim();
+    if (!val) return;
+    const hash = await sha256(val);
+    if (hash === PUK_HASH) {
+        attempts = 0;
+        localStorage.setItem('diordes_attempts', '0');
+        sessionStorage.setItem('diordes_auth', 'ok');
+        showContent();
+    } else {
+        setMsg('puk-msg', 'PUK incorrecte.', 'error');
+        document.getElementById('puk-input').value = '';
+    }
+}
+
+document.getElementById('puk-input')
+    .addEventListener('keydown', e => { if (e.key === 'Enter') checkPuk(); });
+
+// ── Email recovery ──
+let emailCooldown = false;
+async function sendRecoveryEmail() {
+    if (emailCooldown) return;
+    if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
+        setMsg('email-msg', 'Email de recuperació no configurat.', 'error');
+        return;
+    }
+    emailCooldown = true;
+    setMsg('email-msg', 'Enviant...', 'info');
+    try {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            subject: '🔑 Recuperació PUK — diordes.github.io',
+            message: 'Has sol·licitat el PUK de recuperació per al teu site.'
+        });
+        setMsg('email-msg', '✅ Email enviat! Revisa la safata d\'entrada.', 'ok');
+        setTimeout(() => { emailCooldown = false; }, 60000);
+    } catch (err) {
+        setMsg('email-msg', 'Error enviant email. Revisa la configuració.', 'error');
+        emailCooldown = false;
+    }
+}
+
+// ── UI ──
+function showContent() {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('puk-gate').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+}
+
+function showPukGate() {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('puk-gate').style.display = 'block';
+    document.getElementById('puk-input').focus();
+}
+
+function setMsg(id, text, cls) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + cls;
+}
+
+function updateAttemptsMsg() {
+    const el = document.getElementById('attempts-msg');
+    if (attempts > 0 && attempts < MAX_PIN_ATTEMPTS) {
+        const left = MAX_PIN_ATTEMPTS - attempts;
+        el.textContent = `${left} intent${left === 1 ? '' : 's'}`;
+    } else { el.textContent = ''; }
+}
+
+async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+</script>
 </body>
 </html>
