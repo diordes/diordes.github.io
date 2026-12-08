@@ -8,49 +8,27 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0d1117;
-            color: #e6edf3;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #0d1117; color: #e6edf3;
+            min-height: 100vh; display: flex;
+            align-items: center; justify-content: center;
         }
-
-        /* ── Gate ── */
-        #gate {
-            text-align: center;
-            padding: 2rem;
-            max-width: 360px;
-            width: 100%;
-        }
+        #gate { text-align: center; padding: 2rem; max-width: 360px; width: 100%; }
         #gate h1 { font-size: 1.4rem; margin-bottom: .3rem; color: #58a6ff; }
         #gate .subtitle { font-size: .85rem; color: #8b949e; margin-bottom: 2rem; }
-        .pin-dots {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 1.5rem;
-        }
+        .pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 1.5rem; }
         .pin-dots .dot {
-            width: 14px; height: 14px;
-            border-radius: 50%;
-            border: 2px solid #30363d;
-            background: transparent;
-            transition: all .15s;
+            width: 14px; height: 14px; border-radius: 50%;
+            border: 2px solid #30363d; background: transparent; transition: all .15s;
         }
         .pin-dots .dot.filled { background: #58a6ff; border-color: #58a6ff; }
         .pin-dots .dot.error  { background: #f85149; border-color: #f85149; }
         .keypad {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            max-width: 260px;
-            margin: 0 auto 1rem;
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 10px; max-width: 260px; margin: 0 auto 1rem;
         }
         .keypad button {
-            font-size: 1.4rem; padding: .7rem;
-            border: 1px solid #30363d; border-radius: 10px;
-            background: #161b22; color: #e6edf3;
+            font-size: 1.4rem; padding: .7rem; border: 1px solid #30363d;
+            border-radius: 10px; background: #161b22; color: #e6edf3;
             cursor: pointer; transition: background .15s;
             -webkit-tap-highlight-color: transparent;
         }
@@ -63,11 +41,7 @@
         .msg.ok    { color: #3fb950; }
         .attempts { font-size: .75rem; color: #8b949e; margin-top: .3rem; }
 
-        /* ── PUK gate ── */
-        #puk-gate {
-            display: none; text-align: center;
-            padding: 2rem; max-width: 360px; width: 100%;
-        }
+        #puk-gate { display: none; text-align: center; padding: 2rem; max-width: 360px; width: 100%; }
         #puk-gate h1 { font-size: 1.4rem; color: #f0883e; margin-bottom: .3rem; }
         #puk-gate .subtitle { font-size: .85rem; color: #8b949e; margin-bottom: 1.5rem; }
         #puk-gate input {
@@ -77,26 +51,21 @@
             text-align: center; letter-spacing: 3px; margin-bottom: 1rem;
         }
         #puk-gate input:focus { outline: none; border-color: #f0883e; }
-        #puk-gate .btn {
+        .btn {
             display: inline-block; padding: .7rem 2rem; font-size: 1rem;
             border: none; border-radius: 8px; cursor: pointer;
             text-decoration: none; margin: .3rem;
         }
-        #puk-gate .btn-primary { background: #f0883e; color: #fff; }
-        #puk-gate .btn-primary:active { background: #d2700e; }
-        #puk-gate .btn-secondary {
+        .btn-primary { background: #f0883e; color: #fff; }
+        .btn-primary:active { background: #d2700e; }
+        .btn-secondary {
             background: transparent; color: #8b949e;
             border: 1px solid #30363d; font-size: .85rem;
             padding: .5rem 1.2rem; margin-top: .8rem;
         }
-        #puk-gate .btn-secondary:active { background: #161b22; }
-        #puk-gate .msg { margin-top: .8rem; }
+        .btn-secondary:active { background: #161b22; }
 
-        /* ── Content ── */
-        #content {
-            display: none; padding: 2rem;
-            max-width: 600px; width: 100%;
-        }
+        #content { display: none; padding: 2rem; max-width: 600px; width: 100%; }
         #content h1 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #58a6ff; }
         .project {
             display: block; padding: 1rem 1.2rem; margin-bottom: .8rem;
@@ -110,12 +79,36 @@
         .footer { text-align: center; margin-top: 2rem; font-size: .8rem; }
         .footer a { color: #8b949e; text-decoration: none; }
 
+        #admin-toggle {
+            display: block; margin: 1.5rem auto 0; padding: .5rem 1rem;
+            font-size: .85rem; background: transparent; color: #8b949e;
+            border: 1px solid #30363d; border-radius: 8px; cursor: pointer;
+        }
+        #admin-toggle:active { background: #161b22; }
+        #admin-panel {
+            display: none; margin-top: 1.5rem; padding: 1.2rem;
+            background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+        }
+        #admin-panel h3 { font-size: 1rem; color: #f0883e; margin-bottom: 1rem; text-align: center; }
+        #admin-panel label { display: block; font-size: .85rem; margin-bottom: .3rem; }
+        #admin-panel input {
+            width: 100%; padding: .6rem .8rem; font-size: .95rem;
+            border: 1px solid #30363d; border-radius: 6px;
+            background: #0d1117; color: #e6edf3; margin-bottom: 1rem;
+        }
+        #admin-panel input:focus { outline: none; border-color: #58a6ff; }
+        .admin-btn {
+            display: block; width: 100%; padding: .7rem; font-size: .95rem;
+            border: none; border-radius: 8px; cursor: pointer;
+            background: #238636; color: #fff;
+        }
+        .admin-btn:active { background: #1a7f37; }
+        .admin-info { font-size: .8rem; color: #8b949e; text-align: center; margin-top: .8rem; line-height: 1.4; }
+
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-8px); }
-            40% { transform: translateX(8px); }
-            60% { transform: translateX(-6px); }
-            80% { transform: translateX(6px); }
+            20% { transform: translateX(-8px); } 40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); } 80% { transform: translateX(6px); }
         }
         .shake { animation: shake .4s ease; }
     </style>
@@ -157,9 +150,7 @@
     <button class="btn btn-primary" onclick="checkPuk()">Desbloquejar</button>
     <div class="msg" id="puk-msg"></div>
     <br>
-    <button class="btn btn-secondary" onclick="sendRecoveryEmail()">
-        📧 He oblidat el PUK — envia'm un email
-    </button>
+    <button class="btn btn-secondary" onclick="rememberPuk()">📧 No recordo el PUK</button>
     <div class="msg" id="email-msg"></div>
 </div>
 
@@ -178,63 +169,52 @@
         <h2>💊 Farmàcia Tools</h2>
         <p>Eines digitals per a la gestió de la farmàcia.</p>
     </a>
+
+    <button id="admin-toggle" onclick="toggleAdmin()">⚙️ Canviar PIN / PUK</button>
+    <div id="admin-panel">
+        <h3>🔐 Canviar claus</h3>
+        <label>Nou PIN (4 dígits)</label>
+        <input type="text" id="new-pin" placeholder="p.ex. 7291" maxlength="10" autocomplete="off">
+        <label>Nou PUK (qualsevol text)</label>
+        <input type="text" id="new-puk" placeholder="p.ex. RecuperaMeow42" autocomplete="off">
+        <button class="admin-btn" onclick="changeKeys()">📧 Envia'm les noves claus per email</button>
+        <div class="msg" id="admin-msg"></div>
+        <p class="admin-info">
+            S'obrirà el teu correu amb les noves claus i els hashos.<br>
+            Envia'l a tu mateix com a recordatori.<br>
+            Després actualitza els hashos a l'index.html del repo.
+        </p>
+    </div>
+
     <div class="footer">
         <a href="https://github.com/diordes">github.com/diordes</a>
     </div>
 </div>
 
-<!-- EmailJS SDK (gratuït, 200 emails/mes) -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
 <script>
-// ╔════════════════════════════════════════════════════════════════╗
-// ║  CONFIGURACIÓ                                                 ║
-// ║  1. Canvia PIN_HASH i PUK_HASH amb hash-generator.html       ║
-// ║  2. Configura EmailJS (veure instruccions)                    ║
-// ╚════════════════════════════════════════════════════════════════╝
 const PIN_HASH = '3304db31b14c555bea4791845912671a58a1c73ac055e0f133d83dcac2f1470d';
 const PUK_HASH = '43751b7e3ec704e34e15a5d311659595432cacd43e4bde216a2819d8bac1b2c0';
-
-// EmailJS — crea compte gratuït a emailjs.com i omple:
-const EMAILJS_PUBLIC_KEY  = '';   // Public Key (Account → API Keys)
-const EMAILJS_SERVICE_ID  = '';   // Service ID (Email Services)
-const EMAILJS_TEMPLATE_ID = '';   // Template ID (Email Templates)
-
 const MAX_PIN_ATTEMPTS = 3;
 
-// ── State ──
 let pin = '';
 let attempts = parseInt(localStorage.getItem('diordes_attempts') || '0');
 const dots = document.querySelectorAll('#dots .dot');
 
-// ── Init ──
 (function init() {
     if (sessionStorage.getItem('diordes_auth') === 'ok') return showContent();
     if (attempts >= MAX_PIN_ATTEMPTS) return showPukGate();
     updateAttemptsMsg();
 })();
 
-// ── PIN ──
 function addDigit(d) {
     if (pin.length >= 4) return;
-    pin += d;
-    updateDots();
+    pin += d; updateDots();
     if (pin.length === 4) setTimeout(checkPin, 150);
 }
-
-function delDigit() {
-    pin = pin.slice(0, -1);
-    updateDots();
-    setMsg('pin-msg', '', '');
-}
-
+function delDigit() { pin = pin.slice(0, -1); updateDots(); setMsg('pin-msg', '', ''); }
 function updateDots() {
-    dots.forEach((dot, i) => {
-        dot.classList.toggle('filled', i < pin.length);
-        dot.classList.remove('error');
-    });
+    dots.forEach((dot, i) => { dot.classList.toggle('filled', i < pin.length); dot.classList.remove('error'); });
 }
-
 async function checkPin() {
     const hash = await sha256(pin);
     if (hash === PIN_HASH) {
@@ -248,7 +228,6 @@ async function checkPin() {
         const dotsEl = document.getElementById('dots');
         dotsEl.classList.add('shake');
         setTimeout(() => dotsEl.classList.remove('shake'), 400);
-
         if (attempts >= MAX_PIN_ATTEMPTS) {
             setMsg('pin-msg', 'PIN bloquejat.', 'error');
             setTimeout(showPukGate, 800);
@@ -262,12 +241,10 @@ async function checkPin() {
     }
 }
 
-// ── PUK ──
 async function checkPuk() {
     const val = document.getElementById('puk-input').value.trim();
     if (!val) return;
-    const hash = await sha256(val);
-    if (hash === PUK_HASH) {
+    if (await sha256(val) === PUK_HASH) {
         attempts = 0;
         localStorage.setItem('diordes_attempts', '0');
         sessionStorage.setItem('diordes_auth', 'ok');
@@ -277,53 +254,53 @@ async function checkPuk() {
         document.getElementById('puk-input').value = '';
     }
 }
+document.getElementById('puk-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkPuk(); });
 
-document.getElementById('puk-input')
-    .addEventListener('keydown', e => { if (e.key === 'Enter') checkPuk(); });
-
-// ── Email recovery ──
-let emailCooldown = false;
-async function sendRecoveryEmail() {
-    if (emailCooldown) return;
-    if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
-        setMsg('email-msg', 'Email de recuperació no configurat.', 'error');
-        return;
-    }
-    emailCooldown = true;
-    setMsg('email-msg', 'Enviant...', 'info');
-    try {
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-            subject: '🔑 Recuperació PUK — diordes.github.io',
-            message: 'Has sol·licitat el PUK de recuperació per al teu site.'
-        });
-        setMsg('email-msg', '✅ Email enviat! Revisa la safata d\'entrada.', 'ok');
-        setTimeout(() => { emailCooldown = false; }, 60000);
-    } catch (err) {
-        setMsg('email-msg', 'Error enviant email. Revisa la configuració.', 'error');
-        emailCooldown = false;
-    }
+function rememberPuk() {
+    const subject = encodeURIComponent('🔑 PIN/PUK diordes.github.io');
+    const body = encodeURIComponent('Busco el meu PUK. Reenviar-me el correu original amb les claus.');
+    window.open('mailto:?subject=' + subject + '&body=' + body);
+    setMsg('email-msg', 'S\'ha obert el correu — busca un email anterior amb aquest assumpte.', 'info');
 }
 
-// ── UI ──
+function toggleAdmin() {
+    const p = document.getElementById('admin-panel');
+    p.style.display = p.style.display === 'block' ? 'none' : 'block';
+}
+
+async function changeKeys() {
+    const newPin = document.getElementById('new-pin').value.trim();
+    const newPuk = document.getElementById('new-puk').value.trim();
+    if (!newPin && !newPuk) { setMsg('admin-msg', 'Escriu almenys un valor nou.', 'error'); return; }
+
+    let body = '🔑 Recordatori de claus — diordes.github.io\n\n';
+    if (newPin) {
+        body += 'PIN: ' + newPin + '\nHash PIN: ' + await sha256(newPin) + '\n\n';
+    }
+    if (newPuk) {
+        body += 'PUK: ' + newPuk + '\nHash PUK: ' + await sha256(newPuk) + '\n\n';
+    }
+    body += '---\nEdita index.html: https://github.com/diordes/diordes.github.io/edit/main/index.html\n';
+
+    const subject = encodeURIComponent('🔑 PIN/PUK diordes.github.io');
+    window.open('mailto:?subject=' + subject + '&body=' + encodeURIComponent(body));
+    setMsg('admin-msg', '✅ S\'ha obert el correu. Envia\'l a tu mateix!', 'ok');
+}
+
 function showContent() {
     document.getElementById('gate').style.display = 'none';
     document.getElementById('puk-gate').style.display = 'none';
     document.getElementById('content').style.display = 'block';
 }
-
 function showPukGate() {
     document.getElementById('gate').style.display = 'none';
     document.getElementById('puk-gate').style.display = 'block';
     document.getElementById('puk-input').focus();
 }
-
 function setMsg(id, text, cls) {
     const el = document.getElementById(id);
-    el.textContent = text;
-    el.className = 'msg ' + cls;
+    el.textContent = text; el.className = 'msg ' + cls;
 }
-
 function updateAttemptsMsg() {
     const el = document.getElementById('attempts-msg');
     if (attempts > 0 && attempts < MAX_PIN_ATTEMPTS) {
@@ -331,7 +308,6 @@ function updateAttemptsMsg() {
         el.textContent = `${left} intent${left === 1 ? '' : 's'}`;
     } else { el.textContent = ''; }
 }
-
 async function sha256(str) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
