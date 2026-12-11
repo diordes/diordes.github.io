@@ -1,6 +1,6 @@
 {
-  "data": "2026-12-09",
-  "generatedAt": "2026-12-10T07:06:12",
+  "data": "2026-12-10",
+  "generatedAt": "2026-12-11T08:40:51",
   "fred": {
     "t10y3m": null,
     "oas": null
@@ -22,117 +22,178 @@
     {
       "etf": "HC",
       "ticker": "XLV",
-      "mom1m": -2.4,
-      "mom3m": 10.77,
-      "mom6m": 19.9,
-      "mom12m": 24.62,
-      "score": 13.22,
+      "mom1m": -4.89,
+      "mom3m": 8.85,
+      "mom6m": 18.5,
+      "mom12m": 20.05,
+      "score": 10.63,
       "inExp": true,
       "inDef": true,
       "isTop3": true,
       "ucitsTicker": "XDWH.DE",
       "ucitsIsin": "IE00BM67HK77",
       "ucitsName": "Xtrackers MSCI World HC Acc",
-      "lastPrice": 183.80999755859375
+      "lastPrice": 179.63999938964844
     },
     {
       "etf": "ENRG",
       "ticker": "XLE",
-      "mom1m": 1.42,
-      "mom3m": -3.24,
-      "mom6m": 10.91,
-      "mom12m": 41.38,
-      "score": 12.62,
+      "mom1m": -0.68,
+      "mom3m": -4.27,
+      "mom6m": 7.48,
+      "mom12m": 37.62,
+      "score": 10.04,
       "inExp": true,
       "inDef": true,
       "isTop3": true,
       "ucitsTicker": "IUES.DE",
       "ucitsIsin": "IE00B42NKQ00",
       "ucitsName": "iShares S&P 500 Energy Acc",
-      "lastPrice": 62.81999969482422
+      "lastPrice": 61.790000915527344
     },
     {
       "etf": "STAP",
       "ticker": "XLP",
-      "mom1m": 0.55,
-      "mom3m": 10.77,
-      "mom6m": 10.14,
-      "mom12m": 20.4,
-      "score": 10.46,
+      "mom1m": -1.23,
+      "mom3m": 8.92,
+      "mom6m": 6.6,
+      "mom12m": 18.1,
+      "score": 8.1,
       "inExp": false,
       "inDef": true,
       "isTop3": true,
       "ucitsTicker": "XDWS.DE",
       "ucitsIsin": "IE00BM67HN09",
       "ucitsName": "Xtrackers MSCI World Staples Acc",
-      "lastPrice": 91.38999938964844
+      "lastPrice": 89.91000366210938
     },
     {
       "etf": "UTIL",
       "ticker": "XLU",
-      "mom1m": -0.16,
-      "mom3m": 2.57,
-      "mom6m": 0.78,
-      "mom12m": 5.19,
-      "score": 2.09,
+      "mom1m": -1.94,
+      "mom3m": 1.59,
+      "mom6m": -1.2,
+      "mom12m": 3.21,
+      "score": 0.42,
       "inExp": false,
       "inDef": true,
       "isTop3": false,
       "ucitsTicker": "XDWU.DE",
       "ucitsIsin": "IE00BM67HQ30",
       "ucitsName": "Xtrackers MSCI World Utilities Acc",
-      "lastPrice": 43.720001220703125
+      "lastPrice": 42.880001068115234
+    },
+    {
+      "etf": "QQQ",
+      "ticker": "QQQ",
+      "mom1m": -6.25,
+      "mom3m": -10.64,
+      "mom6m": -8.61,
+      "mom12m": 1.27,
+      "score": -6.06,
+      "inExp": true,
+      "inDef": false,
+      "isTop3": false,
+      "ucitsTicker": "EQQB.DE",
+      "ucitsIsin": "IE00BFZXGZ54",
+      "ucitsName": "Invesco Nasdaq 100 UCITS Acc",
+      "lastPrice": 632.5999755859375
     },
     {
       "etf": "TECH",
       "ticker": "XLK",
-      "mom1m": -5.86,
-      "mom3m": -14.27,
-      "mom6m": -10.8,
-      "mom12m": 9.24,
-      "score": -5.42,
+      "mom1m": -8.71,
+      "mom3m": -16.65,
+      "mom6m": -12.49,
+      "mom12m": 4.21,
+      "score": -8.41,
       "inExp": true,
       "inDef": false,
       "isTop3": false,
       "ucitsTicker": "QDVE.DE",
       "ucitsIsin": "IE00B3WJKG14",
       "ucitsName": "iShares S&P 500 IT Sector Acc",
-      "lastPrice": 160.8699951171875
+      "lastPrice": 154.1999969482422
     },
     {
       "etf": "GOLD",
       "ticker": "GLD",
-      "mom1m": -7.07,
-      "mom3m": -12.55,
-      "mom6m": -9.74,
-      "mom12m": -8.95,
-      "score": -9.58,
+      "mom1m": -8.45,
+      "mom3m": -14.69,
+      "mom6m": -9.73,
+      "mom12m": -13.09,
+      "score": -11.49,
       "inExp": false,
       "inDef": true,
       "isTop3": false,
       "ucitsTicker": "8PSG.DE",
       "ucitsIsin": "IE00B579F325",
       "ucitsName": "Invesco Physical Gold ETC",
-      "lastPrice": 352.7099914550781
+      "lastPrice": 338.1400146484375
     },
     {
       "etf": "SEMI",
       "ticker": "SMH",
-      "mom1m": -10.6,
-      "mom3m": -24.12,
-      "mom6m": -26.27,
-      "mom12m": 18.46,
-      "score": -10.63,
+      "mom1m": -14.5,
+      "mom3m": -26.2,
+      "mom6m": -27.57,
+      "mom12m": 10.87,
+      "score": -14.35,
       "inExp": true,
       "inDef": false,
       "isTop3": false,
       "ucitsTicker": "SMH",
       "ucitsIsin": "IE00BMC38736",
       "ucitsName": "VanEck Semiconductor UCITS",
-      "lastPrice": 435.760009765625
+      "lastPrice": 413.489990234375
     }
   ],
   "evolution": [
+    {
+      "date": "2026-12-10",
+      "topExp": [
+        {
+          "etf": "HC",
+          "score": 10.63
+        },
+        {
+          "etf": "ENRG",
+          "score": 10.04
+        },
+        {
+          "etf": "QQQ",
+          "score": -6.06
+        }
+      ],
+      "topDef": [
+        {
+          "etf": "HC",
+          "score": 10.63
+        },
+        {
+          "etf": "ENRG",
+          "score": 10.04
+        },
+        {
+          "etf": "STAP",
+          "score": 8.1
+        }
+      ],
+      "topHibrid": [
+        {
+          "etf": "HC",
+          "score": 10.63
+        },
+        {
+          "etf": "ENRG",
+          "score": 10.04
+        },
+        {
+          "etf": "STAP",
+          "score": 8.1
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "topExp": [
@@ -267,55 +328,10 @@
           "score": 11.5
         }
       ]
-    },
-    {
-      "date": "2026-12-04",
-      "topExp": [
-        {
-          "etf": "HC",
-          "score": 12.91
-        },
-        {
-          "etf": "ENRG",
-          "score": 11.66
-        },
-        {
-          "etf": "QQQ",
-          "score": -5.05
-        }
-      ],
-      "topDef": [
-        {
-          "etf": "HC",
-          "score": 12.91
-        },
-        {
-          "etf": "STAP",
-          "score": 11.68
-        },
-        {
-          "etf": "ENRG",
-          "score": 11.66
-        }
-      ],
-      "topHibrid": [
-        {
-          "etf": "HC",
-          "score": 12.91
-        },
-        {
-          "etf": "STAP",
-          "score": 11.68
-        },
-        {
-          "etf": "ENRG",
-          "score": 11.66
-        }
-      ]
     }
   ],
   "forces": {
-    "avgExp": 2.45,
-    "avgDef": 5.76
+    "avgExp": -1.63,
+    "avgDef": 3.54
   }
 }
