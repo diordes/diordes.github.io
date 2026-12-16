@@ -1,14 +1,14 @@
 {
-  "data": "2026-12-14",
-  "generatedAt": "2026-12-15T13:25:25",
+  "data": "2026-12-15",
+  "generatedAt": "2026-12-16T08:07:26",
   "fred": {
     "t10y3m": {
-      "value": 0.47,
-      "date": "2026-12-14"
+      "value": 0.45,
+      "date": "2026-12-15"
     },
     "oas": {
-      "value": 3.8,
-      "date": "2026-12-11"
+      "value": 3.85,
+      "date": "2026-12-14"
     }
   },
   "thresholds": {
@@ -22,7 +22,7 @@
   "top3": [
     "HC",
     "ENRG",
-    "TECH"
+    "QQQ"
   ],
   "ranking": [
     {
@@ -90,6 +90,22 @@
       "lastPrice": 42.150001525878906
     },
     {
+      "etf": "QQQ",
+      "ticker": "QQQ",
+      "mom1m": -7.07,
+      "mom3m": -10.82,
+      "mom6m": -12.23,
+      "mom12m": 3.45,
+      "score": -6.67,
+      "inExp": true,
+      "inDef": false,
+      "isTop3": true,
+      "ucitsTicker": "EQQB.DE",
+      "ucitsIsin": "IE00BFZXGZ54",
+      "ucitsName": "Invesco Nasdaq 100 UCITS Acc",
+      "lastPrice": 631.7999877929688
+    },
+    {
       "etf": "TECH",
       "ticker": "XLK",
       "mom1m": -10.04,
@@ -99,7 +115,7 @@
       "score": -9.14,
       "inExp": true,
       "inDef": false,
-      "isTop3": true,
+      "isTop3": false,
       "ucitsTicker": "QDVE.DE",
       "ucitsIsin": "IE00B3WJKG14",
       "ucitsName": "iShares S&P 500 IT Sector Acc",
@@ -139,6 +155,51 @@
     }
   ],
   "evolution": [
+    {
+      "date": "2026-12-15",
+      "topExp": [
+        {
+          "etf": "HC",
+          "score": 8.98
+        },
+        {
+          "etf": "ENRG",
+          "score": 3.72
+        },
+        {
+          "etf": "QQQ",
+          "score": -6.67
+        }
+      ],
+      "topDef": [
+        {
+          "etf": "HC",
+          "score": 8.98
+        },
+        {
+          "etf": "STAP",
+          "score": 5.74
+        },
+        {
+          "etf": "ENRG",
+          "score": 3.72
+        }
+      ],
+      "topHibrid": [
+        {
+          "etf": "HC",
+          "score": 8.98
+        },
+        {
+          "etf": "STAP",
+          "score": 5.74
+        },
+        {
+          "etf": "ENRG",
+          "score": 3.72
+        }
+      ]
+    },
     {
       "date": "2026-12-14",
       "topExp": [
@@ -273,55 +334,10 @@
           "score": 8.1
         }
       ]
-    },
-    {
-      "date": "2026-12-09",
-      "topExp": [
-        {
-          "etf": "HC",
-          "score": 13.22
-        },
-        {
-          "etf": "ENRG",
-          "score": 12.62
-        },
-        {
-          "etf": "TECH",
-          "score": -5.42
-        }
-      ],
-      "topDef": [
-        {
-          "etf": "HC",
-          "score": 13.22
-        },
-        {
-          "etf": "ENRG",
-          "score": 12.62
-        },
-        {
-          "etf": "STAP",
-          "score": 10.46
-        }
-      ],
-      "topHibrid": [
-        {
-          "etf": "HC",
-          "score": 13.22
-        },
-        {
-          "etf": "ENRG",
-          "score": 12.62
-        },
-        {
-          "etf": "STAP",
-          "score": 10.46
-        }
-      ]
     }
   ],
   "forces": {
-    "avgExp": -2.47,
+    "avgExp": -3.31,
     "avgDef": 0.97
   }
 }
