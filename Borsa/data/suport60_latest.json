@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T15:54:07",
-  "date": "2026-12-15",
+  "generatedAt": "2026-12-16T09:40:57",
+  "date": "2026-12-16",
   "params": {
     "support_window": 60,
     "support_threshold": 0.05,
@@ -26,9 +26,9 @@
     "current_price": 192.96,
     "pl_pct": -0.88,
     "support": 196.33,
-    "bdays_held": 4,
+    "bdays_held": 5,
     "hold_days": 5,
-    "ready_to_sell": false,
+    "ready_to_sell": true,
     "sell_date": "2026-12-15"
   },
   "signals": [
