@@ -1,6 +1,6 @@
 {
   "data": "2026-12-22",
-  "generatedAt": "2026-12-22T22:15:58",
+  "generatedAt": "2026-12-22T22:39:30",
   "fred": {
     "t10y3m": {
       "value": 0.57,
@@ -104,6 +104,22 @@
       "ucitsIsin": "IE00BFZXGZ54",
       "ucitsName": "Invesco Nasdaq 100 UCITS Acc",
       "lastPrice": 669.1900024414062
+    },
+    {
+      "etf": "TECH",
+      "ticker": "XLK",
+      "mom1m": 10.72,
+      "mom3m": -15.94,
+      "mom6m": -14.03,
+      "mom12m": 14.07,
+      "score": -1.3,
+      "inExp": true,
+      "inDef": false,
+      "isTop3": false,
+      "ucitsTicker": "QDVE.DE",
+      "ucitsIsin": "IE00B3WJKG14",
+      "ucitsName": "iShares S&P 500 IT Sector Acc",
+      "lastPrice": 164.74000549316406
     },
     {
       "etf": "SEMI",
@@ -321,7 +337,7 @@
     }
   ],
   "forces": {
-    "avgExp": 4.86,
+    "avgExp": 3.63,
     "avgDef": 4.83
   }
 }
