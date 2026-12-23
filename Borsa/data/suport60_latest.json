@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T02:58:11",
-  "date": "2026-12-22",
+  "generatedAt": "2026-12-23T01:54:37",
+  "date": "2026-12-23",
   "params": {
     "support_window": 60,
     "support_threshold": 0.05,
@@ -13,9 +13,9 @@
     "universe_size": 137
   },
   "market": {
-    "total_stocks": 135,
-    "above_sma50": 47,
-    "pct_above_sma50": 34.8
+    "total_stocks": 134,
+    "above_sma50": 46,
+    "pct_above_sma50": 34.3
   },
   "model_position": {
     "sym": "NVDA",
@@ -26,9 +26,9 @@
     "current_price": 141.44,
     "pl_pct": 18.64,
     "support": 123.62,
-    "bdays_held": 4,
+    "bdays_held": 5,
     "hold_days": 5,
-    "ready_to_sell": false,
+    "ready_to_sell": true,
     "sell_date": "2026-12-22"
   },
   "signals": [
