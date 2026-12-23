@@ -1,6 +1,6 @@
 {
   "data": "2026-12-22",
-  "generatedAt": "2026-12-22T23:45:43",
+  "generatedAt": "2026-12-23T00:12:33",
   "fred": {
     "t10y3m": {
       "value": 0.57,
@@ -20,11 +20,27 @@
   "modeLabel": "HÍBRID-A8 (Tots 8 ETFs)",
   "dca": 10000,
   "top3": [
+    "ENRG",
     "HC",
-    "STAP",
-    "UTIL"
+    "STAP"
   ],
   "ranking": [
+    {
+      "etf": "ENRG",
+      "ticker": "XLE",
+      "mom1m": 2.23,
+      "mom3m": 0.13,
+      "mom6m": 15.11,
+      "mom12m": 42.7,
+      "score": 15.04,
+      "inExp": true,
+      "inDef": true,
+      "isTop3": true,
+      "ucitsTicker": "IUES.DE",
+      "ucitsIsin": "IE00B42NKQ00",
+      "ucitsName": "iShares S&P 500 Energy Acc",
+      "lastPrice": 61.45000076293945
+    },
     {
       "etf": "HC",
       "ticker": "XLV",
@@ -67,7 +83,7 @@
       "score": 2.81,
       "inExp": false,
       "inDef": true,
-      "isTop3": true,
+      "isTop3": false,
       "ucitsTicker": "XDWU.DE",
       "ucitsIsin": "IE00BM67HQ30",
       "ucitsName": "Xtrackers MSCI World Utilities Acc",
@@ -143,44 +159,44 @@
       "date": "2026-12-22",
       "topExp": [
         {
+          "etf": "ENRG",
+          "score": 15.04
+        },
+        {
           "etf": "HC",
           "score": 10.86
         },
         {
           "etf": "QQQ",
           "score": -0.15
-        },
-        {
-          "etf": "TECH",
-          "score": -1.3
         }
       ],
       "topDef": [
         {
+          "etf": "ENRG",
+          "score": 15.04
+        },
+        {
           "etf": "HC",
           "score": 10.86
         },
         {
           "etf": "STAP",
           "score": 7.68
-        },
-        {
-          "etf": "UTIL",
-          "score": 2.81
         }
       ],
       "topHibrid": [
         {
+          "etf": "ENRG",
+          "score": 15.04
+        },
+        {
           "etf": "HC",
           "score": 10.86
         },
         {
           "etf": "STAP",
           "score": 7.68
-        },
-        {
-          "etf": "UTIL",
-          "score": 2.81
         }
       ]
     },
@@ -321,7 +337,7 @@
     }
   ],
   "forces": {
-    "avgExp": 0.77,
-    "avgDef": 2.27
+    "avgExp": 3.63,
+    "avgDef": 4.83
   }
 }
