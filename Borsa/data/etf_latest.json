@@ -1,6 +1,6 @@
 {
   "data": "2026-12-24",
-  "generatedAt": "2026-12-24T22:06:01",
+  "generatedAt": "2026-12-25T22:01:42",
   "fred": {
     "t10y3m": {
       "value": 0.58,
@@ -120,22 +120,6 @@
       "ucitsIsin": "IE00B3WJKG14",
       "ucitsName": "iShares S&P 500 IT Sector Acc",
       "lastPrice": 167.55999755859375
-    },
-    {
-      "etf": "SEMI",
-      "ticker": "SMH",
-      "mom1m": 5.41,
-      "mom3m": -25.09,
-      "mom6m": -27.32,
-      "mom12m": 23.52,
-      "score": -5.87,
-      "inExp": true,
-      "inDef": false,
-      "isTop3": false,
-      "ucitsTicker": "SMH",
-      "ucitsIsin": "IE00BMC38736",
-      "ucitsName": "VanEck Semiconductor UCITS",
-      "lastPrice": 448.6499938964844
     },
     {
       "etf": "GOLD",
@@ -337,7 +321,7 @@
     }
   ],
   "forces": {
-    "avgExp": 4.44,
+    "avgExp": 7.02,
     "avgDef": 5.73
   }
 }
