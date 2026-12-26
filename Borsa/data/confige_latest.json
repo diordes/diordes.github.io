@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T03:42:26",
-  "date": "2026-12-25",
+  "generatedAt": "2026-12-26T03:30:47",
+  "date": "2026-12-26",
   "params": {
     "sma_period": 200,
     "atr_period": 20,
@@ -31,7 +31,7 @@
       "stop_loss": 131.27,
       "atr20": 6.73,
       "pl_pct": 52.59,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 0.0
     },
@@ -45,7 +45,7 @@
       "stop_loss": 219.26,
       "atr20": 9.63,
       "pl_pct": 13.8,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 2.13
     },
@@ -59,7 +59,7 @@
       "stop_loss": 194.05,
       "atr20": 8.66,
       "pl_pct": 26.49,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 0.0
     },
@@ -73,7 +73,7 @@
       "stop_loss": 188.25,
       "atr20": 9.92,
       "pl_pct": 52.56,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 0.0
     },
@@ -87,7 +87,7 @@
       "stop_loss": 239.24,
       "atr20": 14.57,
       "pl_pct": 23.13,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 4.41
     },
@@ -101,7 +101,7 @@
       "stop_loss": 349.58,
       "atr20": 11.83,
       "pl_pct": 3.09,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 3.61
     },
@@ -115,7 +115,7 @@
       "stop_loss": 351.39,
       "atr20": 11.28,
       "pl_pct": 12.58,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 0.48
     },
@@ -129,7 +129,7 @@
       "stop_loss": 311.32,
       "atr20": 10.43,
       "pl_pct": 3.48,
-      "days_held": 30,
+      "days_held": 31,
       "date": "2026-12-24",
       "pb_pct": 1.88
     }
