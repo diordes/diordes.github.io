@@ -1,0 +1,36 @@
+name: Fix ETF Screener
+on: workflow_dispatch
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixes
+        run: |
+          python3 << 'PYEOF'
+          c = open('Borsa/index.html').read()
+          c = c.replace('polls>32', 'polls>40', 1)
+          c = c.replace('if(!j.data)return;', 'if(!j.generatedAt)return;', 1)
+          c = c.replace(
+            'new Date(j.data).getTime(),ld=ETF._lastDataDate?new Date(ETF._lastDataDate).getTime():0;',
+            'new Date(j.generatedAt).getTime(),ld=ETF._lastGen?new Date(ETF._lastGen).getTime():0;', 1)
+          c = c.replace(
+            'ETF._lastData=j;ETF._lastDataDate=j.data;saveEtf();',
+            'ETF._lastData=j;ETF._lastDataDate=j.data;ETF._lastGen=j.generatedAt;saveEtf();', 1)
+          c = c.replace(
+            'ETF._lastDataDate=data.data;saveEtf();',
+            'ETF._lastDataDate=data.data;ETF._lastGen=data.generatedAt;saveEtf();', 1)
+          open('Borsa/index.html', 'w').write(c)
+          v = open('Borsa/index.html').read()
+          assert 'polls>40' in v and 'polls>32' not in v
+          assert 'if(!j.generatedAt)return;' in v
+          assert 'ETF._lastGen' in v
+          print('All 4 fixes applied and verified!')
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Borsa/index.html
+          git commit -m "Fix ETF screener: use generatedAt instead of data for polling"
+          git push
