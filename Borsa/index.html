@@ -1858,13 +1858,13 @@ async function runEtfScreener(){
       toast('✅ ETF Screener llançat!');
       btn.innerHTML='⏳ Executant…';
       let polls=0;const poll=setInterval(async()=>{
-        polls++;if(polls>32){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar Screener';toast('⏱️ Temps exhaurit');return;}
+        polls++;if(polls>40){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar Screener';toast('⏱️ Temps exhaurit');return;}
         try{
           const r2=await fetch('data/etf_latest.json?t='+Date.now());if(!r2.ok)return;
-          const j=await r2.json();if(!j.data)return;
-          const jd=new Date(j.data).getTime(),ld=ETF._lastDataDate?new Date(ETF._lastDataDate).getTime():0;
+          const j=await r2.json();if(!j.generatedAt)return;
+          const jd=new Date(j.generatedAt).getTime(),ld=ETF._lastGen?new Date(ETF._lastGen).getTime():0;
           if(jd>ld){clearInterval(poll);
-            ETF._lastData=j;ETF._lastDataDate=j.data;saveEtf();
+            ETF._lastData=j;ETF._lastDataDate=j.data;ETF._lastGen=j.generatedAt;saveEtf();
             renderEtfData(j);toast('✅ Dades ETF actualitzades!');
             btn.disabled=false;btn.innerHTML='▶ Executar Screener';}
         }catch(e){}
@@ -1941,7 +1941,7 @@ async function initEtf(){
           }
         }
         renderEtfData(data);
-        ETF._lastDataDate=data.data;saveEtf();
+        ETF._lastDataDate=data.data;ETF._lastGen=data.generatedAt;saveEtf();
         return;
       }
     }
@@ -2460,7 +2460,7 @@ async function runBtcScreener(){
         polls++;if(polls>30){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar Screener';toast('⏱️ Temps exhaurit — torna-ho a provar');return;}
         try{
           const r2=await fetch('data/btc_latest.json?t='+Date.now());if(!r2.ok)return;
-          const j=await r2.json();if(!j.data)return;
+          const j=await r2.json();if(!j.generatedAt)return;
           const jd=new Date(j.data).getTime(),ld=BTC_lastGen?new Date(BTC_lastGen).getTime():0;
           if(jd>ld){clearInterval(poll);
             BTC_lastGen=j.data;BTC_data=j;
