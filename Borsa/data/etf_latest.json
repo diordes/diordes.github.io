@@ -1,14 +1,14 @@
 {
-  "data": "2026-12-24",
-  "generatedAt": "2026-12-27T18:14:41",
+  "data": "2026-12-28",
+  "generatedAt": "2026-12-29T01:12:03",
   "fred": {
     "t10y3m": {
-      "value": 0.58,
-      "date": "2026-12-24"
+      "value": 0.54,
+      "date": "2026-12-28"
     },
     "oas": {
-      "value": 3.55,
-      "date": "2026-12-23"
+      "value": 3.53,
+      "date": "2026-12-24"
     }
   },
   "thresholds": {
@@ -156,6 +156,51 @@
   ],
   "evolution": [
     {
+      "date": "2026-12-28",
+      "topExp": [
+        {
+          "etf": "ENRG",
+          "score": 16.05
+        },
+        {
+          "etf": "HC",
+          "score": 10.89
+        },
+        {
+          "etf": "QQQ",
+          "score": 1.17
+        }
+      ],
+      "topDef": [
+        {
+          "etf": "ENRG",
+          "score": 16.05
+        },
+        {
+          "etf": "HC",
+          "score": 10.89
+        },
+        {
+          "etf": "STAP",
+          "score": 8.1
+        }
+      ],
+      "topHibrid": [
+        {
+          "etf": "ENRG",
+          "score": 16.05
+        },
+        {
+          "etf": "HC",
+          "score": 10.89
+        },
+        {
+          "etf": "STAP",
+          "score": 8.1
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "topExp": [
         {
@@ -287,51 +332,6 @@
         {
           "etf": "STAP",
           "score": 7.68
-        }
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "topExp": [
-        {
-          "etf": "ENRG",
-          "score": 13.06
-        },
-        {
-          "etf": "HC",
-          "score": 10.7
-        },
-        {
-          "etf": "TECH",
-          "score": 1.28
-        }
-      ],
-      "topDef": [
-        {
-          "etf": "ENRG",
-          "score": 13.06
-        },
-        {
-          "etf": "HC",
-          "score": 10.7
-        },
-        {
-          "etf": "STAP",
-          "score": 5.74
-        }
-      ],
-      "topHibrid": [
-        {
-          "etf": "ENRG",
-          "score": 13.06
-        },
-        {
-          "etf": "HC",
-          "score": 10.7
-        },
-        {
-          "etf": "STAP",
-          "score": 5.74
         }
       ]
     }
