@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T04:05:45",
-  "date": "2026-12-29",
+  "generatedAt": "2026-12-30T02:21:59",
+  "date": "2026-12-30",
   "params": {
     "support_window": 60,
     "support_threshold": 0.05,
@@ -13,9 +13,9 @@
     "universe_size": 137
   },
   "market": {
-    "total_stocks": 135,
+    "total_stocks": 134,
     "above_sma50": 72,
-    "pct_above_sma50": 53.3
+    "pct_above_sma50": 53.7
   },
   "model_position": {
     "sym": "CRM",
@@ -26,9 +26,9 @@
     "current_price": 156.03,
     "pl_pct": 0.87,
     "support": 155.35,
-    "bdays_held": 4,
+    "bdays_held": 5,
     "hold_days": 5,
-    "ready_to_sell": false,
+    "ready_to_sell": true,
     "sell_date": "2026-12-29"
   },
   "signals": [
