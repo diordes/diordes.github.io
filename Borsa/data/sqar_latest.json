@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T17:51:23",
+  "generatedAt": "2027-01-01T15:21:16",
   "entryDate": "2027-03-15",
   "entryYear": 2027,
   "vintageYear": 2026,
@@ -19,167 +19,157 @@
       "status": "pendent"
     }
   ],
-  "note": "Preus a 2026-12-27 â executar de nou a principis de marÃ§ 2027 per picks definitius",
+  "note": "Preus a 2027-01-01 â executar de nou a principis de marÃ§ 2027 per picks definitius",
   "picks": [
-    {
-      "ticker": "KO",
-      "rank": 26,
-      "delta": 4,
-      "mktcap": 405.0,
-      "mom12": 41.9,
-      "vol": 19.0,
-      "mov": 2.21,
-      "mom3m": 8.5
-    },
     {
       "ticker": "JNJ",
       "rank": 17,
       "delta": 0,
-      "mktcap": 621.0,
-      "mom12": 34.6,
+      "mktcap": 619.0,
+      "mom12": 32.0,
       "vol": 21.6,
-      "mov": 1.61,
-      "mom3m": -4.7
-    },
-    {
-      "ticker": "EG",
-      "rank": 419,
-      "delta": -4,
-      "mktcap": 15.0,
-      "mom12": 31.3,
-      "vol": 21.9,
-      "mov": 1.43,
-      "mom3m": 9.6
+      "mov": 1.48,
+      "mom3m": 0.9
     },
     {
       "ticker": "APD",
       "rank": 185,
       "delta": 3,
-      "mktcap": 66.0,
-      "mom12": 31.2,
+      "mktcap": 64.0,
+      "mom12": 33.4,
       "vol": 23.6,
-      "mov": 1.32,
-      "mom3m": 6.9
-    },
-    {
-      "ticker": "LIN",
-      "rank": 48,
-      "delta": 3,
-      "mktcap": 233.0,
-      "mom12": 24.7,
-      "vol": 19.0,
-      "mov": 1.3,
-      "mom3m": 8.0
+      "mov": 1.41,
+      "mom3m": 4.1
     },
     {
       "ticker": "XOM",
       "rank": 16,
       "delta": 0,
-      "mktcap": 653.0,
-      "mom12": 36.1,
+      "mktcap": 668.0,
+      "mom12": 39.1,
       "vol": 28.0,
-      "mov": 1.29,
-      "mom3m": -0.8
+      "mov": 1.39,
+      "mom3m": 0.5
     },
     {
-      "ticker": "ABBV",
-      "rank": 20,
-      "delta": 1,
-      "mktcap": 517.0,
-      "mom12": 31.9,
-      "vol": 25.2,
-      "mov": 1.27,
-      "mom3m": 10.6
+      "ticker": "HLT",
+      "rank": 150,
+      "delta": 0,
+      "mktcap": 78.0,
+      "mom12": 30.3,
+      "vol": 23.6,
+      "mov": 1.28,
+      "mom3m": 9.7
     },
     {
-      "ticker": "MDLZ",
-      "rank": 147,
-      "delta": 3,
-      "mktcap": 81.0,
-      "mom12": 28.6,
-      "vol": 23.8,
-      "mov": 1.2,
-      "mom3m": 7.1
+      "ticker": "LIN",
+      "rank": 47,
+      "delta": 4,
+      "mktcap": 229.0,
+      "mom12": 23.9,
+      "vol": 19.0,
+      "mov": 1.26,
+      "mom3m": 4.4
     },
     {
       "ticker": "AAPL",
       "rank": 1,
       "delta": 1,
-      "mktcap": 5023.0,
-      "mom12": 30.3,
+      "mktcap": 4902.0,
+      "mom12": 29.5,
       "vol": 25.4,
-      "mov": 1.19,
-      "mom3m": 2.2
+      "mov": 1.16,
+      "mom3m": 1.2
+    },
+    {
+      "ticker": "D",
+      "rank": 199,
+      "delta": 2,
+      "mktcap": 58.0,
+      "mom12": 23.1,
+      "vol": 21.0,
+      "mov": 1.1,
+      "mom3m": 8.1
+    },
+    {
+      "ticker": "PFE",
+      "rank": 76,
+      "delta": 4,
+      "mktcap": 151.0,
+      "mom12": 22.6,
+      "vol": 21.7,
+      "mov": 1.04,
+      "mom3m": -3.6
     },
     {
       "ticker": "FRT",
-      "rank": 470,
-      "delta": -3,
+      "rank": 469,
+      "delta": -2,
       "mktcap": 9.0,
-      "mom12": 16.4,
-      "vol": 16.4,
-      "mov": 1.0,
-      "mom3m": 1.6
+      "mom12": 16.2,
+      "vol": 16.5,
+      "mov": 0.98,
+      "mom3m": 0.9
+    },
+    {
+      "ticker": "SLB",
+      "rank": 174,
+      "delta": 1,
+      "mktcap": 69.0,
+      "mom12": 33.0,
+      "vol": 37.7,
+      "mov": 0.87,
+      "mom3m": -3.7
+    },
+    {
+      "ticker": "NSC",
+      "rank": 160,
+      "delta": -1,
+      "mktcap": 74.0,
+      "mom12": 19.1,
+      "vol": 22.6,
+      "mov": 0.85,
+      "mom3m": 4.2
     },
     {
       "ticker": "MHK",
       "rank": 477,
       "delta": 2,
       "mktcap": 8.0,
-      "mom12": 38.3,
-      "vol": 42.9,
-      "mov": 0.89,
-      "mom3m": 8.9
-    },
-    {
-      "ticker": "SLB",
-      "rank": 175,
-      "delta": 0,
-      "mktcap": 69.0,
-      "mom12": 29.9,
-      "vol": 37.7,
-      "mov": 0.79,
-      "mom3m": -8.1
-    },
-    {
-      "ticker": "MMM",
-      "rank": 123,
-      "delta": -4,
-      "mktcap": 97.0,
-      "mom12": 20.6,
-      "vol": 28.0,
-      "mov": 0.73,
-      "mom3m": 10.8
+      "mom12": 34.9,
+      "vol": 43.0,
+      "mov": 0.81,
+      "mom3m": 4.0
     },
     {
       "ticker": "ITW",
-      "rank": 149,
-      "delta": -1,
-      "mktcap": 80.0,
-      "mom12": 16.0,
-      "vol": 22.1,
-      "mov": 0.73,
-      "mom3m": 3.3
+      "rank": 152,
+      "delta": -4,
+      "mktcap": 78.0,
+      "mom12": 17.7,
+      "vol": 22.2,
+      "mov": 0.8,
+      "mom3m": 4.4
     },
     {
-      "ticker": "ADM",
-      "rank": 299,
-      "delta": -1,
-      "mktcap": 29.0,
-      "mom12": 18.6,
-      "vol": 27.7,
-      "mov": 0.67,
-      "mom3m": -22.4
+      "ticker": "BMY",
+      "rank": 99,
+      "delta": 0,
+      "mktcap": 113.0,
+      "mom12": 22.1,
+      "vol": 28.8,
+      "mov": 0.77,
+      "mom3m": -8.5
     },
     {
-      "ticker": "FE",
-      "rank": 320,
-      "delta": -2,
-      "mktcap": 27.0,
-      "mom12": 10.5,
-      "vol": 16.2,
-      "mov": 0.65,
-      "mom3m": 7.5
+      "ticker": "AME",
+      "rank": 206,
+      "delta": 1,
+      "mktcap": 54.0,
+      "mom12": 18.5,
+      "vol": 26.5,
+      "mov": 0.7,
+      "mom3m": -6.5
     }
   ],
   "prevPicks": [
@@ -189,7 +179,7 @@
     },
     {
       "ticker": "TJX",
-      "reason": "dRank=-11 (fora de +/-4)"
+      "reason": "dRank=-12 (fora de +/-4)"
     },
     {
       "ticker": "PNC",
@@ -213,7 +203,7 @@
     },
     {
       "ticker": "BAC",
-      "reason": "dRank=-12 (fora de +/-4)"
+      "reason": "dRank=-11 (fora de +/-4)"
     },
     {
       "ticker": "TSLA",
@@ -221,11 +211,11 @@
     },
     {
       "ticker": "DOV",
-      "reason": "dRank=-27 (fora de +/-4)"
+      "reason": "dRank=-28 (fora de +/-4)"
     },
     {
       "ticker": "PCAR",
-      "reason": "dRank=-27 (fora de +/-4)"
+      "reason": "dRank=-26 (fora de +/-4)"
     },
     {
       "ticker": "PLD",
@@ -237,7 +227,7 @@
     },
     {
       "ticker": "UAL",
-      "reason": "dRank=-16 (fora de +/-4)"
+      "reason": "dRank=-18 (fora de +/-4)"
     },
     {
       "ticker": "WFC",
@@ -245,26 +235,25 @@
     },
     {
       "ticker": "AOS",
-      "reason": "dRank=-12 (fora de +/-4)"
+      "reason": "dRank=-11 (fora de +/-4)"
     }
   ],
   "transitions": {
     "keep": [],
     "buy": [
       "AAPL",
-      "ABBV",
-      "ADM",
+      "AME",
       "APD",
-      "EG",
-      "FE",
+      "BMY",
+      "D",
       "FRT",
+      "HLT",
       "ITW",
       "JNJ",
-      "KO",
       "LIN",
-      "MDLZ",
       "MHK",
-      "MMM",
+      "NSC",
+      "PFE",
       "SLB",
       "XOM"
     ],
@@ -288,12 +277,12 @@
     ]
   },
   "summary": {
-    "totalPositions": 16,
-    "weightPer": 6.2,
-    "buys": 16,
+    "totalPositions": 15,
+    "weightPer": 6.7,
+    "buys": 15,
     "sells": 16,
     "keeps": 0,
-    "totalTrades": 32,
-    "turnover": 100.0
+    "totalTrades": 31,
+    "turnover": 103.0
   }
 }
