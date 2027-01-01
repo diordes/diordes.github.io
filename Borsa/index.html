@@ -425,6 +425,17 @@ a{color:var(--acc);text-decoration:none;}
 .ce-hist-buy{color:var(--green,#00c853)}
 .ce-hist-sell{color:var(--red,#ff5252)}
 .ce-hist-profit{font-weight:700}
+
+  .guanys-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+  .guanys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0;}
+  .guanys-grid label,.guanys-actions+div label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--tx2);}
+  .guanys-grid input,.guanys-grid select,#guanysType{padding:8px;border:1px solid var(--brd);border-radius:8px;background:var(--bg3);color:var(--tx);font-family:var(--font);}
+  .guanys-row{display:grid;grid-template-columns:1.1fr 1.2fr .8fr .9fr .7fr;gap:6px;margin-bottom:6px;}
+  .guanys-row input,.guanys-row select{padding:7px;border:1px solid var(--brd);border-radius:8px;background:var(--bg3);color:var(--tx);min-width:0;}
+  .guanys-note{font-size:.78rem;color:var(--tx3);margin:8px 0;}
+  .guanys-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;}
+  #guanysSummary .m-val{font-size:1.05rem;}
+  #paneGuanys .pos{color:var(--green);} #paneGuanys .neg{color:var(--red);}
 </style>
 </head>
 <body>
@@ -880,55 +891,101 @@ a{color:var(--acc);text-decoration:none;}
 </div>
 
 <!-- ═══════════════════════════════════════════════════ -->
-<!-- GUANYS (COMPARISON) PANE -->
+<!-- GUANYS: cartera real IB -->
 <!-- ═══════════════════════════════════════════════════ -->
 <div id="paneGuanys" class="main-pane">
-
   <div class="sqar-hero">
     <h1>💰 <span>Guanys</span></h1>
-    <div class="sub">Comparativa de rendiment per estratègia</div>
+    <div class="sub">Cartera real d'Interactive Brokers des de l'01/01/2027</div>
+    <div class="sub" id="guanysStatus" role="status"></div>
   </div>
 
-  <!-- Summary CAGR cards -->
-  <div class="sqar-meta" id="guanysMeta">
-    <div class="m-card"><div class="m-label">ETF CAGR</div><div class="m-val green" id="gEtfCagr">—</div></div>
-    <div class="m-card"><div class="m-label">SQAR CAGR</div><div class="m-val green" id="gSqarCagr">—</div></div>
+  <div class="guanys-actions">
+    <button type="button" class="etf-btn" id="guanysExport">Exportar còpia</button>
+    <button type="button" class="etf-btn" id="guanysImportBtn">Importar còpia</button>
+    <input type="file" id="guanysImport" accept="application/json" hidden>
+    <button type="button" class="etf-btn" id="guanysEditInit">Editar foto inicial</button>
   </div>
 
-  <!-- Chart -->
-  <div class="sqar-bt" style="border-color:var(--green);">
-    <h3>📊 Rendiment acumulat per estratègia</h3>
-    <div style="height:300px;position:relative;"><canvas id="guanysChart"></canvas></div>
-  </div>
+  <div class="sqar-bt" id="guanysSetup"></div>
 
-  <!-- Year-by-year comparison table -->
-  <div class="sqar-bt">
-    <h3>📅 Comparativa any per any (%)</h3>
-    <div style="overflow-x:auto;">
-      <table class="sqar-yr-table" id="guanysTable">
-        <thead><tr><th>Any</th><th>ETF</th><th>SQAR</th></tr></thead>
-        <tbody id="guanysBody">
-          <tr><td colspan="4" class="sqar-yr-empty">Carregant dades...</td></tr>
-        </tbody>
-      </table>
+  <div id="guanysLive" style="display:none;">
+    <div class="sqar-meta" id="guanysSummary"></div>
+    <p class="guanys-note" id="guanysAsOf"></p>
+
+    <div class="sqar-bt" style="border-color:var(--green);">
+      <h3>📊 Valor, capital aportat i SPY</h3>
+      <div id="guanysChartMsg" class="guanys-note"></div>
+      <div style="height:300px;position:relative;"><canvas id="guanysChart"></canvas></div>
     </div>
-  </div>
 
-  <!-- Backtest summary comparison -->
-  <div class="sqar-sum">
-    <div class="sqar-sum-grid" style="grid-template-columns:1fr 1fr 1fr;">
-      <span class="lbl"></span><span class="lbl" style="text-align:center;font-weight:700;">ETF</span><span class="lbl" style="text-align:center;font-weight:700;">SQAR</span>
-      <span class="lbl">CAGR</span><span class="val" id="gcEtfCagr">—</span><span class="val" id="gcSqarCagr">—</span>
-      <span class="lbl">Max DD</span><span class="val" id="gcEtfDD">—</span><span class="val" id="gcSqarDD">—</span>
-      <span class="lbl">Calmar</span><span class="val" id="gcEtfCalm">—</span><span class="val" id="gcSqarCalm">—</span>
+    <div class="sqar-bt">
+      <h3>Blocs</h3>
+      <div class="guanys-blocks" id="guanysBlocks"></div>
     </div>
+
+    <div class="sqar-bt">
+      <h3>Posicions</h3>
+      <div style="overflow-x:auto;">
+        <table class="sqar-yr-table">
+          <thead><tr><th>Ticker</th><th>Títols</th><th>Preu mitjà</th><th>Últim</th><th>Data preu</th><th>Valor €</th><th>Latent €</th><th>Efecte preu €</th><th>Efecte divisa €</th></tr></thead>
+          <tbody id="guanysPosBody"></tbody>
+        </table>
+      </div>
+      <p class="guanys-note">El latent és respecte al preu mitjà de compra, no respecte a l'01/01/2027. El guany des de l'inici és el de dalt.</p>
+    </div>
+
+    <div class="sqar-bt">
+      <h3>IRPF estimat de l'any</h3>
+      <div id="guanysTax"></div>
+    </div>
+
+    <div class="sqar-bt">
+      <h3>Registrar moviment</h3>
+      <input type="hidden" id="guanysEditId">
+      <label>Tipus
+        <select id="guanysType">
+          <option value="aportacio">Aportació</option>
+          <option value="retirada">Retirada</option>
+          <option value="compra">Compra</option>
+          <option value="venda">Venda</option>
+          <option value="dividend">Dividend</option>
+          <option value="canvi">Canvi de divisa</option>
+        </select>
+      </label>
+      <div class="guanys-grid" id="guanysFields"></div>
+      <button type="button" class="etf-btn primary" id="guanysSaveEv">Desar moviment</button>
+    </div>
+
+    <div class="sqar-bt">
+      <h3>Moviments</h3>
+      <div style="overflow-x:auto;">
+        <table class="sqar-yr-table">
+          <thead><tr><th>Data</th><th>Tipus</th><th>Detall</th><th></th></tr></thead>
+          <tbody id="guanysEvBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sqar-bt">
+      <h3>Preus manuals</h3>
+      <p class="guanys-note" id="guanysKnown"></p>
+      <div class="guanys-grid">
+        <label>Ticker Yahoo<input id="manTicker" placeholder="EXEMPLE"></label>
+        <label>Preu<input id="manPrice" type="number" step="any"></label>
+        <label>Divisa<select id="manCcy"><option>EUR</option><option>USD</option><option>CAD</option></select></label>
+      </div>
+      <button type="button" class="etf-btn" id="guanysSaveManual">Desar preu manual</button>
+      <div id="guanysManualList" class="guanys-note"></div>
+    </div>
+    <p class="guanys-note" id="guanysWarn"></p>
   </div>
 
   <div class="sqar-note">
-    La comparativa mostra el rendiment de backtest de cada estratègia.
-    ETF = ETF Momentum (real si disponible), SQAR = rebalanceig anual.
+    Les teves posicions, imports i moviments es guarden només en aquest navegador (localStorage). Fes servir «Exportar còpia» per no perdre-les.
+    El fitxer de preus només conté cotitzacions públiques.
+    NFLX: el preu d'IB (62,34) coincideix amb el tancament de Netflix a Nasdaq en USD, no amb el CDR canadenc (uns 23 CAD). La valoració usa NFLX en USD.
   </div>
-
 </div>
 
 <!-- ═══ LOGIN OVERLAY ═══ -->
@@ -1078,7 +1135,9 @@ a{color:var(--acc);text-decoration:none;}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="guanys_calc.js"></script>
+<script src="guanys_ui.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // SHARED STATE & UTILS
@@ -1392,9 +1451,6 @@ function switchMain(tab){
   if(tab==='guanys')loadGuanysData();
   if(tab==='confige')loadConfigeData();
 }
-// Restore last tab
-const _lastMain=localStorage.getItem('scr_main_tab');
-if(_lastMain)switchMain(_lastMain);
 
 // Toast
 function toast(msg,type='ok'){
@@ -2653,142 +2709,6 @@ function renderBtcData(d){
 })();
 
 // ═══════════════════════════════════════════════════════════════
-// GUANYS: Comparativa de rendiment
-// ═══════════════════════════════════════════════════════════════
-let _guanysChart=null;
-let _guanysLoaded=false;
-
-async function loadGuanysData(){
-  if(_guanysLoaded)return;
-  _guanysLoaded=true;
-
-  // Collect yearly returns from each strategy
-  const etfYr={}, sqarYr={};
-  let etfCagr=null, sqarCagr=null;
-  let etfDD=null, sqarDD=null;
-  let etfCalm=null, sqarCalm=null;
-
-  // ── ETF: from stored portfolio data or etf_latest.json ──
-  try{
-    // Try to get from ETF portfolio evolution
-    const etfState=JSON.parse(localStorage.getItem('scr_etf_state')||'{}');
-    if(etfState.evolution&&etfState.evolution.length>1){
-      // Calculate yearly returns from evolution
-      let prevYrVal=null,prevYr=null;
-      etfState.evolution.forEach(pt=>{
-        const d=new Date(pt.date);const yr=d.getFullYear();
-        if(prevYr&&yr!==prevYr&&prevYrVal){
-          etfYr[prevYr]=Math.round((pt.total/prevYrVal-1)*1000)/10;
-        }
-        if(!prevYr||yr!==prevYr)prevYrVal=pt.total;
-        prevYr=yr;
-      });
-    }
-    // Also try etf_latest.json for backtest info
-    const r=await fetch('data/etf_latest.json?t='+Date.now());
-    if(r.ok){
-      const j=await r.json();
-      if(j.backtestCagr!=null)etfCagr=j.backtestCagr;
-      if(j.backtestMaxDD!=null)etfDD=j.backtestMaxDD;
-      if(j.backtestCalmar!=null)etfCalm=j.backtestCalmar;
-      // If yearly returns available
-      if(j.yearlyReturns){
-        j.yearlyReturns.forEach(yr=>{
-          if(yr.year&&yr['return']!=null)etfYr[yr.year]=yr['return'];
-        });
-      }
-    }
-  }catch(e){}
-
-  // ── SQAR: from sqar_latest.json ──
-  try{
-    const r=await fetch('data/sqar_latest.json?t='+Date.now());
-    if(r.ok){
-      const j=await r.json();
-      if(j.yearlyReturns){
-        j.yearlyReturns.forEach(yr=>{
-          if(yr.vy&&yr.sqar!=null)sqarYr[yr.vy]=yr.sqar;
-        });
-      }
-      if(j.backtestCagr!=null)sqarCagr=j.backtestCagr;
-      if(j.backtestMaxDD!=null)sqarDD=j.backtestMaxDD;
-      if(j.backtestCalmar!=null)sqarCalm=j.backtestCalmar;
-    }
-  }catch(e){}
-
-
-
-  // ── Build combined table ──
-  const allYears=new Set([...Object.keys(etfYr),...Object.keys(sqarYr)]);
-  const sortedYears=[...allYears].map(Number).sort();
-
-  const tbody=document.getElementById('guanysBody');
-  tbody.innerHTML='';
-  sortedYears.forEach(yr=>{
-    const e=etfYr[yr],q=sqarYr[yr];
-    const fc=(v)=>{
-      if(v==null)return '<td class="sqar-yr-empty">—</td>';
-      const cls=v>=0?'sqar-pos':'sqar-neg';
-      const sign=v>=0?'+':'';
-      return '<td class="'+cls+'">'+sign+v.toFixed(1)+'%</td>';
-    };
-    tbody.innerHTML+='<tr><td>'+yr+'</td>'+fc(e)+fc(q)+'</tr>';
-  });
-  if(!sortedYears.length)tbody.innerHTML='<tr><td colspan="3" class="sqar-yr-empty">Sense dades — executa els screeners primer</td></tr>';
-
-  // ── Summary cards ──
-  document.getElementById('gEtfCagr').textContent=etfCagr!=null?etfCagr+'%':'—';
-  document.getElementById('gSqarCagr').textContent=sqarCagr!=null?sqarCagr+'%':'—';
-
-  // Detail comparison
-  document.getElementById('gcEtfCagr').textContent=etfCagr!=null?etfCagr+'%':'—';
-  document.getElementById('gcSqarCagr').textContent=sqarCagr!=null?sqarCagr+'%':'—';
-  document.getElementById('gcEtfDD').textContent=etfDD!=null?etfDD+'%':'—';
-  document.getElementById('gcSqarDD').textContent=sqarDD!=null?sqarDD+'%':'—';
-  document.getElementById('gcEtfCalm').textContent=etfCalm!=null?etfCalm:'—';
-  document.getElementById('gcSqarCalm').textContent=sqarCalm!=null?sqarCalm:'—';
-
-  // ── Chart: cumulative growth ──
-  if(sortedYears.length>0&&typeof Chart!=='undefined'){
-    const labels=sortedYears;
-    const mkCumul=(yrData)=>{
-      let c=100;return labels.map(yr=>{
-        const v=yrData[yr];
-        if(v!=null)c=c*(1+v/100);
-        return Math.round(c*10)/10;
-      });
-    };
-    const etfCumul=mkCumul(etfYr);
-    const sqarCumul=mkCumul(sqarYr);
-
-    const ctx=document.getElementById('guanysChart').getContext('2d');
-    if(_guanysChart)_guanysChart.destroy();
-    _guanysChart=new Chart(ctx,{
-      type:'line',
-      data:{
-        labels:labels,
-        datasets:[
-          {label:'ETF Momentum',data:etfCumul,borderColor:'#6c8cff',backgroundColor:'rgba(108,140,255,.08)',fill:true,tension:.3,pointRadius:2},
-          {label:'SQAR',data:sqarCumul,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.08)',fill:true,tension:.3,pointRadius:2},
-        ]
-      },
-      options:{
-        responsive:true,maintainAspectRatio:false,
-        interaction:{mode:'index',intersect:false},
-        plugins:{
-          legend:{labels:{color:getComputedStyle(document.documentElement).getPropertyValue('--tx').trim()||'#e8eaf0',font:{family:'Inter',size:12}}},
-          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.parsed.y.toFixed(1);}}}
-        },
-        scales:{
-          x:{ticks:{color:getComputedStyle(document.documentElement).getPropertyValue('--tx3').trim()||'#6b7085',font:{size:11}},grid:{color:'rgba(128,128,128,.1)'}},
-          y:{ticks:{color:getComputedStyle(document.documentElement).getPropertyValue('--tx3').trim()||'#6b7085',callback:v=>v.toFixed(0),font:{size:11}},grid:{color:'rgba(128,128,128,.1)'}}
-        }
-      }
-    });
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════
 // CONFIG E: Signal System
 // ═══════════════════════════════════════════════════════════════
 const CE_GH_REPO='diordes/screener-dashboard';
@@ -3150,6 +3070,9 @@ ceLoadConfig();
 ceRenderPortfolio();
 ceRenderHistory();
 
+// Restore last tab
+const _lastMain=localStorage.getItem('scr_main_tab');
+if(_lastMain)switchMain(_lastMain);
 </script>
 </body>
 </html>
