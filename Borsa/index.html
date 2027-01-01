@@ -1859,6 +1859,7 @@ async function runEtfScreener(){
       btn.innerHTML='⏳ Executant…';
       let polls=0;const poll=setInterval(async()=>{
         polls++;if(polls>40){clearInterval(poll);btn.disabled=false;btn.innerHTML='▶ Executar Screener';toast('⏱️ Temps exhaurit');return;}
+        btn.innerHTML='⏳ Executant… '+Math.floor(polls*15/60)+':'+String(polls*15%60).padStart(2,'0')+' (sol trigar 2–3 min)';
         try{
           const r2=await fetch('data/etf_latest.json?t='+Date.now());if(!r2.ok)return;
           const j=await r2.json();if(!j.generatedAt)return;
@@ -1881,6 +1882,7 @@ async function runEtfScreener(){
   }catch(e){toast('❌ Error de connexió','err');btn.disabled=false;btn.innerHTML='▶ Executar Screener';}
 }
 
+function fmtUtcMadrid(g){if(!g)return '?';const d=new Date(/[Zz]|[+-]\d\d:?\d\d$/.test(g)?g:g+'Z');if(isNaN(d))return g;return d.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+' (hora de Madrid)';}
 function renderEtfData(data){
   ETF._lastData=data;
   // Phase & indicators from data
@@ -1896,7 +1898,7 @@ function renderEtfData(data){
   renderEtfEvolution(data);
   renderEtfForces(data);
   const mp=data.manualPhase||{};
-  document.getElementById('etfFooter').innerHTML=`Fase Manual: ${mp.phase||'?'}${mp.since?' (des de '+mp.since+')':''} · Últimes dades: ${data.data||'?'} · Generat: ${data.generatedAt||'?'} · V3 Composite Momentum · Top 3 per score`;
+  document.getElementById('etfFooter').innerHTML=`Fase Manual: ${mp.phase||'?'}${mp.since?' (des de '+mp.since+')':''} · Últimes dades: ${data.data||'?'} · Generat: ${fmtUtcMadrid(data.generatedAt)} · V3 Composite Momentum · Top 3 per score`;
 }
 
 // ── ETF: Init ──
