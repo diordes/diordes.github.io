@@ -1,22 +1,22 @@
 {
-  "data": "2026-12-27T17:49:47.768800",
-  "eurUsd": 1.0675,
+  "data": "2027-01-01T15:23:36.435723",
+  "eurUsd": 1.0552,
   "ticker": "BTC-EUR",
   "config": {
     "cash": 5000,
     "aportacio_mes": 500,
     "dca_dia": 1,
-    "es_dia_dca": false
+    "es_dia_dca": true
   },
   "btc": {
-    "preu": 46734.37,
-    "sma150": 62093.75,
-    "pct_sma": -24.7,
+    "preu": 46594.16,
+    "sma150": 61802.54,
+    "pct_sma": -24.6,
     "support": 37739.14,
     "resist": 56246.66,
-    "rsi": 58.6,
-    "mfi": 20.0,
-    "vol_30d": 86.7,
+    "rsi": 64.4,
+    "mfi": 28.0,
+    "vol_30d": 87.8,
     "barat": true,
     "doble_terra": false
   },
@@ -33,21 +33,21 @@
   "bench": {
     "BTC-EUR": {
       "nom": "Bitcoin (\u20ac)",
-      "preu": 46734.37,
-      "sma200": 60424.78,
-      "ret_1m": 9.0,
-      "ret_3m": -35.4,
-      "ret_ytd": -38.1,
-      "ret_1y": -27.4
+      "preu": 46594.16,
+      "sma200": 60182.49,
+      "ret_1m": 7.1,
+      "ret_3m": -36.0,
+      "ret_ytd": 0.0,
+      "ret_1y": -29.6
     },
     "SPY": {
       "nom": "SPY (S&P 500)",
-      "preu": 740.23,
-      "sma200": 732.85,
-      "ret_1m": 3.3,
-      "ret_3m": -3.3,
-      "ret_ytd": 9.6,
-      "ret_1y": 8.4
+      "preu": 723.41,
+      "sma200": 734.29,
+      "ret_1m": -1.8,
+      "ret_3m": -5.0,
+      "ret_ytd": 7.1,
+      "ret_1y": 7.3
     }
   }
 }
