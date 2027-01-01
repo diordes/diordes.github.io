@@ -1,6 +1,6 @@
 {
   "data": "2026-12-31",
-  "generatedAt": "2027-01-01T11:54:58",
+  "generatedAt": "2027-01-01T14:37:07",
   "fred": {
     "t10y3m": {
       "value": 0.75,
@@ -15,28 +15,9 @@
     "t10y3m": 0.5,
     "oas": 4.0
   },
-  "manualPhase": {
-    "phase": "F2",
-    "since": "2025-12-16",
-    "armed": true,
-    "history": [
-      {
-        "date": "2024-01-04",
-        "from": "F5",
-        "to": "F1",
-        "reason": "T10Y3M mensual -1.42% < 0"
-      },
-      {
-        "date": "2025-12-16",
-        "from": "F1",
-        "to": "F2",
-        "reason": "T10Y3M diari +0.56% > 0.50%"
-      }
-    ]
-  },
   "fase": "danger",
   "mode": "hibrid_a8",
-  "modeLabel": "HÍBRID-A8 (F2: Tots 8 ETFs)",
+  "modeLabel": "HÍBRID-A8 (Tots 8 ETFs)",
   "dca": 10000,
   "top3": [
     "ENRG",
@@ -47,11 +28,11 @@
     {
       "etf": "ENRG",
       "ticker": "XLE",
-      "mom1m": 0.11,
-      "mom3m": 0.73,
-      "mom6m": 19.38,
-      "mom12m": 43.26,
-      "score": 15.87,
+      "mom1m": 1.51,
+      "mom3m": 2.7,
+      "mom6m": 19.63,
+      "mom12m": 44.06,
+      "score": 16.98,
       "inExp": true,
       "inDef": true,
       "isTop3": true,
@@ -63,11 +44,11 @@
     {
       "etf": "HC",
       "ticker": "XLV",
-      "mom1m": -0.22,
-      "mom3m": 8.53,
-      "mom6m": 10.59,
-      "mom12m": 17.3,
-      "score": 9.05,
+      "mom1m": -1.59,
+      "mom3m": 7.1,
+      "mom6m": 14.13,
+      "mom12m": 17.97,
+      "score": 9.4,
       "inExp": true,
       "inDef": true,
       "isTop3": true,
@@ -79,11 +60,11 @@
     {
       "etf": "STAP",
       "ticker": "XLP",
-      "mom1m": -1.94,
-      "mom3m": 10.5,
-      "mom6m": 5.13,
-      "mom12m": 15.77,
-      "score": 7.37,
+      "mom1m": -2.68,
+      "mom3m": 10.13,
+      "mom6m": 7.56,
+      "mom12m": 16.47,
+      "score": 7.87,
       "inExp": false,
       "inDef": true,
       "isTop3": true,
@@ -95,11 +76,11 @@
     {
       "etf": "UTIL",
       "ticker": "XLU",
-      "mom1m": -2.1,
-      "mom3m": 8.29,
-      "mom6m": -5.41,
-      "mom12m": 2.11,
-      "score": 0.72,
+      "mom1m": -1.35,
+      "mom3m": 8.95,
+      "mom6m": -4.53,
+      "mom12m": 2.76,
+      "score": 1.46,
       "inExp": false,
       "inDef": true,
       "isTop3": false,
@@ -111,11 +92,11 @@
     {
       "etf": "QQQ",
       "ticker": "QQQ",
-      "mom1m": -0.95,
-      "mom3m": -10.56,
-      "mom6m": -6.77,
-      "mom12m": 7.51,
-      "score": -2.69,
+      "mom1m": 0.84,
+      "mom3m": -10.29,
+      "mom6m": -9.78,
+      "mom12m": 8.4,
+      "score": -2.71,
       "inExp": true,
       "inDef": false,
       "isTop3": false,
@@ -127,11 +108,11 @@
     {
       "etf": "TECH",
       "ticker": "XLK",
-      "mom1m": -1.39,
-      "mom3m": -17.48,
-      "mom6m": -9.5,
-      "mom12m": 12.67,
-      "score": -3.93,
+      "mom1m": 0.86,
+      "mom3m": -16.61,
+      "mom6m": -14.22,
+      "mom12m": 13.79,
+      "score": -4.04,
       "inExp": true,
       "inDef": false,
       "isTop3": false,
@@ -141,29 +122,13 @@
       "lastPrice": 162.99000549316406
     },
     {
-      "etf": "SEMI",
-      "ticker": "SMH",
-      "mom1m": -7.45,
-      "mom3m": -30.02,
-      "mom6m": -27.0,
-      "mom12m": 19.0,
-      "score": -11.37,
-      "inExp": true,
-      "inDef": false,
-      "isTop3": false,
-      "ucitsTicker": "SMH",
-      "ucitsIsin": "IE00BMC38736",
-      "ucitsName": "VanEck Semiconductor UCITS",
-      "lastPrice": 431.0400085449219
-    },
-    {
       "etf": "GOLD",
       "ticker": "GLD",
-      "mom1m": -1.13,
-      "mom3m": -14.6,
-      "mom6m": -13.55,
-      "mom12m": -18.05,
-      "score": -11.83,
+      "mom1m": -1.59,
+      "mom3m": -14.17,
+      "mom6m": -11.27,
+      "mom12m": -17.52,
+      "score": -11.14,
       "inExp": false,
       "inDef": true,
       "isTop3": false,
@@ -176,46 +141,46 @@
   "evolution": [
     {
       "date": "2026-12-31",
-      "exp": [
+      "topExp": [
         {
           "etf": "ENRG",
-          "score": 15.87
+          "score": 16.98
         },
         {
           "etf": "HC",
-          "score": 9.05
+          "score": 9.4
         },
         {
           "etf": "QQQ",
-          "score": -2.69
+          "score": -2.71
         }
       ],
-      "def": [
+      "topDef": [
         {
           "etf": "ENRG",
-          "score": 15.87
+          "score": 16.98
         },
         {
           "etf": "HC",
-          "score": 9.05
+          "score": 9.4
         },
         {
           "etf": "STAP",
-          "score": 7.37
+          "score": 7.87
         }
       ],
-      "hibrid": [
+      "topHibrid": [
         {
           "etf": "ENRG",
-          "score": 15.87
+          "score": 16.98
         },
         {
           "etf": "HC",
-          "score": 9.05
+          "score": 9.4
         },
         {
           "etf": "STAP",
-          "score": 7.37
+          "score": 7.87
         }
       ]
     },
@@ -356,7 +321,7 @@
     }
   ],
   "forces": {
-    "expAvg": 1.39,
-    "defAvg": 4.24
+    "avgExp": 4.91,
+    "avgDef": 4.91
   }
 }
