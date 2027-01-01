@@ -1895,7 +1895,8 @@ function renderEtfData(data){
   renderEtfOrders(data);
   renderEtfEvolution(data);
   renderEtfForces(data);
-  document.getElementById('etfFooter').innerHTML=`Últimes dades: ${data.data||'?'} · Generat: ${data.generatedAt||'?'} · V3 Composite Momentum · HÍBRID-A8 · Top 3 per score`;
+  const mp=data.manualPhase||{};
+  document.getElementById('etfFooter').innerHTML=`Fase Manual: ${mp.phase||'?'}${mp.since?' (des de '+mp.since+')':''} · Últimes dades: ${data.data||'?'} · Generat: ${data.generatedAt||'?'} · V3 Composite Momentum · Top 3 per score`;
 }
 
 // ── ETF: Init ──
@@ -1911,16 +1912,7 @@ async function initEtf(){
   if(t10)renderIndicator('indT10',t10.value,t10.date,T10Y3M_TH,false);
   if(oas)renderIndicator('indOAS',oas.value,oas.date,OAS_TH,true);
 
-  // Determine phase from live FRED
-  if(t10&&oas){
-    let fase='safe',mode='expansio';
-    if(t10.value>T10Y3M_TH){
-      fase='danger';
-      mode=oas.value>=OAS_TH?'cash':'hibrid_a8';
-    }
-    renderPhase(fase,mode);
-    renderMode(fase,mode);
-  }
+  // Phase comes only from the generated JSON (Manual F1-F5 state machine, never from a live one-day rule)
 
   // 2. Fetch pre-generated momentum data
   try{
@@ -1931,15 +1923,7 @@ async function initEtf(){
         // If we have live FRED, override JSON's FRED data with live
         if(t10)data.fred.t10y3m=t10;
         if(oas)data.fred.oas=oas;
-        // Re-detect phase with live FRED
-        if(t10&&oas){
-          if(t10.value>T10Y3M_TH){
-            data.fase='danger';
-            data.mode=oas.value>=OAS_TH?'cash':'hibrid_a8';
-          }else{
-            data.fase='safe';data.mode='expansio';
-          }
-        }
+        // Phase/mode are kept from the JSON (Manual F1-F5 state machine with memory)
         renderEtfData(data);
         ETF._lastDataDate=data.data;ETF._lastGen=data.generatedAt;saveEtf();
         return;
