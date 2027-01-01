@@ -1,0 +1,21 @@
+{
+  "phase": "F2",
+  "armed": true,
+  "since": "2025-12-16",
+  "f4EnterDate": null,
+  "lastDate": "2026-12-31",
+  "history": [
+    {
+      "date": "2024-01-04",
+      "from": "F5",
+      "to": "F1",
+      "reason": "T10Y3M mensual -1.42% < 0"
+    },
+    {
+      "date": "2025-12-16",
+      "from": "F1",
+      "to": "F2",
+      "reason": "T10Y3M diari +0.56% > 0.50%"
+    }
+  ]
+}
