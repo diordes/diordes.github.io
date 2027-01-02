@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T15:13:21Z",
-  "generatedAtMadrid": "2027-01-01T16:13:21",
+  "generatedAt": "2027-01-02T02:46:58Z",
+  "generatedAtMadrid": "2027-01-02T03:46:58",
   "tickers": {
     "QDVF.DE": {
       "currency": "EUR",
@@ -1702,8 +1702,8 @@
   },
   "fx": {
     "EURUSD": {
-      "last": 1.055186,
-      "lastDate": "2027-01-01",
+      "last": 1.059715,
+      "lastDate": "2026-12-31",
       "history": [
         [
           "2026-12-01",
@@ -1792,17 +1792,13 @@
         [
           "2026-12-31",
           1.059715
-        ],
-        [
-          "2027-01-01",
-          1.055186
         ]
       ],
       "quote": "unitats de divisa per 1 EUR"
     },
     "EURCAD": {
-      "last": 1.5245,
-      "lastDate": "2027-01-01",
+      "last": 1.52863,
+      "lastDate": "2026-12-31",
       "history": [
         [
           "2026-12-01",
@@ -1891,10 +1887,6 @@
         [
           "2026-12-31",
           1.52863
-        ],
-        [
-          "2027-01-01",
-          1.5245
         ]
       ],
       "quote": "unitats de divisa per 1 EUR"
